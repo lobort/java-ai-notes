@@ -1,0 +1,50 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.astro/
+.output/
+.vercel/
+.netlify/
+.wrangler/
+
+# 环境变量与密钥：绝不进仓库
+.env
+.env.*
+!.env.example
+
+# 日志与缓存
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.tmp/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 大文件与归档：正文进仓库，原始素材与压缩包不进
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.iso
+*.dmg
+
+# 飞书导出原始目录（1.9G，图片与附件另存对象存储）
+feishu-download/
+source-raw/
+
+# 本地草稿与临时产物
+drafts-local/
+*.tmp.md
+scratch/
+
+# 备份与迁移中间文件
+_backup/
+_migration/
+*.bak

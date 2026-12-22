@@ -1,0 +1,57 @@
+# Java 后端与 AI 应用开发学习笔记站
+
+个人技术博客的源代码仓库。构建产物与 Markdown 正文分离，域名与托管配置见上级目录的建站方案文档。
+
+## 仓库结构
+
+```
+blog/
+├── src/
+│   ├── content/blog/     文章正文（Markdown，带 frontmatter）
+│   ├── content/docs/     专题文档（可选）
+│   ├── layouts/          页面布局
+│   └── pages/            路由页面：索引、归档、标签、RSS
+├── public/               静态资源：favicon、图片、默认封面
+├── scripts/              构建与迁移脚本
+├── .github/workflows/    自动构建与部署
+└── astro.config.mjs      站点配置
+```
+
+## 写作约定
+
+每篇文章一个 Markdown 文件，放在 `src/content/blog/` 下，文件头必须带 frontmatter：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `title` | 是 | 一篇文章一个主题 |
+| `description` | 是 | 摘要，80–120 字，可独立成段 |
+| `pubDate` | 是 | 发布日期 |
+| `updatedDate` | 否 | 更新日期，与发布日分开 |
+| `tags` | 否 | 0–3 个标签，同义合并 |
+| `draft` | 否 | `true` 表示草稿，不进构建 |
+| `cover` | 否 | 封面图，缺省用默认图 |
+
+栏目（category）控制在 5 个以内，标签总数控制在 30 个以内。每篇归属 1 个主栏目加 0–3 个标签。
+
+## 本地开发
+
+```bash
+npm install
+npm run dev        # 本地预览，默认 http://localhost:4321
+npm run build      # 构建静态产物到 dist/
+npm run preview    # 预览构建结果
+```
+
+## 构建与部署
+
+- 构建命令：`npm run build`
+- 输出目录：`dist`
+- 部署：推送到 GitHub 后由 GitHub Actions 自动构建并发布到 Cloudflare Pages；详见 `.github/workflows/`
+
+## 图片存放
+
+正文图片不放进仓库体积内管理：原始素材留在本地或对象存储，仓库里只保留引用路径。仓库内的 `public/` 只放站点自身的静态资源与默认封面。
+
+## 备份策略
+
+本仓库是第一份备份（Markdown 源文件 + 配置）；第二份是构建产物快照；第三份是图片与附件，存对象存储，异地保存。每季度从零恢复一次演练。
