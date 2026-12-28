@@ -48,7 +48,27 @@ npm run preview    # 预览构建结果
 
 - 构建命令：`npm run build`
 - 输出目录：`dist`
+- Node 版本：Astro 7 要求 Node ≥ 22.23.4，仓库根目录 `.nvmrc` 已固定
 - 部署：推送到 GitHub 后由 GitHub Actions 自动构建并发布到 Cloudflare Pages；详见 `.github/workflows/`
+
+### Cloudflare Pages 参数
+
+控制台新建 Pages 项目并连接本仓库时填：
+
+| 项 | 值 |
+|---|---|
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| 环境变量 `NODE_VERSION` | `22.23.4` |
+| 环境变量 `SITE_URL` | 站点正式地址（首次可用 `https://<项目名>.pages.dev`） |
+
+若改用 GitHub Actions 发布（`.github/workflows/deploy-cloudflare.yml`），需在仓库 Settings → Secrets and variables → Actions 配置：
+
+- Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_PROJECT_NAME`
+- Variables：`SITE_URL`
+
+两条通道二选一即可，不要同时开启，否则每次推送会重复构建部署。
 
 ## 图片存放
 
