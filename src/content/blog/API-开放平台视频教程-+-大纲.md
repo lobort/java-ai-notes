@@ -4,7 +4,7 @@ description: "📺 超清版视频教程 1. 项目介绍和计划 2. 需求分�
 pubDate: 2026-12-22
 category: "Java 后端"
 tags: [Spring, 网络]
-draft: true
+draft: false
 ---
 # API 开放平台视频教程 + 大纲
 
@@ -14,7 +14,7 @@ draft: true
 
 📺 超清版视频教程
 
-<cite doc-id="OWw7wGvTPiM52ikCrSqcb6hJnvd" file-type="wiki" title="鱼皮接口-API开放平台" type="doc"></cite> 
+鱼皮接口-API开放平台 
 
 ## 项目大纲
 

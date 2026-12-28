@@ -4,11 +4,10 @@ description: "参考：手撸一个智能指针https://mp.weixin.qq.com/s/n8O0Xn
 pubDate: 2026-12-22
 category: "算法与面试"
 tags: [面试]
-draft: true
+draft: false
 ---
 # C++手撕代码题
 
-<readonly-block type="isv"></readonly-block>
 
 ## 手撕智能指针
 

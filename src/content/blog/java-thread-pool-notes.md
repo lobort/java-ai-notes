@@ -4,7 +4,7 @@ description: 从一次真实的接口抖动出发，梳理 ThreadPoolExecutor �
 pubDate: 2026-12-22
 category: Java 后端
 tags: [并发, 线程池]
-draft: true
+draft: false
 ---
 
 线上有个接口在流量高峰时延迟从 20ms 涨到 3s，dump 出来发现请求全堵在队列里。回头看线程池配置，是照着网上的示例抄的默认参数。这次把参数之间的关系理一遍。

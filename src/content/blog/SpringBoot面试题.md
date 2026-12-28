@@ -4,11 +4,10 @@ description: "- Spring Boot 是 Spring 开源组织下的子项目，是 Spring 
 pubDate: 2026-12-22
 category: "Java 后端"
 tags: [Spring]
-draft: true
+draft: false
 ---
 # SpringBoot面试题
 
-<readonly-block type="isv"></readonly-block>
 
 ### 什么是 Spring Boot？
 

@@ -4,7 +4,7 @@ description: "C++同学面试过程中，很经常被问某个类或者结构体
 pubDate: 2026-12-22
 category: "算法与面试"
 tags: [面试]
-draft: true
+draft: false
 ---
 # C++内存对齐面试题
 
