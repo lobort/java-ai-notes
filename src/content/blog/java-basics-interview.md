@@ -6,11 +6,7 @@ category: "Java 后端"
 tags: [JVM]
 draft: true
 ---
-<title>Java基础面试题</title>
-
-<readonly-block type="isv"></readonly-block>
-
-<callout emoji="📌"><p>Java 基础学习指引：<cite doc-id="NsJywKPfzi4iv0kcrUlcanpWn6g" file-type="wiki" title="Java基础学习指引" type="doc"></cite></p></callout>
+<callout emoji="📌"><p>Java 基础学习指引：Java基础学习指引</p></callout>
 
 # **Java语言**
 
@@ -35,7 +31,7 @@ draft: true
 
 ### Java与C++区别
 
-**参考回答：<cite doc-id="YiR7wOX25iZPFdkSsgocoeJ1nEb" file-type="wiki" title="Java基础面试题" type="doc"></cite>**
+**参考回答：Java基础面试题**
 
 <callout emoji="📌">
 - C++支持多继承，并且有指针的概念，由程序员自己管理内存；
@@ -70,7 +66,35 @@ JVM可以理解成一个软件，不同的平台有不同的版本。我们编�
 > 
 > 除了我们平时最常用的 HotSpot VM 外，还有 J9 VM、Zing VM、JRockit VM 等 JVM 。维基百科上就有常见 JVM 的对比：[Comparison of Java virtual machines](https://en.wikipedia.org/wiki/Comparison_of_Java_virtual_machines) ，感兴趣的可以去看看。并且，你可以在 [Java SE Specifications](https://docs.oracle.com/javase/specs/index.html) 上找到各个版本的 JDK 对应的 JVM 规范。
 > 
-> ![图片styleType图片展示的是Oracle官网上的Java SE Specifications页面，标题为“Java Language and Virtual Machine Specifications”。页面列出了Java SE 18和Java SE 17的规范文档，包括Java语言规范和Java虚拟机规范，分别有HTML和PDF格式的下载选项，还标注了部分规范的预览特性。该图片与文档中介绍JDK和JRE的内容相关，直观呈现了不同Java SE版本对应的规范文档信息。](https://cdn.example.com/blog/Qyv6b6XAooyPMex9VSecxRHinnb.png
+> ![图片styleType图片展示的是Oracle官网上的Java SE Specifications页面，标题为“Java Language and Virtual Machine Specifications”。页面列出了Java SE 18和Java SE 17的规范文档，包括Java语言规范和Java虚拟机规范，分别有HTML和PDF格式的下载选项，还标注了部分规范的预览特性。该图片与文档中介绍JDK和JRE的内容相关，直观呈现了不同Java SE版本对应的规范文档信息。](/images/TMWZbMAnWojERAxCNrscKXtOnNH.webp)
+> 
+> **JDK 和 JRE**
+> 
+> JDK 是 Java Development Kit 缩写，它是功能齐全的 Java SDK。它拥有 JRE 所拥有的一切，还有编译器（javac）和工具（如 javadoc 和 jdb）。它能够创建和编译程序。
+> 
+> JRE 是 Java 运行时环境。它是运行已编译 Java 程序所需的所有内容的集合，包括 Java 虚拟机（JVM），Java 类库，java 命令和其他的一些基础构件。但是，它不能用于创建新程序。
+> 
+> 如果你只是为了运行一下 Java 程序的话，那么你只需要安装 JRE 就可以了。如果你需要进行一些 Java 编程方面的工作，那么你就需要安装 JDK 了。但是，这不是绝对的。有时，即使您不打算在计算机上进行任何 Java 开发，仍然需要安装 JDK。例如，如果要使用 JSP 部署 Web 应用程序，那么从技术上讲，您只是在应用程序服务器中运行 Java 程序。那你为什么需要 JDK 呢？因为应用程序服务器会将 JSP 转换为 Java servlet，并且需要使用 JDK 来编译 servlet。
+> 
+> 最后，总结一下JDK/JRE/JVM，他们三者的关系
+> 
+> **JRE = JVM + Java 核心类库**
+> 
+> **JDK = JRE + Java工具 + 编译器 + 调试器**
+
+
+
+
+
+### **什么是字节码?采用字节码的好处是什么?**
+
+**参考回答：**
+
+> 在 Java 中，JVM 可以理解的代码就叫做字节码（即扩展名为 `.class` 的文件），它不面向任何特定的处理器，只面向虚拟机。Java 语言通过字节码的方式，在一定程度上解决了传统解释型语言执行效率低的问题，同时又保留了解释型语言可移植的特点。所以， Java 程序运行时相对来说还是高效的（不过，和 C++，Rust，Go 等语言还是有一定差距的），而且，由于字节码并不针对一种特定的机器，因此，Java 程序无须重新编译便可在多种不同操作系统的计算机上运行。
+> 
+> **Java 程序从源代码到运行的过程如下图所示：**
+> 
+> ![图片展示了Java程序从源代码到运行的过程。.java文件经javac编译生成.class文件，.class文件通过解释器和JIT（即时编译）转换为机器可理解的代码，最后运行在计算机上。其中，.class文件是关键中间产物，解释器逐行解释执行，执行速度相对较慢，这与上下文提到的Java程序运行时效率及字节码不针对特定机器需重新编译才能在不同操作系统上运行的内容相呼应。](/images/Qyv6b6XAooyPMex9VSecxRHinnb.webp)
 > 
 > 我们需要格外注意的是 `.class->机器码` 这一步。在这一步 JVM 类加载器首先加载字节码文件，然后通过解释器逐行解释执行，这种方式的执行速度会相对比较慢。而且，有些方法和代码块是经常需要被调用的(也就是所谓的热点代码)，所以后面引进了 JIT（just-in-time compilation） 编译器，而 JIT 属于运行时编译。当 JIT 编译器完成第一次编译后，其会将字节码对应的机器码保存下来，下次可以直接使用。而我们知道，机器码的运行效率肯定是高于 Java 解释器的。这也解释了我们为什么经常会说 **Java 是编译与解释共存的语言** 。
 
@@ -100,7 +124,9 @@ AOT 可以提前编译节省启动时间，那为什么不全部使用这种编�
 - **编译型** ：[编译型语言](https://zh.wikipedia.org/wiki/%E7%B7%A8%E8%AD%AF%E8%AA%9E%E8%A8%80) 会通过[编译器](https://zh.wikipedia.org/wiki/%E7%B7%A8%E8%AD%AF%E5%99%A8)将源代码一次性翻译成可被该平台执行的机器码。一般情况下，编译语言的执行速度比较快，开发效率比较低。常见的编译性语言有 C、C++、Go、Rust 等等。
 - **解释型** ：[解释型语言](https://zh.wikipedia.org/wiki/%E7%9B%B4%E8%AD%AF%E8%AA%9E%E8%A8%80)会通过[解释器](https://zh.wikipedia.org/wiki/%E7%9B%B4%E8%AD%AF%E5%99%A8)一句一句的将代码解释（interpret）为机器代码后再执行。解释型语言开发效率比较快，执行速度比较慢。常见的解释性语言有 Python、JavaScript、PHP 等等。
 
-![图片展示了编译型语言源代码与解释型语言源代码的处理流程。编译型语言源代码通过编译器一次性编译完毕，生成机器可理解的代码；解释型语言源代码则通过解释器一句一句解释，同样生成机器可理解的代码。该图与上文提到的Java语言“编译与解释并存”相呼应，直观呈现了编译型和解释型语言在代码处理方式上的区别，帮助理解Java语言在执行效率上的特点。](https://cdn.example.com/blog/%E5%8D%B3%E6%99%82%E7%B7%A8%E8%AD%AF)
+![图片展示了编译型语言源代码与解释型语言源代码的处理流程。编译型语言源代码通过编译器一次性编译完毕，生成机器可理解的代码；解释型语言源代码则通过解释器一句一句解释，同样生成机器可理解的代码。该图与上文提到的Java语言“编译与解释并存”相呼应，直观呈现了编译型和解释型语言在代码处理方式上的区别，帮助理解Java语言在执行效率上的特点。](/images/Qk9ubIxUYoVGnbxwgIjcXYnWn8f.webp)
+
+[即时编译](https://zh.wikipedia.org/wiki/%E5%8D%B3%E6%99%82%E7%B7%A8%E8%AD%AF)
 
 > 在常见的HotSpot虚拟机中，为了避免解释型语言带来的执行效率低问题，采用了即时编译JIT Compile(just in time compilation)技术，将运行频率很高的字节码直接编译为机器指令执行来提高性能。
 > 
@@ -152,7 +178,7 @@ Java 中的注释有三种：
 
 用的比较多的还是单行注释和文档注释，多行注释在实际开发中使用的相对较少。
 
-![图片展示了Java代码示例，包含文档注释和单行注释。文档注释位于类方法`isStoreByValue()`上方，以`/**`开头，以`*/`结尾，内容为该方法的描述。单行注释则在`setBeanClassLoader`方法中，以`//`开头，对代码进行简要说明。图片与上下文紧密相关，直观呈现了文档中提到的单行注释和文档注释在实际代码中的形式，帮助理解注释在Java代码中的应用。](https://cdn.example.com/blog/Wf1Nb8olooptwqxBYzOcXm9RnFe.png
+![图片展示了Java代码示例，包含文档注释和单行注释。文档注释位于类方法`isStoreByValue()`上方，以`/**`开头，以`*/`结尾，内容为该方法的描述。单行注释则在`setBeanClassLoader`方法中，以`//`开头，对代码进行简要说明。图片与上下文紧密相关，直观呈现了文档中提到的单行注释和文档注释在实际代码中的形式，帮助理解注释在Java代码中的应用。](/images/Wf1Nb8olooptwqxBYzOcXm9RnFe.webp)
 
 在我们编写代码的时候，如果代码量比较少，我们自己或者团队其他成员还可以很轻易地看懂代码，但是当项目结构一旦复杂起来，我们就需要用到注释了。注释并不会执行(编译器在编译代码之前会把代码中的所有注释抹掉,字节码中不保留注释)，是我们程序员写给自己看的，注释是你的代码说明书，能够帮助看代码的人快速地理清代码之间的逻辑关系。因此，在写程序的时候随手加上注释是一个非常好的习惯。
 
@@ -681,7 +707,22 @@ public class VariableLengthArgument {
 > 
 > 这 8 种基本数据类型的默认值以及所占空间的大小如下：
 > 
-> ![图片是一张表格，展示了Java中8种基本数据类型的相关信息。表格包含基本类型、位数、字节、默认值、取值范围5列。其中，byte、short、int、long、char、float、double分别对应8、16、32、64、16、32、64位，字节分别为1、2、4、8、2、4、8；默认值分别为0、0、0、0L、'u0000'、0f、0d；取值范围依次为-128 ~ 127、-32768 ~ 32767、-2147483648 ~ 2147483647、-9223372036854775808 ~ 92233720336854775807、0 ~ 65535、1.4E-45 ~ 3.4028235E38、4.9E-324 ~ 1.7976931348623157E308。](https://cdn.example.com/blog/547)
+> ![图片是一张表格，展示了Java中8种基本数据类型的相关信息。表格包含基本类型、位数、字节、默认值、取值范围5列。其中，byte、short、int、long、char、float、double分别对应8、16、32、64、16、32、64位，字节分别为1、2、4、8、2、4、8；默认值分别为0、0、0、0L、'u0000'、0f、0d；取值范围依次为-128 ~ 127、-32768 ~ 32767、-2147483648 ~ 2147483647、-9223372036854775808 ~ 92233720336854775807、0 ~ 65535、1.4E-45 ~ 3.4028235E38、4.9E-324 ~ 1.7976931348623157E308。](/images/Og8UbTeSToHJvHxnnaNccHHgnCf.webp)
+> 
+> 对于 `boolean`，官方文档未明确定义，它依赖于 JVM 厂商的具体实现。逻辑上理解是占用 1 位，但是实际中会考虑计算机高效存储因素。
+> 
+> 另外，Java 的每种基本类型所占存储空间的大小不会像其他大多数语言那样随机器硬件架构的变化而变化。这种所占存储空间大小的不变性是 Java 程序比用其他大多数语言编写的程序更具可移植性的原因之一（《Java 编程思想》2.2 节有提到）。
+> 
+> **注意：**
+> 
+> 1. Java 里使用 `long` 类型的数据一定要在数值后面加上 **L**，否则将作为整型解析。
+> 2. `char a = 'h'`char :单引号，`String a = "hello"` :双引号。
+> 
+> 这八种基本类型都有对应的包装类分别为：`Byte`、`Short`、`Integer`、`Long`、`Float`、`Double`、`Character`、`Boolean` 。
+
+**推荐学习**
+
+[你真的理解 Java 的基础数据类型吗](https://ost.51cto.com/posts/547)
 
 
 
@@ -800,7 +841,11 @@ Java 是一种面向对象语言，很多地方都需要使用对象而不是基
 > 
 > 记住：**所有整型包装类对象之间值的比较，全部使用 equals 方法比较**。
 > 
-> ![图片展示了Java中整型包装类对象值比较的强制规则。说明对于Integer var = ?在-128至127之间的赋值，Integer对象会在IntegerCache.cache产生，会复用已有对象，这个区间内的Integer值可直接使用==进行判断；但区间之外的数据会在堆上产生，不会复用已有对象，推荐使用equals方法进行判断。该图片与上文提到的包装类缓存机制相关，是对缓存机制中值比较规则的补充说明。](https://cdn.example.com/blog/vVwD3S-OdkhZBjx8PwIxbw)
+> ![图片展示了Java中整型包装类对象值比较的强制规则。说明对于Integer var = ?在-128至127之间的赋值，Integer对象会在IntegerCache.cache产生，会复用已有对象，这个区间内的Integer值可直接使用==进行判断；但区间之外的数据会在堆上产生，不会复用已有对象，推荐使用equals方法进行判断。该图片与上文提到的包装类缓存机制相关，是对缓存机制中值比较规则的补充说明。](/images/XiE0b6ulDoXdeNxhT3QcLU58nr7.webp)
+
+**推荐学习：**
+
+[面试官：你知道包装类的缓存机制吗？](https://mp.weixin.qq.com/s/vVwD3S-OdkhZBjx8PwIxbw)
 
 
 
@@ -1250,7 +1295,28 @@ Java不支持多继承的原因：
 > 
 > 我专门画了一张图来描述浅拷贝、深拷贝、引用拷贝：
 > 
-> ![图片展示了引用拷贝、浅拷贝、深拷贝三种对象复制方式的内存结构。引用拷贝中，person1和person1Copy指向同一堆中的Person对象，Address对象也相同；浅拷贝时，person1和person1Copy指向同一堆中的Person对象，但各自有独立的Address对象；深拷贝时，person1和person1Copy各自指向堆中独立的Person对象，且各自有独立的Address对象。此图直观呈现了三种拷贝方式下对象在内存中的状态，与上下文对深拷贝、浅拷贝及引用拷贝的解释相呼应。](https://cdn.example.com/blog/6503.html)
+> ![图片展示了引用拷贝、浅拷贝、深拷贝三种对象复制方式的内存结构。引用拷贝中，person1和person1Copy指向同一堆中的Person对象，Address对象也相同；浅拷贝时，person1和person1Copy指向同一堆中的Person对象，但各自有独立的Address对象；深拷贝时，person1和person1Copy各自指向堆中独立的Person对象，且各自有独立的Address对象。此图直观呈现了三种拷贝方式下对象在内存中的状态，与上下文对深拷贝、浅拷贝及引用拷贝的解释相呼应。](/images/ABkPbvd1MoDUGCxKgqbchc7FnAd.webp)
+
+
+
+### 向上转型，向下转型
+
+**分析**
+
+父类引用指向子类对象为向上转型，向上转型就是把子类对象直接赋给父类引用，不用强制转换。使用向上转型可以调用父类类型中的所有成员，不能调用子类类型中特有成员，最终运行效果看子类的具体实现
+
+子类引用指向父类实例为向下转型，向下转型可以调用子类类型中所有的成员，不过需要注意的是如果父类引用指向的是子类对象，那么在向上转型的过程中是安全的，也就是编译是不会出错误。但是如果子类引用的是父类对象，那么在向下转型的过程中是不安全的，编译不会出错，但是运行时会出现我们开始提到的 Java 强制类型转换异常，一般使用 instanceof 运算符来避免出此类错误。
+
+**参考回答：**
+
+<callout emoji="📌">
+父类引用指向子类实例为向上转型，子类引用指向父类实例为向下转型
+向上转型不用强转，但有类型丢失问题，向下转型要强转，但是有安全问题
+</callout>
+
+**推荐学习**
+
+[Java对象类型转换:向上转型和向下转型](http://c.biancheng.net/view/6503.html)
 
 
 
@@ -1566,7 +1632,38 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 > 
 > JDK 官方就说了绝大部分字符串对象只包含 Latin-1 可表示的字符。
 > 
-> ![图片为一段关于String类的动机说明。指出当前String类字符存储在char数组中，每个字符占用两个字节。大量应用数据表明字符串是堆使用的主要组成部分，且大多数字符串对象仅包含Latin - 1字符。此类字符仅需一个字节存储，因此此类String对象内部char数组一半空间未被使用。图片与上下文紧密相关，是对String类不可变特性的背景介绍。](https://cdn.example.com/blog/GenxbYs1ioPg2fxsbQDchpwmnYe.png
+> ![图片为一段关于String类的动机说明。指出当前String类字符存储在char数组中，每个字符占用两个字节。大量应用数据表明字符串是堆使用的主要组成部分，且大多数字符串对象仅包含Latin - 1字符。此类字符仅需一个字节存储，因此此类String对象内部char数组一半空间未被使用。图片与上下文紧密相关，是对String类不可变特性的背景介绍。](/images/CqyybAJVEogONLxc4sIcj1j0ng2.webp)
+> 
+> 如果字符串中包含的汉字超过 Latin-1 可表示范围内的字符，`byte` 和 `char` 所占用的空间是一样的。
+> 
+> 这是官方的介绍：https://openjdk.java.net/jeps/254 。
+
+**参考回答：**
+
+<callout emoji="📌">
+**String如何实现不可变的？**
+1. 保存字符串的数组被 final 修饰且为私有的，并且String 类没有提供/暴露修改这个字符串的方法。
+2. String 类被 final 修饰导致其不能被继承，进而避免了子类破坏 String 不可变。
+</callout>
+
+
+
+### 字符串拼接用“+” 还是 StringBuilder?
+
+**参考回答：**
+
+> Java 语言本身并不支持运算符重载，“+”和“+=”是专门为 String 类重载过的运算符，也是 Java 中仅有的两个重载过的运算符。
+> 
+> ```Java
+> String str1 = "he";
+> String str2 = "llo";
+> String str3 = "world";
+> String str4 = str1 + str2 + str3;
+> ```
+> 
+> 上面的代码对应的字节码如下：
+> 
+> ![图片展示了Java中使用“+”进行字符串拼接的字节码代码。其中，第9行创建了StringBuilder对象，第17行调用StringBuilder的append方法，第28行调用toString方法。该图片与上下文紧密相关，通过字节码代码直观呈现了字符串拼接时，编译器通过StringBuilder调用append方法实现拼接，拼接完成后再调用toString得到String对象的过程，解释了字符串拼接的实现机制。](/images/GenxbYs1ioPg2fxsbQDchpwmnYe.webp)
 > 
 > 可以看出，字符串对象通过“+”的字符串拼接方式，实际上是通过 `StringBuilder` 调用 `append()` 方法实现的，拼接完成之后调用 `toString()` 得到一个 `String` 对象 。
 > 
@@ -1583,7 +1680,7 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 > 
 > `StringBuilder` 对象是在循环内部被创建的，这意味着每循环一次就会创建一个 `StringBuilder` 对象。
 > 
-> ![图片展示了Java代码中循环内部创建`StringBuilder`对象的字节码。在第32行，`new #7 <java/lang/StringBuilder>`指令用于创建`StringBuilder`对象，箭头指向该行代码。第68行`goto 32 (-36)`指令表示循环结束返回到第32行。上下文提到在循环内使用“+”进行字符串拼接时，编译器不会创建单个`StringBuilder`以复用，会导致创建过多`StringBuilder`对象，此图直观呈现了循环内部创建`StringBuilder`对象的情况，与上下文内容紧密相关。](https://cdn.example.com/blog/Tw5ebrzWdoQ31ixzPHwcADoVnUe.png
+> ![图片展示了Java代码中循环内部创建`StringBuilder`对象的字节码。在第32行，`new #7 <java/lang/StringBuilder>`指令用于创建`StringBuilder`对象，箭头指向该行代码。第68行`goto 32 (-36)`指令表示循环结束返回到第32行。上下文提到在循环内使用“+”进行字符串拼接时，编译器不会创建单个`StringBuilder`以复用，会导致创建过多`StringBuilder`对象，此图直观呈现了循环内部创建`StringBuilder`对象的情况，与上下文内容紧密相关。](/images/Tw5ebrzWdoQ31ixzPHwcADoVnUe.webp)
 > 
 > 如果直接使用 `StringBuilder` 对象进行字符串拼接的话，就不会存在这个问题了。
 > 
@@ -1596,7 +1693,7 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 > System.out.println(s);
 > ```
 > 
-> ![图片展示的是Java代码中使用`StringBuilder`对象进行字符串拼接的字节码指令。从第23行开始，`new`指令创建`StringBuilder`对象，第24行`invokespecial`指令调用`StringBuilder`的构造方法，第28行`aload_1`指令加载`StringBuilder`对象，后续指令依次进行字符串拼接操作，如`invokevirtual`指令调用`append`方法等，最后`goto`指令跳转。该图片与上下文紧密相关，直观呈现了使用`StringBuilder`进行字符串拼接的字节码执行过程。](https://cdn.example.com/blog/J9QEbtsXeoFDYSxJ0Igcf0qLn6g.png
+> ![图片展示的是Java代码中使用`StringBuilder`对象进行字符串拼接的字节码指令。从第23行开始，`new`指令创建`StringBuilder`对象，第24行`invokespecial`指令调用`StringBuilder`的构造方法，第28行`aload_1`指令加载`StringBuilder`对象，后续指令依次进行字符串拼接操作，如`invokevirtual`指令调用`append`方法等，最后`goto`指令跳转。该图片与上下文紧密相关，直观呈现了使用`StringBuilder`进行字符串拼接的字节码执行过程。](/images/J9QEbtsXeoFDYSxJ0Igcf0qLn6g.webp)
 > 
 > 如果你使用 IDEA 的话，IDEA 自带的代码检查机制也会提示你修改代码。
 
@@ -1646,13 +1743,24 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 > 
 > 对应的字节码：
 > 
-> ![图片展示了Java中String类构造方法的字节码代码。第0步在堆中创建一个String对象，此时未被初始化；第4步在堆中创建字符串“abc”并在字符串常量池中保存对应的引用；第6步调用构造方法对第0步创建的String对象赋值。该图片与上文介绍的String类构造方法字节码内容相关，直观呈现了字节码代码的执行过程，帮助理解String对象的创建和初始化机制。](https://cdn.example.com/blog/ 下面这段代码只会在堆中创建 1 个字符串对象“abc”
+> ![图片展示了Java中String类构造方法的字节码代码。第0步在堆中创建一个String对象，此时未被初始化；第4步在堆中创建字符串“abc”并在字符串常量池中保存对应的引用；第6步调用构造方法对第0步创建的String对象赋值。该图片与上文介绍的String类构造方法字节码内容相关，直观呈现了字节码代码的执行过程，帮助理解String对象的创建和初始化机制。](/images/IPqgbHOmeoznElxAQmrch7ycneS.webp)
+> 
+> `ldc` 命令用于判断字符串常量池中是否保存了对应的字符串对象的引用，如果保存了的话直接返回，如果没有保存的话，会在堆中创建对应的字符串对象并将该字符串对象的引用保存到字符串常量池中。
+> 
+> 2、如果字符串常量池中已存在字符串对象“abc”的引用，则只会在堆中创建 1 个字符串对象“abc”。
+> 
+> 示例代码（JDK 1.8）：
+> 
+> ```Java
+> // 字符串常量池中已存在字符串对象“abc”的引用String 
+> s1 = "abc";
+> // 下面这段代码只会在堆中创建 1 个字符串对象“abc”
 > String s2 = new String("abc");
 > ```
 > 
 > 对应的字节码：
 > 
-> ![图片图片展示了Java中String类构造方法对应的字节码代码。其中，0位置的`ldc #2 <abc>`命令不会在堆中创建新的字符串对象“abc”，因为0位置已经执行上执行了一次`ldc`命令，已在堆中创建过一次字符串对象“abc”。7位置的`ldc #2 <abc>`同样不会在堆中创建新的字符串对象“abc”，因为0位置已执行过一次`ldc`命令。该图片与上文关于字符串常量池中已存在在堆中创建1个字符串对象“abc”的内容相呼应，直观呈现了相关字节码操作。](https://cdn.example.com/blog/XgJebaecdonlihx6KSvcvSOHnHg.png
+> ![图片图片展示了Java中String类构造方法对应的字节码代码。其中，0位置的`ldc #2 <abc>`命令不会在堆中创建新的字符串对象“abc”，因为0位置已经执行上执行了一次`ldc`命令，已在堆中创建过一次字符串对象“abc”。7位置的`ldc #2 <abc>`同样不会在堆中创建新的字符串对象“abc”，因为0位置已执行过一次`ldc`命令。该图片与上文关于字符串常量池中已存在在堆中创建1个字符串对象“abc”的内容相呼应，直观呈现了相关字节码操作。](/images/XgJebaecdonlihx6KSvcvSOHnHg.webp)
 > 
 > 这里就不对上面的字节码进行详细注释了，7 这个位置的 `ldc` 命令不会在堆中创建新的字符串对象“abc”，这是因为 0 这个位置已经执行了一次 `ldc` 命令，已经在堆中创建过一次字符串对象“abc”了。7 这个位置执行 `ldc` 命令会直接返回字符串常量池中字符串对象“abc”对应的引用。
 
@@ -1710,13 +1818,13 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 
 > **注意** ：比较 String 字符串的值是否相等，可以使用 `equals()` 方法。 `String` 中的 `equals` 方法是被重写过的。 `Object` 的 `equals` 方法是比较的对象的内存地址，而 `String` 的 `equals` 方法比较的是字符串的值是否相等。如果你使用 `==` 比较两个字符串是否相等的话，IDEA 还是提示你使用 `equals()` 方法替换。
 
-> ![图片展示了Java代码中关于字符串操作的代码片段及代码提示。代码中定义了两个字符串变量str1和str2，以及通过“+”运算符拼接得到的str3和str4。在输出str3和str4时，代码提示可将“==”替换为“equals()”或“null-safe 'equals()'”。该图片与上文提到的字符串常量池相关，通过代码示例直观呈现了字符串拼接操作在编译期和运行时的不同处理方式，以及编译器进行常量折叠优化时可能遇到的代码提示问题。](https://cdn.example.com/blog/IAg1bk7WAoUqajx7SmacDuQ3nhe.png
+> ![图片展示了Java代码中关于字符串操作的代码片段及代码提示。代码中定义了两个字符串变量str1和str2，以及通过“+”运算符拼接得到的str3和str4。在输出str3和str4时，代码提示可将“==”替换为“equals()”或“null-safe 'equals()'”。该图片与上文提到的字符串常量池相关，通过代码示例直观呈现了字符串拼接操作在编译期和运行时的不同处理方式，以及编译器进行常量折叠优化时可能遇到的代码提示问题。](/images/IAg1bk7WAoUqajx7SmacDuQ3nhe.webp)
 > 
 > **对于编译期可以确定值的字符串，也就是常量字符串 ，jvm 会将其存入字符串常量池。并且，字符串常量拼接得到的字符串常量在编译阶段就已经被存放字符串常量池，这个得益于编译器的优化。**
 > 
 > 在编译过程中，Javac 编译器（下文中统称为编译器）会进行一个叫做 **常量折叠(Constant Folding)** 的代码优化。《深入理解 Java 虚拟机》中是也有介绍到：
 > 
-> ![图片展示了《深入理解Java虚拟机》中关于Java编译器常量折叠的内容。编译器在编译过程中，会对源代码进行优化，其中常量折叠是极少量的优化措施之一，代码优化几乎都在即时编译器中进行。图片中还呈现了编译器对源代码的优化示例，如将int a = 1; c = a + c;等语句转换为int d = a + c;等，以及char a = 'c'; c = a + c;等语句转换为char d = a + c;等。该图片与上下文紧密相关，是对上下文介绍的编译器优化内容的补充说明。](https://cdn.example.com/blog/YhLsbIhb8o5vwjxAuBXc8IMrndh.png
+> ![图片展示了《深入理解Java虚拟机》中关于Java编译器常量折叠的内容。编译器在编译过程中，会对源代码进行优化，其中常量折叠是极少量的优化措施之一，代码优化几乎都在即时编译器中进行。图片中还呈现了编译器对源代码的优化示例，如将int a = 1; c = a + c;等语句转换为int d = a + c;等，以及char a = 'c'; c = a + c;等语句转换为char d = a + c;等。该图片与上下文紧密相关，是对上下文介绍的编译器优化内容的补充说明。](/images/YhLsbIhb8o5vwjxAuBXc8IMrndh.webp)
 > 
 > 常量折叠会把常量表达式的值求出来作为常量嵌在最终生成的代码中，这是 Javac 编译器会对源代码做的极少量优化措施之一(代码优化几乎都在即时编译器中进行)。
 > 
@@ -1777,7 +1885,17 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 
 说出异常分类，清楚错误（error）和异常（exception） 的区别，运行时异常和编译异常的区别，可检查异常和不可检测异常区别
 
-![图片展示了Java异常体系结构图。Throwable是异常的根类，分为Exception和Error两类。Exception下有RuntimeException和非运行时异常，其中RuntimeException包含IndexOutOfBoundsException、IllegalArgumentException等；非运行时异常有IOException、SQLException等。Error下有IOError、ThreadDeath、AssertionError。该图与文档中“Java的异常体系”部分内容相关，直观呈现了异常分类及继承关系，帮助理解异常分类及区别。](https://cdn.example.com/blog/java-basic-x-exception.html)
+![图片展示了Java异常体系结构图。Throwable是异常的根类，分为Exception和Error两类。Exception下有RuntimeException和非运行时异常，其中RuntimeException包含IndexOutOfBoundsException、IllegalArgumentException等；非运行时异常有IOException、SQLException等。Error下有IOError、ThreadDeath、AssertionError。该图与文档中“Java的异常体系”部分内容相关，直观呈现了异常分类及继承关系，帮助理解异常分类及区别。](/images/Ii1PbvorLoB7tOxBS8ic8aZZn3e.webp)
+
+**参考回答：**
+
+<callout emoji="📌">
+异常主要分为 error 和 exception 两种，都继承自 throwable，error 就是虚拟机异常，程序无法干预的致命错误，exception 分为两类，必须要显示处理的编译时异常，例如 EOFExcetion 和 FileNotFoundException，和不需要显示处理的运行时异常，如 NullPointException
+</callout>
+
+**推荐阅读**
+
+[Java 基础 - 异常机制详解](https://pdai.tech/md/java/basic/java-basic-x-exception.html)
 
 
 
@@ -2101,13 +2219,65 @@ SPI 将服务接口和具体的服务实现分离开来，将服务调用方和�
 很多框架都使用了 Java 的 SPI 机制，比如：Spring 框架、数据库加载驱动、日志接口、以及 Dubbo 的扩展实现等等。
 </callout>
 
-![图片展示了Dubbo框架中SPI扩展实现的相关内容。标题为“SPI扩展实现”，下方列出多项扩展类型，包括协议扩展、调用拦截扩展、引用监听扩展、暴露监听扩展、集群扩展、路由扩展、负载均衡扩展、合并结果扩展、注册中心扩展、监控中心扩展、扩展点加载扩展、动态代理扩展等。该图片与文档中介绍Dubbo框架使用Java的SPI机制的内容相关，直观呈现了Dubbo框架中SPI扩展实现的多种类型。](https://cdn.example.com/blog/O）同步非阻塞 IO，服务器实现模式为一个请求一个线程，即客户端发送的连接请求都会注册到多路复用器上，多路复用器轮询到连接有 IO 请求时才启动一个线程进行处理。NIO 方式适用于连接数目多且连接比较短 (轻操作)的架构，比如聊天服务器，并发局限于应用中，编程比较复杂，JDK1.4 开始支持
+![图片展示了Dubbo框架中SPI扩展实现的相关内容。标题为“SPI扩展实现”，下方列出多项扩展类型，包括协议扩展、调用拦截扩展、引用监听扩展、暴露监听扩展、集群扩展、路由扩展、负载均衡扩展、合并结果扩展、注册中心扩展、监控中心扩展、扩展点加载扩展、动态代理扩展等。该图片与文档中介绍Dubbo框架使用Java的SPI机制的内容相关，直观呈现了Dubbo框架中SPI扩展实现的多种类型。](/images/SDbWbBzOZo371qxQ8SHcFejlnAd.webp)
+
+
+
+### SPI 和 API 有什么区别？
+
+**那 SPI 和 API 有啥区别？**
+
+**参考回答：**
+
+> 说到 SPI 就不得不说一下 API 了，从广义上来说它们都属于接口，而且很容易混淆。下面先用一张图说明一下：
+> 
+> ![图片展示了API和SPI的简单图示。上图是API简单图示，调用方通过接口调用实现方的实现，实现方提供能力；下图是SPI简单图示，调用方通过接口调用实现方的实现，实现方提供服务。上下文介绍SPI概念，即服务调用方和服务实现方之间引入接口，调用方确定接口规则，不同厂商根据规则实现接口，提供服务。图片直观呈现了API和SPI的结构差异，辅助理解SPI的工作原理。](/images/DCgAbGigPoXXSaxgJw1cfP0Yn4g.webp)
+> 
+> 一般模块之间都是通过接口进行通讯，那我们在服务调用方和服务实现方（也称服务提供者）之间引入一个“接口”。
+> 
+> 当实现方提供了接口和实现，我们可以通过调用实现方的接口从而拥有实现方给我们提供的能力，这就是 API ，这种接口和实现都是放在实现方的。
+> 
+> 当接口存在于调用方这边时，就是 SPI ，由接口调用方确定接口规则，然后由不同的厂商去根据这个规则对这个接口进行实现，从而提供服务。
+> 
+> 举个通俗易懂的例子：公司 H 是一家科技公司，新设计了一款芯片，然后现在需要量产了，而市面上有好几家芯片制造业公司，这个时候，只要 H 公司指定好了这芯片生产的标准（定义好了接口标准），那么这些合作的芯片公司（服务提供者）就按照标准交付自家特色的芯片（提供不同方案的实现，但是给出来的结果是一样的）。
+
+
+
+### SPI 的优缺点？
+
+**参考回答：**
+
+<callout emoji="📌">
+通过 SPI 机制能够大大地提高接口设计的灵活性，但是 SPI 机制也存在一些缺点，比如：
+- 需要遍历加载所有的实现类，不能做到按需加载，这样效率还是相对较低的。
+- 当多个 `ServiceLoader` 同时 `load` 时，会有并发问题。
+</callout>
+
+
+
+# IO
+
+### BIO/NIO/AIO 有什么区别
+
+**分析**
+
+说清楚同步与异步，阻塞与非阻塞的区别
+
+- **BIO: 同步阻塞式IO**   打个比喻您打了专车，在您没有到之前司机就在出发地等您上车。您上车之后司机专门送您到目的地。在这个例子中您扮演着IO中的网络事件，司机扮演着处理网络事件的线程。整个过程中您如果没有任何事件发生司机一直都在等待这就是同步阻塞。
+- **NIO:同步非阻塞IO**   银行柜员在等待人办理银行业务，人们去银行后首先要到取号机上取号然后等待对应的柜台叫号。在这个例子中银行柜员扮演着selector，办理银行业务的人扮演者网络事件，而取号机扮演者register的作用，银行柜台就是channel。整个过程中当没有人来办业务时，柜员是可以去做其他事情这就是非阻塞。
+- **AIO:异步非阻塞IO**   您点外卖后就去忙其他的事情了，等骑手把外卖送达后打电话告诉您外卖放外卖柜子里了；您闲下来的时候去取外卖。在这个例子里您扮演着处理网络事件的线程，外卖是网络事件；在这个过程中您可以在外卖还没有送来的时候做些其他的事情，等外卖送达后只是向您发送了一个外卖送达的事件。这就是异步和非阻塞。
+
+**参考回答：**
+
+<callout emoji="📌">
+BIO （Blocking IO）同步阻塞 IO，服务器实现模式为一个连接一个线程，即客户端有连接请求时服务器就需要启动一个线程进行处理，如果这个连接不做任何事情会造成不必要的线程开销，可以通过线程池机制来改善。BIO方式适用于连接数目比较小且固定的架构，这种方式对服务端资源要求比较高，并发局限于应用中，在 JDK1.4 以前是唯一的 IO
+NIO （Non-blocking I/O）同步非阻塞 IO，服务器实现模式为一个请求一个线程，即客户端发送的连接请求都会注册到多路复用器上，多路复用器轮询到连接有 IO 请求时才启动一个线程进行处理。NIO 方式适用于连接数目多且连接比较短 (轻操作)的架构，比如聊天服务器，并发局限于应用中，编程比较复杂，JDK1.4 开始支持
 AIO (Asynchronous IO) 异步非阻塞 IO，服务器实现模式为一个有效请求一个线程，客户端的I0请求都是由操作系统先完成了再通知服务器启动线程进行处理。AIO方式适用于连接数目多且连接比较长(重操作)的架构，比如相册服务器，充分调用OS参与并发操作，编程比较复杂，JDK1.7 开始支持
 </callout>
 
 **推荐阅读**
 
-<cite doc-id="NsJywKPfzi4iv0kcrUlcanpWn6g" file-type="wiki" title="Java基础学习指引" type="doc"></cite>（Java I/O）
+Java基础学习指引（Java I/O）
 
 
 
@@ -2147,7 +2317,7 @@ AIO (Asynchronous IO) 异步非阻塞 IO，服务器实现模式为一个有效�
 
 **推荐阅读**
 
-<cite doc-id="NsJywKPfzi4iv0kcrUlcanpWn6g" file-type="wiki" title="Java基础学习指引" type="doc"></cite>（Java I/O-序列化）
+Java基础学习指引（Java I/O-序列化）
 
 
 
@@ -2173,4 +2343,4 @@ AIO (Asynchronous IO) 异步非阻塞 IO，服务器实现模式为一个有效�
 
 **推荐阅读：**
 
-<cite doc-id="NsJywKPfzi4iv0kcrUlcanpWn6g" file-type="wiki" title="Java基础学习指引" type="doc"></cite>（Java 8 新特性）
+Java基础学习指引（Java 8 新特性）

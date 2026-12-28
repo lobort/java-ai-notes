@@ -16,7 +16,7 @@ draft: true
 
 可观测的核心抽象是：一次请求等于一个 trace，一个 trace 由若干有序的 step 组成，每个 step 对应链路里一个节点。请求过程中 `TraceCollector` 逐节点采集耗时、token、状态等，请求结束 persist 落库到 agent_trace 表。成本这条线复用 trace 聚合好的总 token，按租户记进 token_usage 表。最后查询接口把数据取出来供前端可视化。
 
-![图片展示了TraceCollector逐节点采集一次请求的Trace流程。用户发起请求生成trace_id，trace_id为trace_a1b2c3d4e5f67890，全链路共享同一trace_id。流程依次经过inter_router、api_diagnostic、billing、doc_reg、summarize、security等步骤，每个步骤有耗时、Token用量、命中知识/文档数量等KPI示例。箭头和数字序号标识了各步骤，绿色、红色标识执行状态，直观呈现了请求在各环节的执行情况。](https://cdn.example.com/blog/JxSLbNpVRob92gx2OxhclhXBncJ.png)
+![图片展示了TraceCollector逐节点采集一次请求的Trace流程。用户发起请求生成trace_id，trace_id为trace_a1b2c3d4e5f67890，全链路共享同一trace_id。流程依次经过inter_router、api_diagnostic、billing、doc_reg、summarize、security等步骤，每个步骤有耗时、Token用量、命中知识/文档数量等KPI示例。箭头和数字序号标识了各步骤，绿色、红色标识执行状态，直观呈现了请求在各环节的执行情况。](/images/JxSLbNpVRob92gx2OxhclhXBncJ.webp)
 
 代码分三块：`trace.py` 是采集器、`cost.py` 是成本统计、`api/traces.py` 是查询接口。按"先写采集、再写落库、然后成本、最后查询"的顺序，这一篇分四步：
 
@@ -100,7 +100,7 @@ class timer:
 
 `TraceCollector` 在编排入口（supervisor.run）创建，通过闭包传进 build_graph 的图里，每个节点执行时调 `trace.step`。trace.trace_id 还被塞进 ToolContext，这样工具调用日志（tool_call_log）也带同一个 trace_id，trace 和工具调用就关联起来了。
 
-![图片展示了Trace落库与查询流程。左侧是内存中的step列表，包含name、status、input、output、error等信息。中间是agent_trace表，记录step_id、trace_id、step_order、latency等数据，有persist步骤解包、持久化等操作。右侧是Trace列表，有trace_id、conversation_id等字段。底部有“一条Trace = 一个trace_id 贯穿全链路：每个step一条记录（step_order 保序），便于可视化与定位排查”说明。该图与上下文介绍的Trace落库相关，直观呈现了Trace的落库与查询步骤。](https://cdn.example.com/blog/TsXybxYvJoPwT6xwwDzcK2GunHb.png)
+![图片展示了Trace落库与查询流程。左侧是内存中的step列表，包含name、status、input、output、error等信息。中间是agent_trace表，记录step_id、trace_id、step_order、latency等数据，有persist步骤解包、持久化等操作。右侧是Trace列表，有trace_id、conversation_id等字段。底部有“一条Trace = 一个trace_id 贯穿全链路：每个step一条记录（step_order 保序），便于可视化与定位排查”说明。该图与上下文介绍的Trace落库相关，直观呈现了Trace的落库与查询步骤。](/images/TsXybxYvJoPwT6xwwDzcK2GunHb.webp)
 
 落库有了，下一步写成本统计。
 
@@ -185,7 +185,7 @@ async def list_traces(conversation_id=None, tenant_id=None, request_id=None,
 
 两个反查的巧妙处：按 request_id 查时，先去 tool_call_log 找参数摘要里含这个 request_id 的工具调用、再反查出对应 trace；按 ticket_id 查时，先找工单关联的会话、再查这个会话的 trace。用户报障时往往只给得出一个 request_id 或工单号，运维就能凭这个反查出当时那条完整链路，不用先知道 trace_id。
 
-![图片展示了可观测与成本实现中成本统计数据流，从trace到记录、存储、按租户聚合再到成本看板。trace生成的总token被写入token_usage表表，按租户聚合后，各租户Token用量（总耗）在Metrics看板呈现。此图与上下文紧密相关，直观呈现了可观测与成本复用同一份total_tokens，不重复计算的流程，是可观测与成本实现的可视化说明。](https://cdn.example.com/blog/QC3nbikYzo4YLxxVOURc84Hjngc.png)
+![图片展示了可观测与成本实现中成本统计数据流，从trace到记录、存储、按租户聚合再到成本看板。trace生成的总token被写入token_usage表表，按租户聚合后，各租户Token用量（总耗）在Metrics看板呈现。此图与上下文紧密相关，直观呈现了可观测与成本复用同一份total_tokens，不重复计算的流程，是可观测与成本实现的可视化说明。](/images/QC3nbikYzo4YLxxVOURc84Hjngc.webp)
 
 至此可观测与成本就完整了。
 

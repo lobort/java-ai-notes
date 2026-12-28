@@ -6,8 +6,6 @@ category: "工具与环境"
 tags: [操作系统, JVM]
 draft: true
 ---
-<title>Go内存管理</title>
-
 关于go堆栈内存不是很清楚可先看这篇文章：https://juejin.cn/post/7135670650353483783
 
 > **| 导语现代高级编程语言管理内存的方式分自动和手动两种。手动管理内存的典型代表是C和C++，编写代码过程中需要主动申请或者释放内存；而Java 和Go等语言使用自动的内存管理系统，由内存分配器和垃圾收集器来代为分配和回收内存，开发者只需关注业务代码而无需关注底层内存分配和回收，虽然语言帮我们处理了这部分但是还是有必要去了解一下底层的架构设计和执行逻辑，这样可以更好的掌握一门语言，本文主要以go内存管理为切入点再到go垃圾回收，系统的讲解一下go自动内存管理系统的设计和原理，由于篇幅有限略去了go垃圾回收三色标记屏障技术这一块，有兴趣的推荐去看下《go语言设计和实现》。此文目的是抛砖引玉，欢迎各位交流探讨。**
@@ -16,12 +14,139 @@ draft: true
 
 go内存管理是借鉴了TCMalloc的设计思想，TCMalloc全称Thead-Caching Malloc，是google开发的内存分配器，为了方便理解下面的go内存管理，有必要要先熟悉一下TCMalloc。 
 
-![图片展示了TCMalloc内存管理架构。左侧为系统内存，中间是PageHeap，包含span list1至span list12及large span list，span list12与large span list间有箭头。右侧是Thread Cache，有Thread Cache 1、Thread Cache 2、Thread Cache n，每个Cache包含多个size class 0的空闲内存块链表，链表间有箭头。Thread Cache与应用间有箭头，表示大对象流向应用。该图直观呈现了TCMalloc内存管理中系统内存、PageHeap、Thread Cache及应用之间的关系。](https://cdn.example.com/blog/    66      32768       32768        1           0     12.50%
+![图片展示了TCMalloc内存管理架构。左侧为系统内存，中间是PageHeap，包含span list1至span list12及large span list，span list12与large span list间有箭头。右侧是Thread Cache，有Thread Cache 1、Thread Cache 2、Thread Cache n，每个Cache包含多个size class 0的空闲内存块链表，链表间有箭头。Thread Cache与应用间有箭头，表示大对象流向应用。该图直观呈现了TCMalloc内存管理中系统内存、PageHeap、Thread Cache及应用之间的关系。](/images/boxcnC4UDvDFH1W41M4diG5jMYb.webp)
+
+## **1.1 Page**
+
+操作系统对内存管理以页为单位，TCMalloc也是这样，只不过TCMalloc里的Page大小与操作系统里的大小并不一定相等，而是倍数关系。
+
+## **1.2 Span**
+
+一组连续的Page被称为Span，比如可以有4个页大小的Span，也可以有8个页大小的Span，Span比Page高一个层级，是为了方便管理一定大小的内存区域，Span是TCMalloc中内存管理的基本单位。
+
+## **1.3 ThreadCache**
+
+每个线程各自的Cache，一个Cache包含多个空闲内存块链表，每个链表连接的都是内存块，同一个链表上内存块的大小是相同的，也可以说按内存块大小，给内存块分了个类，这样可以根据申请的内存大小，快速从合适的链表选择空闲内存块。由于每个线程有自己的ThreadCache，所以ThreadCache访问是无锁的。
+
+## **1.4 CentralCache**
+
+是所有线程共享的缓存，也是保存的空闲内存块链表，链表的数量与ThreadCache中链表数量相同，当ThreadCache内存块不足时，可以从CentralCache取，当ThreadCache内存块多时，可以放回CentralCache。由于CentralCache是共享的，所以它的访问是要加锁的。
+
+## **1.5 PageHeap**
+
+PageHeap是堆内存的抽象，PageHeap存的也是若干链表，链表保存的是Span，当CentralCache没有内存的时，会从PageHeap取，把1个Span拆成若干内存块，添加到对应大小的链表中，当CentralCache内存多的时候，会放回PageHeap
+
+## **1.6 TCMalloc对象分配**
+
+小对象直接从ThreadCache分配，若ThreadCache不够则从CentralCache中获取内存，CentralCache内存不够时会再从PageHeap获取内存，大对象在PageHeap中选择合适的页组成span用于存储数据。
+
+# **2. Go内存管理**
+
+经过上一节对TCMalloc内存管理的描述，对接下来理解go的内存管理会有大致架构的熟悉，go内存管理架构取之TCMalloc不过在细节上有些出入，先来看一张go内存管理的架构图
+
+![图片展示了Go内存管理架构图。左侧为虚拟内存，右侧为应用。中间部分有mheap、mccentral、arenas等模块，mheap下有free、scav等子模块，mccentral下有Span等。右侧还有P0、P2、P10等mcache模块，P0下有Span等。图中浅蓝色长方形代表1个Page，淡紫色长方形代表1个Span，由16个连续Page组成的1个Span。该图直观呈现了Go内存管理架构，与上下文对Page、Span等概念的介绍相呼应。](/images/boxcnXGSfFoCOebI5KVZKBAI2We.webp)
+
+## **2.1 Page**
+
+和TCMalloc中page相同，上图中最下方浅蓝色长方形代表一个page
+
+## **2.2 Span**
+
+与TCMalloc中的Span相同，Span是go内存管理的基本单位，代码中为 `mspan` ，一组连续的Page组成1个Span，所以上图一组连续的浅蓝色长方形代表的是一组Page组成的1个Span，另外，1个淡紫色长方形为1个Span。
+
+## **2.3 mcache**
+
+mcache与TCMalloc中的ThreadCache类似，mcache保存的是各种大小的Span，并按Span class分类，小对象直接从mcache分配内存，它起到了缓存的作用，并且可以无锁访问。 但mcache与ThreadCache也有不同点，TCMalloc中是每个线程1个ThreadCache，Go中是每个P拥有1个mcach，因为在Go程序中，当前最多有GOMAXPROCS个线程在运行，所以最多需要GOMAXPROCS个mcache就可以保证各线程对mcache的无锁访问，下图是G，P，M三者之间的关系 
+
+![图片展示了Go程序中G、P、M三者之间的关系。最底层是物理多核CPU，其上是操作系统调度器的Kernel Thread，再上是逻辑Processor，每个逻辑Processor对应一个P，且最多有GOMAXPROCS个P。每个P下有多个G，G是基本单元。最上层是Goroutine调度器，其下有G，G是Goroutine。此外，还有Global队列和P的Local队列，分别用于存放G。该图直观呈现了Go程序中各单元的层级关系。](/images/boxcnHAyQKXvAxvj3kZ19osWbVe.webp)
+
+## **2.4 mcentral**
+
+mcentral与TCMalloc中的CentralCache类似，是所有线程共享的缓存，需要加锁访问，它按Span class对Span分类，串联成链表，当mcache的某个级别Span的内存被分配光时，它会向mcentral申请1个当前级别的Span。 但mcentral与CentralCache也有不同点，CentralCache是每个级别的Span有1个链表，mcache是每个级别的Span有2个链表。
+
+## **2.5 mheap**
+
+mheap与TCMalloc中的PageHeap类似，它是堆内存的抽象，把从OS（系统）申请出的内存页组织成Span，并保存起来。当mcentral的Span不够用时会向mheap申请，mheap的Span不够用时会向OS申请，向OS的内存申请是按页来的，然后把申请来的内存页生成Span组织起来，同样也是需要加锁访问的。 但mheap与PageHeap也有不同点：mheap把Span组织成了树结构，而不是链表，并且还是2棵树，然后把Span分配到heapArena进行管理，它包含地址映射和span是否包含指针等位图，这样做的主要原因是为了更高效的利用内存：分配、回收和再利用。
+
+## **2.6 内存分配**
+
+Go中的内存分类并不像TCMalloc那样分成小、中、大对象，但是它的小对象里又细分了一个Tiny对象，Tiny对象指大小在1Byte到16Byte之间并且不包含指针的对象。小对象和大对象只用大小划定，无其他区分，其中小对象大小在16Byte到32KB之间，大对象大小大于32KB。 **span规格分类** 上面说到go的内存管理基本单位是span，且span有不同的规格，要想区分出不同的的span，我们必须要有一个标识，每个span通过spanclass标识属于哪种规格的span，golang的span规格一共有67种，具体如下：
+
+```Go
+//from runtime.gosizeclasses.go
+
+// class  bytes/obj  bytes/span  objects  tail waste  max waste
+//     1          8        8192     1024           0     87.50%
+//     2         16        8192      512           0     43.75%
+//     3         32        8192      256           0     46.88%
+//     4         48        8192      170          32     31.52%
+//     5         64        8192      128           0     23.44%
+//     6         80        8192      102          32     19.07%
+//     7         96        8192       85          32     15.95%
+//     8        112        8192       73          16     13.56%
+//     9        128        8192       64           0     11.72%
+//    10        144        8192       56         128     11.82%
+//    11        160        8192       51          32      9.73%
+//    12        176        8192       46          96      9.59%
+//    13        192        8192       42         128      9.25%
+//    14        208        8192       39          80      8.12%
+//    15        224        8192       36         128      8.15%
+//    16        240        8192       34          32      6.62%
+//    17        256        8192       32           0      5.86%
+//    18        288        8192       28         128     12.16%
+//    19        320        8192       25         192     11.80%
+//    20        352        8192       23          96      9.88%
+//    21        384        8192       21         128      9.51%
+//    22        416        8192       19         288     10.71%
+//    23        448        8192       18         128      8.37%
+//    24        480        8192       17          32      6.82%
+//    25        512        8192       16           0      6.05%
+//    26        576        8192       14         128     12.33%
+//    27        640        8192       12         512     15.48%
+//    28        704        8192       11         448     13.93%
+//    29        768        8192       10         512     13.94%
+//    30        896        8192        9         128     15.52%
+//    31       1024        8192        8           0     12.40%
+//    32       1152        8192        7         128     12.41%
+//    33       1280        8192        6         512     15.55%
+//    34       1408       16384       11         896     14.00%
+//    35       1536        8192        5         512     14.00%
+//    36       1792       16384        9         256     15.57%
+//    37       2048        8192        4           0     12.45%
+//    38       2304       16384        7         256     12.46%
+//    39       2688        8192        3         128     15.59%
+//    40       3072       24576        8           0     12.47%
+//    41       3200       16384        5         384      6.22%
+//    42       3456       24576        7         384      8.83%
+//    43       4096        8192        2           0     15.60%
+//    44       4864       24576        5         256     16.65%
+//    45       5376       16384        3         256     10.92%
+//    46       6144       24576        4           0     12.48%
+//    47       6528       32768        5         128      6.23%
+//    48       6784       40960        6         256      4.36%
+//    49       6912       49152        7         768      3.37%
+//    50       8192        8192        1           0     15.61%
+//    51       9472       57344        6         512     14.28%
+//    52       9728       49152        5         512      3.64%
+//    53      10240       40960        4           0      4.99%
+//    54      10880       32768        3         128      6.24%
+//    55      12288       24576        2           0     11.45%
+//    56      13568       40960        3         256      9.99%
+//    57      14336       57344        4           0      5.35%
+//    58      16384       16384        1           0     12.49%
+//    59      18432       73728        4           0     11.11%
+//    60      19072       57344        3         128      3.57%
+//    61      20480       40960        2           0      6.87%
+//    62      21760       65536        3         256      6.25%
+//    63      24576       24576        1           0     11.45%
+//    64      27264       81920        3         128     10.00%
+//    65      28672       57344        2           0      4.91%
+//    66      32768       32768        1           0     12.50%
 ```
 
 由上表可见最大的对象是32KB大小，超过32KB大小的由特殊的class表示，该class ID为0，每个class只包含一个对象。所以上面只有列出了1-66。 **内存大小转换** 下面还要三个数组，分别是：`class_to_size` ，`size_to_class` 和 `class_to_allocnpages`3个数组，对应下图上的3个箭头：
 
-![图片展示了Go内存大小转换流程。上方为对象大小，通过`class_to_size`映射到size class，再通过`size_to_class`映射回size class。size class经`makeSpanClass()`映射到span class，同时通过`class_to_allocnpages`映射到span size的页数。该图与上下文紧密相关，直观呈现了文档中提到的`class_to_size`、`size_to_class`、`class_to_allocnpages`等数组在内存分配中的作用，帮助理解Go内存分配的流程。](images/boxcnInbT0EgybnMa6TW23Kw3Uc.png
+![图片展示了Go内存大小转换流程。上方为对象大小，通过`class_to_size`映射到size class，再通过`size_to_class`映射回size class。size class经`makeSpanClass()`映射到span class，同时通过`class_to_allocnpages`映射到span size的页数。该图与上下文紧密相关，直观呈现了文档中提到的`class_to_size`、`size_to_class`、`class_to_allocnpages`等数组在内存分配中的作用，帮助理解Go内存分配的流程。](/images/boxcnInbT0EgybnMa6TW23Kw3Uc.webp)
 
 以第一列为例，类别1的对象大小是8bytes，所以 `class_to_size[1]=8` ；span大小是8KB，为1页，所以 `class_to_allocnpages[1]=1`，下为go源码中大小转换数组。
 
@@ -121,7 +246,20 @@ if needzero &amp;&amp; span.needzero != 0 {
 
 标记-清除算法是第一种自动内存管理，基于追踪的垃圾收集算法。算法思想在 70 年代就提出了，是一种非常古老的算法。内存单元并不会在变成垃圾立刻回收，而是保持不可达状态，直到到达某个阈值或者固定时间长度。这个时候系统会挂起用户程序，也就是 STW，转而执行垃圾回收程序。垃圾回收程序对所有的存活单元进行一次全局遍历确定哪些单元可以回收。算法分两个部分：标记（mark）和清除（sweep）。标记阶段表明所有的存活单元，清扫阶段将垃圾单元回收。可视化可以参考下图。
 
-![图片展示了标记 - 清除算法中标记阶段的示意图。左侧为Root Set，包含指向Object 2的指针。右侧有Object 1 - Object 8，其中Object 2、Object 3、Object 4、Object 6、Object 7被蓝色椭圆框标注，表示存活单元；Object 5、Object 8被红色椭圆框标注，表示垃圾单元。底部红色文字“Sweep”表明清扫阶段将对垃圾单元进行回收。该图与文档中介绍标记 - 清除算法的内容相关，直观呈现了算法中存活单元与垃圾单元的区分。](https://cdn.example.com/blog/boxcn2JikxgZzePbmc1uNH44rdd.png
+![图片展示了标记 - 清除算法中标记阶段的示意图。左侧为Root Set，包含指向Object 2的指针。右侧有Object 1 - Object 8，其中Object 2、Object 3、Object 4、Object 6、Object 7被蓝色椭圆框标注，表示存活单元；Object 5、Object 8被红色椭圆框标注，表示垃圾单元。底部红色文字“Sweep”表明清扫阶段将对垃圾单元进行回收。该图与文档中介绍标记 - 清除算法的内容相关，直观呈现了算法中存活单元与垃圾单元的区分。](/images/boxcnQX1ARWFSrDaNmBe8Sqcnkc.webp)
+
+标记-清除算法的优点也就是基于追踪的垃圾回收算法具有的优点：避免了引用计数算法的缺点（不能处理循环引用，需要维护指针）。缺点也很明显，需要 STW。
+
+## **3.2 三色可达性分析**
+
+三色标记算法是对标记阶段的改进，原理如下：
+
+1. 起初所有对象都是白色。
+2. 从根出发扫描所有可达对象，标记为灰色，放入待处理队列。
+3. 从队列取出灰色对象，将其引用对象标记为灰色放入队列，自身标记为黑色。
+4. 重复 3，直到灰色对象队列为空。此时白色对象即为垃圾，进行回收
+
+![图片展示了Go语言标记-清除算法中三色标记的示例。左侧是根集（Root set），包含A、F两个对象，A指向B、C、D，F指向E、G、H。右侧是三色标记区域，白色区域有E、G、H，灰色区域有B、C、D，黑色区域有A、F。该图与上下文紧密相关，直观呈现了三色标记算法中对象的标记状态，帮助理解算法在实际对象图中的应用。](/images/boxcn2JikxgZzePbmc1uNH44rdd.webp)
 
 三色标记的一个明显好处是能够让用户程序和 mark 并发的进行，不过三色标记清除算法本身是不可以并发或者增量执行的，它需要STW，而如果并发执行，用户程序可能在标记执行的过程中修改对象的指针，导致可能将本该死亡的对象标记为存活和本该存活的对象标记为死亡，为了解决这种问题，go v1.8之后使用混合写屏障技术支持并发和增量执行，将垃圾收集的时间缩短至0.5ms以内。
 

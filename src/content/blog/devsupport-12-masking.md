@@ -16,7 +16,7 @@ draft: true
 
 脱敏要解决两件事。一是识别加替换：用正则识别 API Key、Secret、Token、手机号、邮箱、身份证、银行卡、签名八类敏感信息，再替换成保留头尾、隐藏中间的掩码形式。二是设防位置：不能只在最后回复前脱一次，因为用户输入会被写进记忆和数据库、工具结果会进日志，所以输入、工具日志、输出三处都要设防。
 
-![图片展示了三层脱敏的拦截位置，分为输入脱敏、工具调用日志脱敏、最终输出脱敏三个环节。输入环节中，用户请求（含敏感信息）经`conversations/workbench`入口拦截，先脱敏再落地/后续处理。工具调用日志脱敏环节，工具返回的原始日志（敏感）写入存储前拦截，脱敏后再落库。最终输出脱敏环节，输出最终脱敏数据，确保用户安全。该图与文档中三层脱敏接入的内容相关，直观呈现了各环节的拦截位置及流程。](https://cdn.example.com/blog/OuNPbwipboTtdixJQkqcNT0jn8c.png)
+![图片展示了三层脱敏的拦截位置，分为输入脱敏、工具调用日志脱敏、最终输出脱敏三个环节。输入环节中，用户请求（含敏感信息）经`conversations/workbench`入口拦截，先脱敏再落地/后续处理。工具调用日志脱敏环节，工具返回的原始日志（敏感）写入存储前拦截，脱敏后再落库。最终输出脱敏环节，输出最终脱敏数据，确保用户安全。该图与文档中三层脱敏接入的内容相关，直观呈现了各环节的拦截位置及流程。](/images/OuNPbwipboTtdixJQkqcNT0jn8c.webp)
 
 代码主要在 `desensitize.py`（脱敏引擎）和 `security.py`（安全审查 Agent），接入点散在几个文件。按"先写引擎识别、再写掩码替换、然后写审查 Agent、最后三层接入"的顺序，这一篇分四步：
 
@@ -105,7 +105,7 @@ def desensitize_obj(obj):
 
 `detect` 只检测不替换、返回命中的类型列表（用于需要标注但不一定改文本的场景）；`desensitize_text` 按 `_PATTERNS` 顺序依次 `sub` 替换；`desensitize_obj` 是为结构化数据准备的——诊断卡片是个嵌套 dict（结论、证据列表、步骤列表），不能当整段字符串处理，所以递归下钻，遇 str 调 desensitize_text、遇 dict/list 逐项递归。
 
-![图片展示了脱敏引擎的识别（八类）+ 掩码（对应策略）流程。输入为含敏感信息的文本/日志，输出为脱敏后的文本。识别引擎按_PATTERNS顺序匹配，先匹配数字字符，再匹配中文字符。掩码引擎按_MASKERS对应策略，如API Key用mask_api_key等。流程分为三步：1. detect只检测不替换，返回命中类型列表；2. desensitize_text文本替换（最常用），识别并替换敏感信息；3. desensitize_obj递归下钻结构化数据，支持dict/list/str深度遍历，原样替换，值做敏感处理。](https://cdn.example.com/blog/B9L8b9UZSoD2pTxZs6dcNqNlnid.png)
+![图片展示了脱敏引擎的识别（八类）+ 掩码（对应策略）流程。输入为含敏感信息的文本/日志，输出为脱敏后的文本。识别引擎按_PATTERNS顺序匹配，先匹配数字字符，再匹配中文字符。掩码引擎按_MASKERS对应策略，如API Key用mask_api_key等。流程分为三步：1. detect只检测不替换，返回命中类型列表；2. desensitize_text文本替换（最常用），识别并替换敏感信息；3. desensitize_obj递归下钻结构化数据，支持dict/list/str深度遍历，原样替换，值做敏感处理。](/images/B9L8b9UZSoD2pTxZs6dcNqNlnid.webp)
 
 引擎有了，下一步用它写安全审查 Agent。
 
@@ -170,7 +170,7 @@ g.add_edge("security", END)
 
 文本走 `review_output`、卡片走 `desensitize_obj` 递归脱敏。关键在连边——`security` 紧邻 END，summarize 之后只有它一条出路。这用图的拓扑结构硬性保证了"任何输出都要先过安全审查"，不管前面哪个 Agent 生成了什么，都绕不过这道闸。配合 draft_answer/final_answer 字段分离（脱敏后才写 final），谁拿到 final_answer 一定是脱敏过的。
 
-![图片展示了脱敏前后对比，标题为“脱敏前后对比，保留头尾，隐藏中间，一眼看懂敏感信息如何脱敏”。左侧红色区域为脱敏前，显示API Key、手机号、身份证、邮箱、银行卡、签名、请求ID、Token等信息；右侧绿色区域为脱敏后，部分信息被掩码处理。中间有盾牌图案，箭头指向右侧。底部有“核心原则：保留头尾，隐藏中间；既能排查问题，也不泄露敏感信息”的说明。此图与上下文介绍三层脱敏接入及运行验证的内容相关，直观呈现脱敏效果。](https://cdn.example.com/blog/XGtdbF5OJo3ViaxWigUclDJdnhg.png)
+![图片展示了脱敏前后对比，标题为“脱敏前后对比，保留头尾，隐藏中间，一眼看懂敏感信息如何脱敏”。左侧红色区域为脱敏前，显示API Key、手机号、身份证、邮箱、银行卡、签名、请求ID、Token等信息；右侧绿色区域为脱敏后，部分信息被掩码处理。中间有盾牌图案，箭头指向右侧。底部有“核心原则：保留头尾，隐藏中间；既能排查问题，也不泄露敏感信息”的说明。此图与上下文介绍三层脱敏接入及运行验证的内容相关，直观呈现脱敏效果。](/images/XGtdbF5OJo3ViaxWigUclDJdnhg.webp)
 
 至此三层脱敏就齐了。
 

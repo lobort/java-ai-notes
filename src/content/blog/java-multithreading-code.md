@@ -8,7 +8,6 @@ draft: true
 ---
 # Java多线程代码题
 
-<readonly-block type="isv"></readonly-block>
 
 <callout emoji="🎹">
 面试有时候除了要求手撕算法之外，可能还会要求你现场手写多线程的代码题目，校招和社招都很常见，训练营给大家收集了真实面试中的 10+个代码题目，大家掌握起来，基本能应对面试的多线程手撕题了
@@ -1124,7 +1123,7 @@ public static synchronized Singleton1 getInstanceB() {
 
 > **注意 ⚠️： 正确的双重检查锁定模式也需要使用 volatile 才能保证线程安全。**
 > 
-> ![图片展示了懒汉式单例模式中volatile关键字修饰变量的代码示例。代码为“private static volatile Singleton1 instance = null;”，其中“volatile”关键字被红色框突出显示。该图片与上下文紧密相关，上下文在介绍懒汉式单例模式时提到，JVM在优化代码过程中可能对创建对象的步骤进行重排序，若重排序后变为①③②，会导致实例未初始化便被返回，引发问题。此图片通过代码示例，直观呈现了volatile关键字在防止指令重排序、确保变量可见性方面的作用，是理解懒汉式单例模式中volatile使用的关键内容。](https://cdn.example.com/blog/M2abbxOtSomH8GxUMHTcjXCMnxe.png
+> ![图片展示了懒汉式单例模式中volatile关键字修饰变量的代码示例。代码为“private static volatile Singleton1 instance = null;”，其中“volatile”关键字被红色框突出显示。该图片与上下文紧密相关，上下文在介绍懒汉式单例模式时提到，JVM在优化代码过程中可能对创建对象的步骤进行重排序，若重排序后变为①③②，会导致实例未初始化便被返回，引发问题。此图片通过代码示例，直观呈现了volatile关键字在防止指令重排序、确保变量可见性方面的作用，是理解懒汉式单例模式中volatile使用的关键内容。](/images/M2abbxOtSomH8GxUMHTcjXCMnxe.webp)
 > 
 > **原因：**  
 >   

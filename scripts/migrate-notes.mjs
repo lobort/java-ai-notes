@@ -18,7 +18,7 @@ import path from 'node:path';
 const SOURCE_ROOT = process.env.SOURCE_ROOT
   || path.resolve(process.cwd(), '../feishu-download');
 const OUT_DIR = path.resolve(process.cwd(), 'src/content/blog');
-const IMAGE_BASE = process.env.IMAGE_BASE || 'https://cdn.example.com/blog';
+const IMAGE_BASE = process.env.IMAGE_BASE || '/images';
 
 // 单文件上限：超过 800KB 的多为图片型合集，不适合做单篇文章
 const MAX_FILE_BYTES = 800 * 1024;
@@ -86,7 +86,7 @@ function buildDescription(text, title) {
   const withoutHtml = text.replace(/<[^>]+>/g, ' ');
   const lines = withoutHtml
     .split('\n')
-    .filter((l) => l.trim() && !l.startsWith('#') && !/^[-*_]{3,}$/.test(l.trim()));
+    .filter((l) => l.trim() && !l.trim().startsWith('![') && !l.startsWith('#') && !/^[-*_]{3,}$/.test(l.trim()));
   const body = lines
     .join(' ')
     .replace(/[*_`>#\[\]()]/g, '')
@@ -115,12 +115,14 @@ function extractTitle(text, fallback) {
   return fallback.replace(/[\\/:*?"<>|]/g, '').trim().slice(0, 80);
 }
 
-// 图片引用重写：./images/xxx.png → 对象存储前缀
+// 图片引用重写：源文件里的本地图片路径 → 站内图片目录
+// 注意：飞书导出的一些图片行缺少右括号（如 `![desc](images/x.png` 就直接换行），
+// 正则必须限定在同一行内匹配，否则会跨行吞掉后面的正文。
 function rewriteImages(text) {
-  return text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, src) => {
+  return text.replace(/!\[((?:[^\]\\\n]|\\.)*)\]\(([^)\n]+)\)?/g, (match, alt, src) => {
     if (/^https?:\/\//.test(src)) return match;
-    const filename = path.basename(src);
-    return `![${alt}](${IMAGE_BASE}/${filename})`;
+    const stem = path.basename(src.trim()).replace(/\.[^.]+$/, '');
+    return `![${alt}](${IMAGE_BASE}/${stem}.webp)`;
   });
 }
 

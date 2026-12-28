@@ -8,7 +8,6 @@ draft: true
 ---
 # SpringCloud微服务面试题
 
-<readonly-block type="isv"></readonly-block>
 
 ## 微服务概念
 
@@ -207,7 +206,219 @@ draft: true
 
 **分析：**
 
-![图片展示了单体应用、SOA和微服务架构的对比。左侧红色框内为单体应用，标注“Single Unit”；中间蓝色框内是SOA，标注“Coarse-grained”；右侧绿色框内是微服务，标注“Fine-grained”。图片直观呈现了三种架构的规模差异，单体应用为单一单元，SOA由少数服务构成，微服务由大量细粒度服务组成，与上下文对单体应用、SOA和微服务架构风格及特点的分析相呼应。](https://cdn.example.com/blog/GFwXbWjVPo142mxc7AvceYlMnog.png
+![图片展示了单体应用、SOA和微服务架构的对比。左侧红色框内为单体应用，标注“Single Unit”；中间蓝色框内是SOA，标注“Coarse-grained”；右侧绿色框内是微服务，标注“Fine-grained”。图片直观呈现了三种架构的规模差异，单体应用为单一单元，SOA由少数服务构成，微服务由大量细粒度服务组成，与上下文对单体应用、SOA和微服务架构风格及特点的分析相呼应。](/images/QjRUbD6KgorlFkxpeFucuH1Mn8c.webp)
+
+单体应用、SOA和微服务架构都是不同的架构风格，适用于不同的情况。
+
+- **单体应用像一个整体，所有的功能都打包在一个应用中**。这种架构风格容易部署和测试，但随着系统规模的扩大，它的灵活性和可维护性会降低。
+- **SOA是一种面向服务的架构风格，将系统划分为多个独立的服务**。这些服务可以通过网络调用，并且可以跨平台、跨语言进行交互。SOA的优点是提供了跨系统的服务复用和松散耦合的交互方式，但实现SOA需要投入大量的工作，包括服务的定义、接口的选择、协议的制定等。
+- **微服务架构进一步将系统划分为多个小型、独立的服务**，每个服务都是一个单独的应用程序，可以独立部署、运行和扩展。微服务架构具有更高的灵活性和可维护性，适用于复杂的大型系统，强调服务的自治和独立性。但是，实施微服务架构也需要投入大量的工作，包括服务的定义、通信机制的选择、服务的管理等。
+
+**回答：**
+
+单体应用就是把所有功能都放一个应用里，代码、数据库都在一起，部署就一个包，小项目开发快，但功能多了后改一点代码可能影响整个系统，扩展也麻烦。SOA是按业务拆成几个服务，像订单服务、用户服务这样，服务间通过总线通信，服务比单体大但比微服务粗，可能还共享数据库，耦合没完全解决。微服务拆得更细，每个服务独立部署，有自己的数据库，服务间直接用API调用，单个服务改起来方便，扩展灵活，但服务多了管理起来复杂。主要区别就在拆分粒度和独立性上，单体最集中，SOA中等拆分，微服务最细且独立。
+
+
+
+
+
+### 现在有哪些流行的微服务解决方案？
+
+**分析：**
+
+目前最主流的微服务开源解决方案有三种：
+
+Dubbo：
+
+- Dubbo 是一个高性能、轻量级的 Java 微服务框架，最初由阿里巴巴（Alibaba）开发并于2011年开源。它提供了服务注册与发现、负载均衡、容错、分布式调用等功能，后来一度停止维护，在近两年，又重新开始迭代，并推出了Dubbo3。
+- Dubbo 使用基于 RPC（Remote Procedure Call）的通信模型，具有较高的性能和可扩展性。它支持多种传输协议（如TCP、HTTP、Redis）和序列化方式（如JSON、Hessian、Protobuf），可根据需求进行配置。
+- Dubbo更多地被认为是一个高性能的RPC（远程过程调用）框架，一些服务治理功能依赖于第三方组件实现，比如使用ZooKeeper、Apollo等等。
+
+Spring Cloud Netflix：
+
+- Spring Cloud Netflix 是 Spring Cloud 的一个子项目，结合了 Netflix 开源的多个组件，但是Netflix自2018年停止维护和更新Netflix OSS项目，包括Eureka、Hystrix等组件，所以Spring Cloud Netflix也逐渐进入了维护模式。
+- 该项目包含了许多流行的 Netflix 组件，如Eureka（服务注册与发现）、Ribbon（客户端负载均衡）、Hystrix（断路器）、Zuul（API 网关）等。它们都是高度可扩展的、经过大规模实践验证的微服务组件。
+
+Spring Cloud Alibaba：
+
+- Spring Cloud Alibaba 是 Spring Cloud 的另一个子项目，与阿里巴巴的分布式应用开发框架相关。它提供了一整套与 Alibaba 生态系统集成的解决方案。
+- 该项目包括 Nacos（服务注册与发现、配置管理）、Sentinel（流量控制、熔断降级）、RocketMQ（消息队列）等组件，以及与 Alibaba Cloud（阿里云）的集成。它为构建基于 Spring Cloud 的微服务架构提供了丰富的选项。
+- 据说SpringCloud Alibaba项目的发起人已经跑路去了腾讯，并发起了SpringCloud Tecent项目，社区发展存在隐忧
+
+
+
+**三种方案的区别：**
+
+![图片是一张对比表，展示了Dubbo、Spring Cloud Netflix和Spring Cloud Alibaba三种微服务解决方案在开发语言、服务治理、服务注册与发现、负载均衡、服务调用、熔断器、配置中心、API网关、分布式事务、限流和降级、分布式追踪和监控、微服务网格、社区活跃度、孵化和成熟度等方面的特点。如Dubbo和Spring Cloud Netflix均使用Java开发，服务治理方面，Dubbo提供完整服务治理功能，Spring Cloud Netflix提供部分服务治理功能，而Spring Cloud Alibaba提供完整服务治理功能。该表与上下文介绍的三种微服务解决方案区别内容相关，直观呈现了各方案特点。](/images/RPhtbgbUgo2sebx6GiJcYEkCnTf.webp)
+
+**回答：**
+
+现在流行的微服务解决方案主要有几个方向。Spring Cloud是国内用得比较多的，生态成熟，组件也全，像注册中心常用Eureka或Nacos，配置中心用Config或Nacos，网关用Gateway，服务熔断降级有Hystrix或Sentinel，基本能覆盖微服务的核心需求，适合Java技术栈。然后是Alibaba Cloud微服务套件，基于Spring Cloud Alibaba，组件更贴合国内企业场景，比如Nacos能同时做注册和配置中心，比分开用更方便，Sentinel做熔断降级比Hystrix功能更全，还有Dubbo作为RPC框架，服务间调用效率高，国内很多公司在用。另外Istio是服务网格方案，不用改业务代码就能管理服务通信、流量控制、安全这些，跨语言支持好，适合K8s容器化环境，现在容器部署多了，用得也越来越多。这些方案各有侧重，企业一般会根据技术栈和场景选，Java为主的话Spring Cloud或Alibaba套件比较合适，容器化跨语言就考虑Istio。
+
+
+
+### 说下微服务有哪些组件？
+
+**分析：**
+
+微服务的各个组件和常见实现：
+
+1. 注册中心：用于服务的注册与发现，管理微服务的地址信息。常见的实现包括：
+
+   - Spring Cloud Netflix：Eureka、Consul
+   - Spring Cloud Alibaba：Nacos
+2. 配置中心：用于集中管理微服务的配置信息，可以动态修改配置而不需要重启服务。常见的实现包括：
+
+   - Spring Cloud Netflix：Spring Cloud Config
+   - Spring Cloud Alibaba：Nacos Config
+3. 远程调用：用于在不同的微服务之间进行通信和协作。常见的实现保包括：
+
+   - RESTful API：如RestTemplate、Feign
+   - RPC（远程过程调用）：如Dubbo、gRPC
+4. API网关：作为微服务架构的入口，统一暴露服务，并提供路由、负载均衡、安全认证等功能。常见的实现包括：
+
+   - Spring Cloud Netflix：Zuul、Gateway
+   - Spring Cloud Alibaba：Gateway、Apisix等
+5. 分布式事务：保证跨多个微服务的一致性和原子性操作。常见的实现包括：
+
+   - Spring Cloud Alibaba：Seata
+6. 熔断器：用于防止微服务之间的故障扩散，提高系统的容错能力。常见的实现包括：
+
+   - Spring Cloud Netflix：Hystrix
+   - Spring Cloud Alibaba：Sentinel、Resilience4j
+7. 限流和降级：用于防止微服务过载，对请求进行限制和降级处理。常见的实现包括：
+
+   - Spring Cloud Netflix：Hystrix
+   - Spring Cloud Alibaba：Sentinel
+8. 分布式追踪和监控：用于跟踪和监控微服务的请求流程和性能指标。常见的实现包括：
+
+   - Spring Cloud Netflix：Spring Cloud Sleuth + Zipkin
+   - Spring Cloud Alibaba：SkyWalking、Sentinel Dashboard
+
+**回答：**
+
+微服务常用的组件主要有服务注册与发现，服务启动后会把自己的信息注册到注册中心，其他服务需要调用时就能从这里找到它的地址。然后是服务间通信，不同服务之间要互相调用，一般用HTTP或者RPC这种方式来实现。API网关也很重要，它是外部请求的统一入口，负责路由请求到具体服务，还能处理认证、限流这些基础工作。配置中心用来集中管理各个服务的配置，改配置不用重启服务，直接生效。熔断降级组件能防止服务雪崩，比如某个服务响应慢或者挂了，就暂时熔断不让请求过去，或者降级返回简单结果。分布式事务组件解决跨服务操作的数据一致性问题，确保多个服务的操作要么都成功要么都失败。最后是日志和监控组件，收集各个服务的日志，监控性能指标，方便排查问题和了解系统运行状态。这些组件配合起来，能让微服务系统更稳定、更好维护。
+
+
+
+### 微服务架构如何运行的？
+
+**分析：**
+
+微服务架构具有以下组件：
+
+![图片展示了微服务架构中各组件的运行流程。左侧为客户端，经身份提供商后，通过API网关访问静态内容和内容交付网络（CDN）。右侧是微服务架构，包含服务、管理、服务发现等组件，服务组件又分为多个服务，最终与远程服务交互。该图与文档中对微服务架构运行分析的内容相呼应，直观呈现了各组件间及与客户端、远程服务的连接关系。](/images/BvWGb9563oG1qQx8ZHTct5zcnTZ.webp)
+
+- **客户端**  – 来自不同设备的不同用户发送请求。
+- **身份提供商**  – 验证用户或客户身份并颁发安全令牌。
+- **API网关**  – 处理客户端请求。
+- **静态内容**  – 容纳系统的所有内容。
+- **管理**  – 在节点上平衡服务并识别故障。
+- **服务发现**  – 查找微服务之间通信路径的指南。
+- **内容交付网络**  – 代理服务器及其数据中心的分布式网络。
+- **远程服务**  – 启用驻留在IT设备网络上的远程访问信息。
+
+**回答：**
+
+微服务架构运行起来，核心是把一个大系统拆成多个独立的小服务，每个服务负责一块具体功能，像用户服务管登录注册、订单服务管下单流程。这些小服务各自独立开发、部署，用自己的数据库，互不干扰。服务之间要通信，一般通过HTTP接口或者RPC调用。服务多了不好找，所以会有注册中心，服务启动时把自己的地址注册进去，调用方需要时就从注册中心查地址。用户请求进来先经过API网关，网关再转发到对应的服务。要是某个服务出问题，会有熔断、降级这些机制，防止故障扩散影响整个系统。这样每个服务能单独扩缩容，出问题也好定位，整体系统更灵活。
+
+
+
+
+
+## Spring Cloud 
+
+### Spring Cloud 是什么？
+
+**分析：**
+
+Spring Cloud是⼀系列框架的有序集合。它利⽤Spring Boot的开发便利性，巧妙地简化了分布式系统 
+
+基础设施的开发，如：服务发现注册、配置中⼼、智能路由、消息总线、负载均衡、断路器、数据监控等，都可以⽤Spring Boot的开发⻛格做到⼀键启动和部署。
+
+Spring Cloud并没有重复制造轮⼦，它只是将各家公司开发的⽐较成熟、经得起实际考验的服务框架组合起来，通过Spring Boot⻛格进⾏再封装屏蔽掉了复杂的配置和实现原理，最终给开发者留出了⼀套简单易懂、易部署和易维护的分布式系统开发⼯具包。 
+
+**回答：**
+
+Spring Cloud 其实就是一套微服务开发的工具集，它是基于 Spring Boot 来做的。微服务架构里，服务多了之后会有很多问题要解决，比如服务怎么注册和发现、配置怎么统一管理、请求怎么负载均衡、服务挂了怎么熔断降级、API 怎么统一网关入口这些。Spring Cloud 就把这些问题对应的解决方案整合起来了，提供了一系列组件。比如服务注册发现常用 Eureka 或 Consul，配置中心用 Config，负载均衡用 Ribbon，熔断降级用 Hystrix 或 Resilience4j，API 网关用 Gateway。它的作用就是让我们开发微服务的时候不用自己从零搭这些底层架构，直接用它提供的组件就能快速上手，把精力放在业务逻辑上，所以它主要就是简化微服务开发的。
+
+
+
+
+
+### Spring Cloud的优缺点有哪些？
+
+**分析：**
+
+优点：
+
+- 服务拆分粒度更细，有利于资源重复利用，有利于提高开发效率
+- 可以更精准的制定优化服务方案，提高系统的可维护性
+- 微服务架构采用去中心化思想，服务之间采用Restful等轻量级通讯，比ESB更轻量适于互联网时代，产品迭代周期更短
+
+缺点：
+
+- 微服务过多，治理成本高，不利于维护系统
+- 分布式系统开发成本高（容错，分布式事务等），对团队的挑战大
+
+**回答：**
+
+Spring Cloud作为微服务开发的常用框架，优点主要是整合了很多成熟组件，像服务注册发现、配置中心、负载均衡这些基础功能不用自己从头搭建，开发效率比较高。而且它基于Spring Boot，Java开发者上手快，生态成熟，遇到问题社区资料多，解决起来方便。缺点的话，组件太多，学起来有门槛，刚开始接触可能觉得复杂，不同组件间版本兼容性有时候也麻烦，升级得注意匹配。另外，轻量级项目用它会显得重，资源消耗和维护成本都比较高，小项目其实没必要用这么复杂的框架。
+
+
+
+
+
+### Spring Boot和Spring Cloud的区别
+
+**分析：**
+
+- Spring Boot专注于快速、⽅便的开发单个微服务个体，Spring Cloud关注全局的服务治理框架。
+- Spring Boot可以离开Spring Cloud独⽴使⽤开发项⽬， 但是Spring Cloud离不开Spring Boot ，属于依赖的关系。
+
+**回答：**
+
+Spring Boot和Spring Cloud其实定位不一样。Spring Boot主要是帮你快速开发单个Spring应用的，它能自动配置很多东西，不用手动写XML配置，导入起步依赖就能用相关功能，还带了内嵌服务器，直接运行jar包就行，适合做单体应用或者微服务里的单个服务。Spring Cloud呢，是微服务架构的工具集，它基于Spring Boot，专门解决多个服务之间怎么协作的问题，比如服务注册发现让服务能找到彼此，负载均衡让请求分发更合理，熔断机制防止服务挂了影响整个系统，还有网关统一管理请求入口这些，都是微服务需要的功能。简单说，Spring Boot管单个服务的快速开发，Spring Cloud管一堆服务的协同工作，做微服务的话通常两个一起用，先用Spring Boot开发每个服务，再用Spring Cloud把它们整合起来。
+
+
+
+### Spring 、Spring Boot 和 Spring Cloud 的关系是什么？
+
+**分析：**
+
+Spring 最初最核⼼的两⼤核⼼功能 Spring IOC 和 Spring AOP 成就了 Spring，Spring 在这两⼤核⼼ 
+
+的功能上不断的发展，才有了 Spring 事务、Spring MVC 等⼀系列伟⼤的产品，最终成就了 Spring 帝 
+
+国，到了后期 Spring ⼏乎可以解决企业开发中的所有问题。 
+
+Spring Boot 是在强⼤的 Spring 帝国⽣态基础上⾯发展⽽来，发明 Spring Boot 不是为了取代 
+
+Spring，是为了让⼈们更容易地使⽤ Spring 。
+
+Spring Cloud 是⼀系列框架的有序集合。它利⽤ Spring Boot 的开发便利性巧妙地简化了分布式系统 
+
+基础设施的开发，如服务发现注册、配置中⼼、消息总线、负载均衡、断路器、数据监控等，都可以⽤ 
+
+Spring Boot 的开发⻛格做到⼀键启动和部署。 
+
+Spring Cloud 是为了解决微服务架构中服务治理⽽提供的⼀系列功能的开发框架，并且 Spring Cloud 
+
+是完全基于 Spring Boot ⽽开发，Spring Cloud 利⽤ Spring Boot 特性整合了开源⾏业中优秀的组 
+
+件，整体对外提供了⼀套在微服务架构中服务治理的解决⽅案。 
+
+**回答：**
+
+Spring是最基础的框架，提供IOC容器、AOP这些核心功能，Java开发基本都会用到它。Spring Boot是在Spring基础上的简化工具，不用写一堆XML配置，它能自动配置很多东西，还带嵌入式服务器比如Tomcat，直接就能启动项目，开发效率提高不少。Spring Cloud是专门做微服务治理的，得基于Spring Boot开发微服务应用，然后它提供服务注册发现、配置中心、负载均衡这些功能，帮你搭微服务架构，解决服务间通信和管理的问题。所以简单说，Spring是基础，Spring Boot简化Spring开发，Spring Cloud基于Spring Boot搞微服务治理。
+
+
+
+### Spring Cloud 由什么组成？
+
+**分析：**
+
+![这张图展示了Spring Cloud微服务架构的核心组件协作流程：Eureka Server作为服务注册中心，多个服务通过eureka client完成步骤1的服务注册；订单服务内的ribbon负责步骤3的负载均衡，feign负责步骤4的服务调用，hystrix线程池实现步骤5的隔离、熔断与降级，Zuul网关服务则执行步骤6的网关路由，最终实现对库存、仓储、积分等微服务的调度调用，完整呈现了该架构的服务发现、负载均衡、服务调用及容错的核心机制。](/images/GFwXbWjVPo142mxc7AvceYlMnog.webp)
 
 Spring Cloud由以下⼏个核⼼组件构成：
 
@@ -440,7 +651,17 @@ CAP的意思：
 
 **分析：**
 
-![图片是一张对比表格，呈现Nacos、Eureka、Zookeeper注册中心的区别。特性包含开发公司、CAP、功能等多方面。开发公司分别为Netflix、Apache基金会、阿里巴巴。CAP方面，Eureka支持AP，ZooKeeper支持CP，Nacos两者皆支持。功能上，Eureka是服务注册与发现，ZooKeeper有分布式协调等，Nacos功能更丰富。定位、访问协议、自我保护、数据存储、健康检查及特点上也各有不同。该表格对理解三者差异有直观辅助作用。](https://cdn.example.com/blog/%e6%9c%8d%e5%8a%a1%e6%b3%a8%e5%86%8c%e4%b8%8e%e5%8f%91%e7%8e%b0%e5%8e%9f%e7%90%86%e5%89%96%e6%9e%90%ef%bc%88Eureka%e3%80%81Zookeeper%e3%80%81Nacos%ef%bc%89.md)
+![图片是一张对比表格，呈现Nacos、Eureka、Zookeeper注册中心的区别。特性包含开发公司、CAP、功能等多方面。开发公司分别为Netflix、Apache基金会、阿里巴巴。CAP方面，Eureka支持AP，ZooKeeper支持CP，Nacos两者皆支持。功能上，Eureka是服务注册与发现，ZooKeeper有分布式协调等，Nacos功能更丰富。定位、访问协议、自我保护、数据存储、健康检查及特点上也各有不同。该表格对理解三者差异有直观辅助作用。](/images/CzoPb3ZPZovLdWxsJQocAvfxnve.webp)
+
+可以看到Eureka和ZooKeeper的最大区别是一个支持AP，一个支持CP，Nacos既支持既支持AP，也支持CP
+
+它们在功能和实现方式上存在一些不同：
+
+- Nacos除了作为注册中心外，还提供了配置管理、服务发现和事件通知等功能。Nacos默认情况下采用AP架构保证服务可用性，CP架构底层采用Raft协议保证数据的一致性。Nacos适合作为微服务注册中心和配置管理中心，支持快速发现、配置管理和服务治理等功能。
+- Eureka是只提供注册中心功能的工具，它的设计理念是AP，即保证服务的可用性，不保证一致性。Eureka的各个节点之间相互注册，只要有一台Eureka节点存在，整个微服务就可以通讯。
+- 而Zookeeper相比前两者，除了注册中心的功能，还提供了分布式协调服务，比如通知、公告、配置管理等。Zookeeper采用CP设计，可以保证数据的一致性，但是牺牲了一部分服务的可用性。Zookeeper适用于需要分布式协调服务的场景，如配置管理、命名服务等。
+
+推荐阅读：[服务注册与发现原理剖析（Eureka、Zookeeper、Nacos）](https://learn.lianglianglee.com/%e6%96%87%e7%ab%a0/%e6%9c%8d%e5%8a%a1%e6%b3%a8%e5%86%8c%e4%b8%8e%e5%8f%91%e7%8e%b0%e5%8e%9f%e7%90%86%e5%89%96%e6%9e%90%ef%bc%88Eureka%e3%80%81Zookeeper%e3%80%81Nacos%ef%bc%89.md)
 
 **回答：**
 
@@ -550,7 +771,7 @@ Nacos里的Namespace简单说就是用来隔离资源的，像配置文件、服
 
 Ribbon是Spring Cloud Netflix组件中⼀个基于HTTP和TCP的客户端负载均衡⼯具，它基于Netflix Ribbon实现。当多个服务提供者时，Ribbon可以根据负载均衡的算法，⽐如：简单轮询、随机连接等，⾃动地选择需要调⽤的服务地址。 
 
-![图片展示了Ribbon负载均衡的工作的架构。Eureka Server中注册了cloud-Provider-Ribbon和cloud-Consumer-Ribbon服务，cloud-Consumer-Ribbon1、cloud-Consumer-Ribbon2等服务提供者也注册其中。cloud-Provider-Ribbon作为服务消费者，通过Ribbon查询本地服务列表，采用策略如轮询、随机等返回服务实例，再通过RestTemplate发起负载均衡请求。该图直观呈现了Ribbon在微服务架构中负载负载����������������������������������������������������������������](https://cdn.example.com/blog/DEYcbD8Coo2HZ2xZ5T5c0vBLngg.png
+![图片展示了Ribbon负载均衡的工作的架构。Eureka Server中注册了cloud-Provider-Ribbon和cloud-Consumer-Ribbon服务，cloud-Consumer-Ribbon1、cloud-Consumer-Ribbon2等服务提供者也注册其中。cloud-Provider-Ribbon作为服务消费者，通过Ribbon查询本地服务列表，采用策略如轮询、随机等返回服务实例，再通过RestTemplate发起负载均衡请求。该图直观呈现了Ribbon在微服务架构中负载负载����������������������������������������������������������������](/images/DEYcbD8Coo2HZ2xZ5T5c0vBLngg.webp)
 
 
 
@@ -663,7 +884,63 @@ Fegin本身不直接处理负载均衡，它主要是简化服务调用的声明
 
 **分析：**
 
-![图片是一张对比表，展示了Feign和Dubbo在定义、通信方式、服务发现、服务治理、跨语言性、生态系统、适用场景等方面的区别。Feign基于HTTP协议，使用RESTful风格接口，结合服务注册中心进行服务发现，不直接提供服务治理功能，支持跨语言通信，集成Spring Cloud生态系统。Dubbo基于RPC协议，通过Zookeeper等进行服务注册发现，提供服务注册与发现、负载均衡等功能，支持跨语言通信，拥有完整生态系统，适用于构建面向服务的微服务架构。](https://cdn.example.com/blog/getOrder)，再发请求。Feign是声明式的，直接定义个接口，用@FeignClient注解指定服务名，然后像写本地接口方法一样写调用逻辑，不用自己拼URL，直接调方法就行，更简单。另外，Feign底层其实集成了Ribbon，所以它的负载均衡功能也是Ribbon提供的。平时开发里Feign用得多，因为代码少，不用重复写HTTP调用的代码，直接面向接口编程，不用操心请求细节，更方便。
+![图片是一张对比表，展示了Feign和Dubbo在定义、通信方式、服务发现、服务治理、跨语言性、生态系统、适用场景等方面的区别。Feign基于HTTP协议，使用RESTful风格接口，结合服务注册中心进行服务发现，不直接提供服务治理功能，支持跨语言通信，集成Spring Cloud生态系统。Dubbo基于RPC协议，通过Zookeeper等进行服务注册发现，提供服务注册与发现、负载均衡等功能，支持跨语言通信，拥有完整生态系统，适用于构建面向服务的微服务架构。](/images/NQeXbuxf4omdXAxhkOOcxvA3nNg.webp)
+
+需要注意的是，Feign和Dubbo并不是互斥的关系。实际上，Dubbo可以使用HTTP协议作为通信方式，而Feign也可以集成RPC协议进行远程调用。选择使用哪种远程调用方式取决于具体的业务需求和技术栈的选择。
+
+**回答：**
+
+Feign和Dubbo都是远程调用工具，但区别挺明显的。Feign是Spring Cloud生态里的，主要用HTTP协议，走RESTful接口，写起来就像调本地方法，加个注解就行，比较轻量，HTTP协议跨语言方便，Java和其他语言都能调。Dubbo是阿里的RPC框架，用的TCP协议，传输数据是二进制的，性能比Feign好，速度快。不过Dubbo主要是Java生态在用，接口定义得严格点，得先写个接口类。另外Dubbo自带服务治理功能，像注册中心、监控、容错这些都有，Feign本身功能简单，负载均衡得靠Ribbon这些组件配合。所以如果是Java内部服务，要高性能就选Dubbo；如果要跨语言或者用Spring Cloud生态，Feign更合适。
+
+
+
+### Feign与OpenFeign的区别？
+
+**分析：**
+
+Feign是Netflix公司写的，是Spring Cloud组件中的一个轻量级RESTful的HTTP服务客户端；Feign内置了Ribbon，用来做客户端负载均衡，去调用服务注册中心的服务。Feign的使用方式是：使用Feign的注解定义接口，调用这个接口，就可以调用服务注册中心的服务。
+
+```XML
+<dependency>  
+    <groupId>org.springframework.cloud</groupId>  
+    <artifactId>spring-cloud-starter-feign</artifactId>
+</dependency>
+```
+
+OpenFeign是SpringCloud自己研发的，在Feign的基础上支持了SpringMVC的注解，如@RequesMapping等等。OpenFeign的@FeignClient可以解析SpringMVC的@RequestMapping注解下的接口，并通过动态代理的方式产生实现类，实现类中做负载均衡并调用其他服务。
+
+```XML
+<dependency>  
+    <groupId>org.springframework.cloud</groupId>  
+    <artifactId>spring-cloud-starter-openfeign</artifactId>
+</dependency>
+```
+
+**回答：**
+
+Feign和OpenFeign其实是前者的增强版，OpenFeign是Spring Cloud在Feign基础上开发的。首先依赖不一样，Feign是Netflix提供的，用的是Netflix的依赖；OpenFeign是Spring Cloud自己的，依赖是spring-cloud-starter-openfeign。功能上，OpenFeign多了对Spring MVC注解的支持，像@RequestMapping、@GetMapping这些，用起来不用额外配编码器解码器，直接就能用，Feign原生可能得自己弄这些。另外，OpenFeign和Spring Cloud生态整合更自然，比如和注册中心、配置中心这些配合更方便，而Feign作为Netflix的组件，后来Spring Cloud里慢慢不用了，现在项目里基本都用OpenFeign，因为更贴合Spring的开发习惯，用起来简单。
+
+
+
+### **Ribbon和 Feign 调用服务的区别是什么？**
+
+**分析：**
+
+**Ribbon：** 
+
+- Ribbon 是 Netflix开源的基于HTTP和TCP等协议负载均衡组件。 
+- Ribbon 可以⽤来做客户端负载均衡，调⽤注册中⼼的服务。 
+- Ribbon的使⽤需要代码⾥⼿动调⽤⽬标服务。 
+
+**Feign：** 
+
+- Feign是Spring Cloud组件中的⼀个轻量级RESTful的HTTP服务客户端。 
+- Feign内置了Ribbon，⽤来做客户端负载均衡，去调⽤服务注册中⼼的服务。 
+- Feign的使⽤⽅式是：使⽤Feign的注解定义接⼝，调⽤这个接⼝，就可以调⽤服务注册中⼼的服务。
+
+**回答：**
+
+Ribbon和Feign都是微服务里调用其他服务的工具，但用法不一样。Ribbon是负载均衡组件，得自己用RestTemplate这类工具，手动拼服务名、请求路径和参数，比如调用订单服务，要写url是[http://order-service/getOrder](http://order-service/getOrder)，再发请求。Feign是声明式的，直接定义个接口，用@FeignClient注解指定服务名，然后像写本地接口方法一样写调用逻辑，不用自己拼URL，直接调方法就行，更简单。另外，Feign底层其实集成了Ribbon，所以它的负载均衡功能也是Ribbon提供的。平时开发里Feign用得多，因为代码少，不用重复写HTTP调用的代码，直接面向接口编程，不用操心请求细节，更方便。
 
 
 
@@ -921,7 +1198,220 @@ private static void initFlowQpsRule() {
 
 - 监控流量：Sentinel会监控每个资源的流量情况，包括请求的QPS（每秒请求数）、线程数、响应时间等。
 
-![图片展示的是Sentinel控制台中“appA”应用的机器列表页面。左侧导航栏有多个功能选项，当前选中“机器列表”。右侧显示机器列表，包含机器名、IP地址、端口号、Sentinel客户端插件版本、健康状态及心跳时间等信息，如“big - brother - cluster - 1”等机器的IP地址、端口号、版本等，其中“big - brother - a19os8d”机器状态为“失联”。该图与文档中Sentinel监控流量的内容相关，直观呈现了Sentinel监控的机器信息。](https://cdn.example.com/blog/O 的 API Gateway
+![图片展示的是Sentinel控制台中“appA”应用的机器列表页面。左侧导航栏有多个功能选项，当前选中“机器列表”。右侧显示机器列表，包含机器名、IP地址、端口号、Sentinel客户端插件版本、健康状态及心跳时间等信息，如“big - brother - cluster - 1”等机器的IP地址、端口号、版本等，其中“big - brother - a19os8d”机器状态为“失联”。该图与文档中Sentinel监控流量的内容相关，直观呈现了Sentinel监控的机器信息。](/images/TvLqbc7YdoIdoRxakGecGqVKnQ5.webp)
+
+- 限流控制：当请求到达时，Sentinel会根据资源的限流规则判断是否需要进行限流控制。如果请求超过了限流阈值，则可以进行限制、拒绝或进行其他降级处理。
+
+![图片展示了Sentinel流量控制的架构图。上方为Runtime Statistics部分，包含Invocation Tree、ClusterNode、WindowLeapArray等组件，如Entrance Node 1、Node A等。下方是Action部分，有DegradeSlot、FlowSlot、AuthoritySlot等流程节点。该图与文档中Sentinel限流流程的描述相关，直观呈现了Sentinel在流量控制中涉及的组件及流程，帮助理解其限流规则配制、实时监控统计、触发限流等环节。](/images/SyDDbXyCQomlxXxpxqlcZz7Mnyc.webp)
+
+**回答：**
+
+Sentinel实现限流大概是这么个流程：先得配个限流规则，比如你想限制每秒最多100个请求，或者同时最多50个并发请求，这些规则里得写清楚阈值和类型。然后它会实时盯着请求，比如统计QPS的话，就按时间窗口算每秒进来多少请求；统计并发数的话，就看当前同时在处理的请求有多少。接着它会拿实时统计的数和规则里的阈值比，要是超过了，就触发限流。限流的时候，一般是直接拒绝新请求，也可以让请求排队等会儿，或者降级返回个默认结果，比如“系统繁忙”。核心就是靠规则定义、实时统计、阈值判断、执行限流策略这几步，保证服务不会被太多请求冲垮。
+
+
+
+### Sentinel采用的什么限流算法？
+
+**分析：**
+
+Sentinel使用滑动窗口限流算法来实现限流。
+
+滑动窗口限流算法是一种基于时间窗口的限流算法。它将一段时间划分为多个时间窗口，并在每个时间窗口内统计请求的数量。通过动态地调整时间窗口的大小和滑动步长，可以更精确地控制请求的通过速率。
+
+**回答：**
+
+Sentinel主要采用的限流算法有令牌桶算法、漏桶算法和滑动窗口算法。令牌桶算法就是系统按固定速率生成令牌，请求过来时需要获取令牌才能处理，这样能控制请求的平均速率，还允许一定程度的突发流量。漏桶算法是让请求像水流进桶里，桶再按固定速率把请求漏出去处理，不管进来的流量多快，出去的速度始终稳定，能防止突发流量冲击系统。滑动窗口算法是把时间分成多个小的时间窗口，实时统计每个窗口内的请求数量，相比固定窗口统计更精准，能避免在窗口切换时出现流量峰值的问题。这几种算法结合使用，让Sentinel能根据不同场景灵活控制流量，既保证系统稳定又能合理利用资源。
+
+
+
+### Sentinel怎么实现集群限流？
+
+**分析：**
+
+Sentinel利用了Token Server和Token Client的机制来实现集群限流。
+
+开启集群限流后，Client向Token Server发送请求，Token Server根据配置的规则决定是否限流
+
+![图片展示了Sentinel集群集群中Token Server和Token Client的集群限流机制。图中有两个Token Server（Token Server 1和Token Server 2），多个Token Client（Token Client 1至Token Client 6）。Token Client向对应的Token Server发送请求，Token Server根据配置规则决定是否限เทคโน](/images/TNQVb1b5bo3zy5xpSx7clEZxnvf.webp)
+
+
+
+**回答：**
+
+Sentinel集群限流主要是为了控制分布式系统的整体流量，避免每个节点单独限流时总和超过预期。它的实现核心是分服务端和客户端模式。服务端叫Token Server，负责统一管理限流规则和令牌发放，客户端是业务服务节点，每次需要限流时会先向服务端请求令牌。客户端和服务端通过网络通信，服务端根据配置的规则（比如QPS阈值）判断是否给令牌，返回结果后客户端再决定放不放行。如果客户端连不上服务端，会降级用本地限流兜底，避免完全不可用。为了高可用，服务端可以集群部署，通过注册中心选主节点，保证不会因为单个服务端故障影响整个集群限流。这样就能实现整个分布式系统的统一限流控制了。
+
+
+
+### **Sentinel 与Hystrix的区别是什么？**
+
+**分析：**
+
+Hystrix和Sentinel都是微服务架构中实现熔断和限流的工具，它们有以下区别和特点：
+
+- **Hystrix是Netflix开源的熔断器实现，主要用于保护分布式系统中的服务调用**。它的主要特点包括线程隔离、资源保护和降级处理。Hystrix通过将每个服务调用放入独立的线程池中来实现线程隔离，防止一个服务的延迟或故障影响其他服务。它通过监控服务调用的成功率、延迟等指标来保护后端资源，并在失败的请求或响应超时达到一定阈值时自动打开熔断器，避免连锁故障。此外，Hystrix还提供了降级处理功能，可以在服务不可用或响应过慢时返回预定义的降级响应，保证系统的可用性。
+- **Sentinel是阿里巴巴开源的流量控制和系统保护工具，主要用于实现微服务架构中的流量控制、熔断、降级和系统负载保护等**。它的主要特点包括实时监控和动态规则配置、丰富的流量控制策略、细粒度的服务保护以及支持多种编程语言。Sentinel可以实时监控服务的请求流量和各项指标，并提供实时的仪表盘和可视化的监控界面。它还支持通过API动态配置流量控制和熔断规则，可以根据实际情况进行动态调整。Sentinel提供了多种流量控制策略，包括基于QPS、线程数、并发连接数等多种指标进行的流量控制。此外，Sentinel还支持对每个具体的服务接口进行熔断、降级和限流等操作，以实现精确的服务保护策略。同时，Sentinel不仅支持Java，还支持Go、Python等多种编程语言，使其适用于跨语言的微服务架构。
+
+总的来说，Hystrix注重线程隔离和资源保护，适用于保护单个服务调用。而Sentinel注重流量控制和动态规则配置，适用于对整个系统的流量进行监控和保护。根据实际需求和技术栈，可以选择适合的工具来实现微服务架构中的熔断和限流功能。
+
+**回答：**
+
+Sentinel和Hystrix都是服务容错工具，但区别还挺明显的。Hystrix是Netflix的，现在基本不更新了，Sentinel是阿里的，还在活跃维护。功能上Hystrix主要做熔断降级，Sentinel除了这个，还强调实时流量控制，像限流、熔断、降级都支持，功能更全面些。配置方面Sentinel支持动态调整规则，改了不用重启服务，Hystrix配置相对固定，调整得重启。监控上Sentinel自带控制台，能实时看流量、熔断状态这些数据，Hystrix得配合Turbine之类的工具才能看聚合监控。适用场景的话，如果系统需要细粒度的流量控制和动态配置，选Sentinel更合适；要是简单的熔断降级需求，Hystrix也行，但现在实际项目里用Sentinel的更多些，毕竟维护和功能都占优势。
+
+
+
+## 服务网关
+
+### 什么是服务网关？为什么需要服务网关？
+
+**分析：**
+
+在分布式系统中，服务之间相互依赖，服务调用链路通常比较复杂，同时服务的部署和变化也非常频繁。服务网关的作用就是解决这个问题。
+
+服务网关是一种在服务调用链路上增加一个中间件的机制，它可以将多个服务的调用进行统一入口和出口的管理，从而简化服务的调用和管理。服务网关通常具有如下功能:
+
+- 路由转发:服务网关可以通过路由转发的方式将请求分发到不同的服务实例上，从而实现负载均衡和流量控制的功能。
+- 安全防护:服务网关可以实现身份认证、授权、加密等安全防护功能，保障服务的安全性和可靠性。
+- 缓存加速:服务网关可以通过缓存加速的方式提高服务的响应速度和性能。
+- 协议转换: 服务网关可以实现协议的转换，例如将 HTTP 协议转换成 HTTPS 协议。
+- 日志监控:服务网关可以实现请求的日志监控和统计，方便开发者了解服务的使用情况和性能指标。
+
+Spring Cloud 通过 Zuul、Gateway 等组件实现了服务网关，它可以带来以下好处:
+
+- 简化调用:通过服务网关，可以将多个服务的调用进行统一入口和出口的管理，从而简化服务的调用和管理。
+- 提高可靠性:通过服务网关，可以实现负载均衡、流量控制、安全防护等功能，从而提高服务的可靠性和稳定性。
+- 提高性能:通过服务网关，可以实现缓存加速、协议转换等功能，从而提高服务的响应速度和性能。
+- 简化配置:通过使用服务网关，可以简化服务的配置和管理，从而降低系统的维护成本。
+
+**回答：**
+
+服务网关其实就是客户端和后端微服务之间的一个中间层，所有客户端请求都会先经过网关，再由网关转发给对应的微服务。为什么需要呢？首先是统一入口，微服务多的时候，客户端不用记每个服务的地址，直接调网关就行，方便管理。然后是路由转发，网关能根据请求路径把请求转到正确的服务，不用客户端自己判断。认证授权也很关键，用户登录信息验证这些，网关统一做了，各个微服务就不用重复开发。限流熔断也不能少，请求太多或者某个服务出问题时，网关能限制请求量或者熔断故障服务，保护系统不被拖垮。监控日志也能通过网关统一收集，方便排查问题。所以服务网关主要解决微服务架构里的入口管理、安全、稳定性问题，让系统更好维护。
+
+
+
+### SpringCloud可以选择哪些API网关？
+
+**分析：**
+
+使用SpringCloud开发，可以采用以下的API网关选型：
+
+1. Netflix Zuul（已停止更新）：Netflix Zuul是Spring Cloud早期版本中提供的默认API网关。它基于Servlet技术栈，可以进行路由、过滤、负载均衡等功能。然而，自2020年12月起，Netflix宣布停止对Zuul 1的维护，转而支持新的API网关项目。
+2. Spring Cloud Gateway：Spring Cloud Gateway是Spring Cloud官方推荐的API网关，取代了Netflix Zuul。它基于非阻塞的WebFlux框架，充分利用了响应式编程的优势，并提供了路由、过滤、断路器、限流等特性。Spring Cloud Gateway还支持与Spring Cloud的其他组件集成，如服务发现、负载均衡等。
+3. Kong：Kong是一个独立的、云原生的API网关和服务管理平台，可以与Spring Cloud集成。Kong基于Nginx，提供了强大的路由、认证、授权、监控和扩展能力。它支持多种插件和扩展，可满足不同的API管理需求。
+4. APISIX：APISIX基于Nginx和Lua开发，它具有强大的路由、流量控制、插件扩展等功能。APISIX支持灵活的配置方式，可以根据需求进行动态路由、负载均衡和限流等操作。
+
+**回答：**
+
+SpringCloud里常用的API网关主要有两个，一个是Spring Cloud Gateway，另一个是Zuul。Gateway是Spring官方出的，基于Netty开发，异步非阻塞的，性能比传统同步的好不少，而且跟Spring Cloud生态整合得特别好，像路由转发、负载均衡、熔断这些常用功能都支持，配置起来也方便，现在新项目里基本都优先用这个。Zuul是Netflix的，早期用得比较多，不过1.x版本是同步阻塞的，性能一般，后来出了2.x改成异步，但用的人已经少了，现在除非是老项目还在用Zuul，不然基本都推荐Gateway，毕竟是官方维护的，适配性和后续支持都更有保障。
+
+
+
+### **什么是限流算法，网关如何实现限流？**
+
+**分析：**
+
+限流算法是指用于限制单位时间内服务的请求数量的算法，目的是防止服务被过高的请求压力所击垮。常见的限流算法包括**计数器算法、滑动窗口算法、漏桶算法、令牌桶算法**。
+
+网关如何实现限流：
+
+1. **利用限流算法插件/模块**：网关可以集成限流算法插件/模块，通过配置相关参数（如令牌桶大小、令牌生成速率等）来实现限流。例如，Spring Cloud Gateway可以使用Redis的RateLimiter限流算法插件来实现限流。
+2. **自定义限流逻辑**：网关可以通过编程方式自定义实现限流逻辑。例如，在微服务架构中，可以在每个服务的网关层（如Zuul等）实现限流逻辑，或者使用限流SDK（如Sentinel）对请求进行限流。
+3. **利用云平台提供的限流功能**：一些云平台提供了自动化的限流功能，例如AWS CloudWatch、Azure Application Insights等，网关可以利用这些云平台的功能来实现限流。
+
+**回答：**
+
+限流算法就是控制单位时间内请求数量的方法，防止系统被过多请求压垮。常见的有固定窗口，比如1秒最多处理100个请求；滑动窗口是把固定窗口分成更小的时间段，让限流更平滑；漏桶是让请求匀速处理，像漏斗漏水一样稳定；令牌桶按固定速度生成令牌，请求拿到令牌才能处理，能应对突发流量。
+
+网关实现限流，就是在请求进入系统前拦截检查。先确定限流对象，比如按IP、用户ID或者接口地址。然后选合适的算法，比如用令牌桶处理有突发需求的接口，设好每秒生成多少令牌的阈值。拦截到请求时，检查对应的限流对象是否超过阈值，超了就直接返回限流响应，比如429状态码。现在网关工具像Spring Cloud Gateway可以用Redis加Lua脚本实现分布式限流，Nginx也有limit_req模块直接配置限流，不用自己写太多代码。
+
+
+
+### 什么是Spring Cloud Zuul?
+
+**分析：**
+
+Zuul微服务⽹关是为Spring Cloud Netflix提供认证鉴权、监控、动态路由、限流、压⼒测试等服务的框架，可以和Eureka、Ribbon、Hystrix等组件配合使⽤。 
+
+主要功能 
+
+- 认证鉴权：识别每个资源的验证要求，并拒绝那些与要求不符的请求。 
+- 监控：追踪有意义的数据和统计结果，带来精确的⽣产视图。 
+- 动态路由：动态地将请求路由到不同的后端集群。 
+- 限流：为每⼀种负载类型分配对应容量，并弃⽤超出限定值的请求。 
+- 压⼒测试：逐渐增加指向集群的流量，以了解性能。 
+
+**回答：**
+
+Spring Cloud Zuul是Spring Cloud里的网关组件，主要用作微服务架构的统一入口。它最核心的作用是路由转发，就是把前端发来的请求转到对应的后端服务，比如访问/api/user就转发到用户服务，不用前端记每个服务的具体地址。另外它还有过滤器功能，能统一处理一些公共逻辑，像认证授权，检查请求有没有合法token，没有就直接拦住；或者做限流，防止某个服务被太多请求冲垮；还能记录请求日志这些。它一般会和服务注册中心比如Eureka一起用，通过服务名就能找到对应服务地址，不用手动配IP端口。这样整个系统对外只有一个入口，管理起来方便，公共逻辑也不用每个服务重复写，用起来挺省事的。
+
+
+
+### 什么是Spring Cloud Gateway? 
+
+**分析：**
+
+Spring Cloud Gateway 即Spring官⽅推出的⼀款API⽹关，该框架包含了Spring5.0、SpringBoot2.0、Project Reactor，其中底层通信框架⽤的Netty。 
+
+Spring Cloud Gateway在推出之初的时候，Netflix公司已经推出了类似功能的API⽹关框架Zuul，但 Zuul有⼀个缺点是通信⽅式是阻塞的，虽然后来升级到了⾮阻塞式的Zuul2，但是由于Spring Cloud Gateway已经推出⼀段时间，同时⾃身也⾯临资料少、维护性较差的因素没有被⼴泛应⽤。 
+
+**回答：**
+
+Spring Cloud Gateway是Spring Cloud生态里的网关组件，主要用来统一处理客户端发过来的请求，然后转发到对应的微服务上。它的核心功能有路由转发，就是按配置的规则把请求转到不同服务；还能做负载均衡，把请求分到多个服务实例上；也支持熔断和限流，避免后端服务被太多请求压垮。它是基于Spring生态的，用了Netty和WebFlux，属于异步非阻塞的，性能比之前的Zuul网关好一些。在微服务架构里，它就像个统一入口，能集中处理认证、日志这些通用逻辑，让后端服务不用再单独处理这些，更专注自己的业务功能。
+
+
+
+### Spring Cloud Gateway核心概念？
+
+**分析：**
+
+在Spring Cloud Gateway里，有三个关键组件：
+
+- **Route（路由）**：路由是Spring Cloud Gateway的基本构建块，它定义了请求的匹配规则和转发目标。通过配置路由，可以将请求映射到后端的服务实例或URL上。路由规则可以根据请求的路径、方法、请求头等条件进行匹配，并指定转发的目标URI。
+- **Predicate（断言）**：断言用于匹配请求的条件，如果请求满足断言的条件，则会应用所配置的过滤器。Spring Cloud Gateway提供了多种内置的断言，如Path（路径匹配）、Method（请求方法匹配）、Header（请求头匹配）等，同时也支持自定义断言。
+- **Filter（过滤器）**：过滤器用于对请求进行处理和转换，可以修改请求、响应以及执行其他自定义逻辑。Spring Cloud Gateway提供了多个内置的过滤器，如请求转发、请求重试、请求限流等。同时也支持自定义过滤器，可以根据需求编写自己的过滤器逻辑。
+
+又有两个比较重要的概念：
+
+- **Gateway Handler（网关处理器）**：网关处理器是Spring Cloud Gateway的核心组件，负责将请求转发到匹配的路由上。它根据路由配置和断言条件进行路由匹配，选择合适的路由进行请求转发。网关处理器还会依次应用配置的过滤器链，对请求进行处理和转换。
+- **Gateway Filter Chain（网关过滤器链）**：网关过滤器链由一系列过滤器组成，按照配置的顺序依次执行。每个过滤器可以在请求前、请求后或请求发生错误时进行处理。过滤器链的执行过程可以修改请求、响应以及执行其他自定义逻辑。
+
+**回答：**
+
+Spring Cloud Gateway是微服务架构里的网关组件，主要负责请求路由和跨切面处理。核心概念有三个：路由、断言、过滤器。路由是基础，定义了请求该转发到哪个服务，包含唯一ID、目标服务地址，还有断言和过滤器的集合。断言就是匹配规则，用来判断请求要不要走这个路由，比如看请求路径是不是/api开头、请求方法是不是GET、有没有带某个请求头等，匹配上了才会转发。过滤器用来处理请求和响应，能改请求头、加参数，或者做认证、限流这些操作，分全局过滤器对所有路由生效，和局部过滤器只对特定路由生效。它底层用WebFlux，是响应式的，支持异步非阻塞，性能比传统网关好。整体就是通过路由把请求导到对应服务，用断言判断能不能导，过滤器在中间做额外处理。
+
+
+
+### 为什么我们选择GateWay？
+
+**分析：**
+
+1）因为Zuul1.0已经进入了维护阶段，而且Gateway是SpringCloud团队研发的，值得信赖，Gateway是基于异步非阻塞模型上进行开发的，性能方面不需要担心。虽然Netflix早就发布了最新的 Zuul 2.x，但 Spring Cloud 貌似没有整合计划。而且Netflix相关组件都宣布进入维护期，不知道前景如何。
+
+2）Spring Cloud GateWay有很多特性
+
+- 基于Spring Framework 5, Project Reactor 和 Spring Boot 2.0 进行构建；
+- 动态路由：能够匹配任何请求属性；
+- 可以对路由指定 Predicate（断言）和 Filter（过滤器）；
+- 集成Hystrix的断路器功能；
+- 集成 Spring Cloud 服务发现功能；
+- 易于编写的 Predicate（断言）和 Filter（过滤器）；
+- 请求限流功能；
+- 支持路径重写。
+
+**回答：**
+
+我们选择Gateway主要是因为项目里微服务多，需要一个统一的入口来管理。之前每个服务直接对外，接口地址乱七八糟，前端调用起来麻烦，我们自己维护也费劲。用Gateway的话，所有请求先经过它，再转发到对应的服务，入口统一了，管理和维护都方便很多。
+
+另外，Gateway能直接处理一些通用功能，比如路由转发、负载均衡，不用每个服务自己开发。像负载均衡，它能自动把请求分到不同的服务实例上，避免某个实例压力太大，系统稳定性提高不少。还有安全这块，认证授权、限流这些，统一在Gateway做，不用每个服务单独写，开发效率高，也减少了重复代码。
+
+而且Gateway性能还行，处理请求快，不会拖慢整个系统。综合下来，它能解决我们微服务架构里入口管理、通用功能复用、系统稳定性这些实际问题，所以就选了它。
+
+
+
+### Spring Cloud Gateway 与 Zuul的区别？
+
+**分析：**
+
+1）Zuul 1.x是一个基于阻塞 I/O 的 API Gateway
 
 2）Zuul 1.x 基于Servlet 2.5使用阻塞架构，它不支持任何长连接(如 WebSocket)。Zuul的设计模式和Nginx较像，每次 I/O 操作都是从工作线程中选择一个执行，请求线程被阻塞到工作线程完成，但是差别是Nginx 用C++ 实现，Zuul 用 Java 实现，而 JVM 本身会有第一次加载较慢的情况，使得Zuul 的性能相对较差。
 
@@ -941,7 +1431,7 @@ Zuul是Netflix开发的，早期在Spring Cloud里用得多，它是基于Servle
 
 **分析：**
 
-![图片展示了Spring Cloud Gateway的工作流程。客户端向Spring Cloud Gateway发出请求，Gateway Handler Mapping找到匹配路由，将其发送给Gateway Web Handler。Handler通过过滤器链（包括pre类型的Filter和Proxy Filter）将请求发送到实际服务执行业务逻辑，然后返回。Filter在pre类型可做参数校验等，Proxy Filter可做响应内容修改等。该图直观呈现了文档中描述的请求处理流程，帮助理解各组件及过滤器在流程中的作用。](images/MPePbONkDo49K0xHB0mcwZIdnvh.png
+![图片展示了Spring Cloud Gateway的工作流程。客户端向Spring Cloud Gateway发出请求，Gateway Handler Mapping找到匹配路由，将其发送给Gateway Web Handler。Handler通过过滤器链（包括pre类型的Filter和Proxy Filter）将请求发送到实际服务执行业务逻辑，然后返回。Filter在pre类型可做参数校验等，Proxy Filter可做响应内容修改等。该图直观呈现了文档中描述的请求处理流程，帮助理解各组件及过滤器在流程中的作用。](/images/MPePbONkDo49K0xHB0mcwZIdnvh.webp)
 
 - 客户端向 Spring Cloud Gateway 发出请求。然后在 Gateway Handler Mapping 中找到与请求相匹配的路由，将其发送到 Gateway Web Handler。
 - Handler 再通过指定的过滤器链来将请求发送到我们实际的服务执行业务逻辑，然后返回。
@@ -1012,7 +1502,7 @@ Config Client是Config Server的客户端，⽤于操作存储在Config Server�
 
 引⼊Spring Cloud Config后的架构如下：
 
-![图片展示了引入Spring Cloud Config后的架构。Config Server作为服务端，连接Git仓库，从Git拉取对应配置。Microservice 1、Microservice 2、Microservice 3等微服务作为客户端，分别从Config Server获取配置。该图直观呈现了微服务从Config Server获取配置的过程，与上文介绍的Spring Cloud Config在微服务架构中统一管理配置的内容相契合，帮助理解其工作原理。](images/DEQCbglMvocNMLxLnglcfqQZngb.png
+![图片展示了引入Spring Cloud Config后的架构。Config Server作为服务端，连接Git仓库，从Git拉取对应配置。Microservice 1、Microservice 2、Microservice 3等微服务作为客户端，分别从Config Server获取配置。该图直观呈现了微服务从Config Server获取配置的过程，与上文介绍的Spring Cloud Config在微服务架构中统一管理配置的内容相契合，帮助理解其工作原理。](/images/DEQCbglMvocNMLxLnglcfqQZngb.webp)
 
  
 
@@ -1162,19 +1652,19 @@ Seata以下几种模式的分布式事务：
 
 1. AT（Atomikos）模式：AT模式是Seata默认支持的模式，也是最常用的模式之一。在AT模式下，Seata通过在业务代码中嵌入事务上下文，实现对分布式事务的管理。Seata会拦截并解析业务代码中的SQL语句，通过对数据库连接进行拦截和代理，实现事务的管理和协调。
 
-![图片展示了Seata TCC模式下分布式事务的执行流程。分为一阶段和二阶段。一阶段中，tx1和tx2分别获取本地锁，更新数据库，再获取全局锁，更新数据库。二阶段中，tx1和tx2分别获取本地锁，更新数据库，tx2因失败回滚本地事务，tx1因失败回滚本地事务并释放全局锁。该图与上下文紧密相关，直观呈现了TCC模式下分布式事务的执行步骤及事务回滚情况。](images/Tk4SbqyuOoHp2dxnxv8cwZGpnyh.png
+![图片展示了Seata TCC模式下分布式事务的执行流程。分为一阶段和二阶段。一阶段中，tx1和tx2分别获取本地锁，更新数据库，再获取全局锁，更新数据库。二阶段中，tx1和tx2分别获取本地锁，更新数据库，tx2因失败回滚本地事务，tx1因失败回滚本地事务并释放全局锁。该图与上下文紧密相关，直观呈现了TCC模式下分布式事务的执行步骤及事务回滚情况。](/images/Tk4SbqyuOoHp2dxnxv8cwZGpnyh.webp)
 
 1. TCC（Try-Confirm-Cancel）模式：TCC模式是一种基于补偿机制的分布式事务模式。在TCC模式中，业务逻辑需要实现Try、Confirm和Cancel三个阶段的操作。Seata通过调用业务代码中的Try、Confirm和Cancel方法，并在每个阶段记录相关的操作日志，来实现分布式事务的一致性。
 
-![图片展示了分布式事务中XA模式的流程。上方为全局事务，下方为分支事务，均包含Business Endpoint、Branch Transaction、RM等部分。全局事务从“Begin Global Transaction”开始，分支事务在“Prepare”阶段，RM在“Commit”或“Rollback”阶段。流程中还有“Register Branch”和“Branch Status Report”等步骤。该图与上下文介绍的XA模式基于两阶段提交协议，通过“Prepare”和“Commit”或“Rollback”来实现分布式事务一致性的内容相契合。](images/IQHobjIkQoWDB1xFyVMcdrE2nlb.png
+![图片展示了分布式事务中XA模式的流程。上方为全局事务，下方为分支事务，均包含Business Endpoint、Branch Transaction、RM等部分。全局事务从“Begin Global Transaction”开始，分支事务在“Prepare”阶段，RM在“Commit”或“Rollback”阶段。流程中还有“Register Branch”和“Branch Status Report”等步骤。该图与上下文介绍的XA模式基于两阶段提交协议，通过“Prepare”和“Commit”或“Rollback”来实现分布式事务一致性的内容相契合。](/images/IQHobjIkQoWDB1xFyVMcdrE2nlb.webp)
 
 1. SAGA模式：SAGA模式是一种基于事件驱动的分布式事务模式。在SAGA模式中，每个服务都可以发布和订阅事件，通过事件的传递和处理来实现分布式事务的一致性。Seata提供了与SAGA模式兼容的Saga框架，用于管理和协调分布式事务的各个阶段。
 
-![图片展示了Seata支持的SAGA模式分布式事务流程。从Seata Server开始，先执行“开始事务”操作，返回XID；接着记录状态机启动，注册分支并返回分支ID，再记录状态启动，分支报告状态，之后记录状态完成，依次执行StateA、StateB、StateC等状态，最后记录状态机完成，执行提交/回滚事务操作，流程结束。该图与上下文紧密相关，直观呈现了SAGA模式下Seata分布式事务的执行步骤。](images/VDQXbcbCvom5HqxePkwc2wsMnuh.png
+![图片展示了Seata支持的SAGA模式分布式事务流程。从Seata Server开始，先执行“开始事务”操作，返回XID；接着记录状态机启动，注册分支并返回分支ID，再记录状态启动，分支报告状态，之后记录状态完成，依次执行StateA、StateB、StateC等状态，最后记录状态机完成，执行提交/回滚事务操作，流程结束。该图与上下文紧密相关，直观呈现了SAGA模式下Seata分布式事务的执行步骤。](/images/VDQXbcbCvom5HqxePkwc2wsMnuh.webp)
 
 1. XA模式：XA模式是一种基于两阶段提交（Two-Phase Commit）协议的分布式事务模式。在XA模式中，Seata通过与数据库的XA事务协议进行交互，实现对分布式事务的管理和协调。XA模式需要数据库本身支持XA事务，并且需要在应用程序中配置相应的XA数据源。
 
-![图片展示了Seata XA模式下的分布式事务流程。左侧为TM（Transaction Manager），右侧为TC（Transaction Coordinator）。流程中包含Branch Transaction、XA Start、XA End、XA Prepare、XA Commit、XA Rollback等步骤，以及Register Branch、Branch Status、Branch Commit、Branch Rollback等消息交互。其中，Branch Transaction部分有绿色的SQL标识，XA Start和XA End处有红色的“SQL”标识。该图与上下文介绍的Seata XA模式基于两阶段提交协议，通过与数据库XA事务协议交互实现分布式事务管理的内容相呼应。](images/ChvEb3TSjo30OExPAjUcW2EEnEf.png
+![图片展示了Seata XA模式下的分布式事务流程。左侧为TM（Transaction Manager），右侧为TC（Transaction Coordinator）。流程中包含Branch Transaction、XA Start、XA End、XA Prepare、XA Commit、XA Rollback等步骤，以及Register Branch、Branch Status、Branch Commit、Branch Rollback等消息交互。其中，Branch Transaction部分有绿色的SQL标识，XA Start和XA End处有红色的“SQL”标识。该图与上下文介绍的Seata XA模式基于两阶段提交协议，通过与数据库XA事务协议交互实现分布式事务管理的内容相呼应。](/images/ChvEb3TSjo30OExPAjUcW2EEnEf.webp)
 
 **回答：**
 
@@ -1194,7 +1684,7 @@ Seata的实现原理主要包括三个核心组件：事务协调器（Transacti
 - **事务管理器（Transaction Manager）**：事务管理器负责全局事务的管理和控制。它协调各个分支事务的提交或回滚，并保证分布式事务的一致性和隔离性。事务管理器还负责与事务协调器进行通信，并将事务的状态变更进行持久化。
 - **资源管理器（Resource Manager）**：资源管理器负责管理和控制各个参与者（Participant）的事务操作。它与事务管理器进行通信，并根据事务管理器的指令执行相应的事务操作，包括提交和回滚。
 
-![图片展示了Se addCriterionSeata两阶段提交协议的流程。左侧为全局事务（Global TransactionTransaction），右侧为资源管理器（RM）。上方有“bind XID”箭 addCriterion“bind XID”](images/V1u0bn72Vo6kOvxPmdGcLubFnOd.png
+![图片展示了Se addCriterionSeata两阶段提交协议的流程。左侧为全局事务（Global TransactionTransaction），右侧为资源管理器（RM）。上方有“bind XID”箭 addCriterion“bind XID”](/images/V1u0bn72Vo6kOvxPmdGcLubFnOd.webp)
 
 Seata的实现原理基于**两阶段提交（Two-Phase Commit）协议**，具体的机制如下：
 

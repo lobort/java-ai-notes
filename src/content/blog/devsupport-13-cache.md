@@ -25,7 +25,7 @@ draft: true
 | 第三步 | `backend/app/agents/supervisor.py` | 语义缓存在 intent 之后接入：只对首轮 doc_qa 查缓存 |
 | 第四步 | `backend/app/cache/route_cache.py` | 语义缓存 vs 路由缓存对比 |
 
-![图片展示了语义缓存的流程。首先，根据query和tenant调用`semantic_cache.get`。接着，将query向通义千问/ChatGPT嵌入，获取query向量。然后，将query向量存入Redis语义缓存，key为tenant，value为缓存数据。之后，遍历缓存数据，计算query向量与缓存数据中向量的余弦相似度，筛选出相似度大于等于0.95的项。若命中，返回缓存数据和query向量；若未命中，进入主链路。](https://cdn.example.com/blog/LiyLbJvWDofQxrx9owqcQPM7nZb.png)
+![图片展示了语义缓存的流程。首先，根据query和tenant调用`semantic_cache.get`。接着，将query向通义千问/ChatGPT嵌入，获取query向量。然后，将query向量存入Redis语义缓存，key为tenant，value为缓存数据。之后，遍历缓存数据，计算query向量与缓存数据中向量的余弦相似度，筛选出相似度大于等于0.95的项。若命中，返回缓存数据和query向量；若未命中，进入主链路。](/images/LiyLbJvWDofQxrx9owqcQPM7nZb.webp)
 
 ## 2. 第一步：余弦相似度与命中判定
 
@@ -182,7 +182,7 @@ if (final.get("intent") == "doc_qa"
 
 接入完成，下一步对比一下另一层缓存。
 
-![图片展示了意图识别后接入的流程图。从load_context加载上下文开始，经intent意图识别后，有两条分支：一条是无历史的doc_qa，进入semantic_cache语义缓存；另一条是其他意图，进入specialists专业处理。specialists处理后，若被跳过，进入ticket工单处理，生成答案；若不被跳过，进入summarize结果总结，再经security安全校验，生成答案。底部还展示了run末尾put（写入缓存）的流程，包括首次写入doc_qa、非命中存中、answer非空、复用query_embedding等步骤。](https://cdn.example.com/blog/YLwobmTaaosFGixVXJ9cOgz1nld.png)
+![图片展示了意图识别后接入的流程图。从load_context加载上下文开始，经intent意图识别后，有两条分支：一条是无历史的doc_qa，进入semantic_cache语义缓存；另一条是其他意图，进入specialists专业处理。specialists处理后，若被跳过，进入ticket工单处理，生成答案；若不被跳过，进入summarize结果总结，再经security安全校验，生成答案。底部还展示了run末尾put（写入缓存）的流程，包括首次写入doc_qa、非命中存中、answer非空、复用query_embedding等步骤。](/images/YLwobmTaaosFGixVXJ9cOgz1nld.webp)
 
 ## 5. 第四步：与路由缓存对比
 
@@ -198,7 +198,7 @@ def _key(query: str) -> str:
 
 两层的区别在几个维度。命中粒度上：语义缓存命中跳过 doc_qa 后续 RAG 链路，路由缓存只跳过意图识别那一次 LLM。匹配方式上：语义缓存用向量余弦相似度（措辞不同也能命中），路由缓存用 MD5 精确匹配（一字不差才命中）。为什么路由缓存不用语义匹配？因为路由缓存里存的是 `intent + entities + route`，语义相似不代表实体相同，例如两个不同的 `request_id` 如果复用同一个路由结果，后面的诊断就会跑偏。适用范围上：语义缓存只在首轮无历史且当前意图已确认是 doc_qa 后使用，路由缓存只在首轮无历史时用（同句话在不同上下文意图可能不同）。过期上：语义缓存靠 200 条容量淘汰、路由缓存设 24 小时 TTL。
 
-![图片展示了语义缓存（semantic_cache）和路由缓存（route_cache）的对比。语义缓存使用Redis列表存储，Key为`semcache:{tenant}`，存储文档问答相关数据，过期通过200条容量淘汰；路由缓存也用Redis，但Key为`routecache:md5(query)`，存储意图识别结果，过期设24小时TTL。图片用红色箭头和文字“实体不同，不做语义复用”强调两者差异，还说明语义缓存命中可跳过重链路，路由缓存省意图识别。](https://cdn.example.com/blog/GfZWbwMwLoJS87xNJLZcpJMEnFd.png)
+![图片展示了语义缓存（semantic_cache）和路由缓存（route_cache）的对比。语义缓存使用Redis列表存储，Key为`semcache:{tenant}`，存储文档问答相关数据，过期通过200条容量淘汰；路由缓存也用Redis，但Key为`routecache:md5(query)`，存储意图识别结果，过期设24小时TTL。图片用红色箭头和文字“实体不同，不做语义复用”强调两者差异，还说明语义缓存命中可跳过重链路，路由缓存省意图识别。](/images/GfZWbwMwLoJS87xNJLZcpJMEnFd.webp)
 
 简单说，语义缓存省的是文档问答后半段的重链路，路由缓存省的是一次意图识别，两者各管各的重复，互不替代。
 

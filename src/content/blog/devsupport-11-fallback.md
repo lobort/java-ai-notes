@@ -18,7 +18,7 @@ AI 解决不了问题，或者用户直接要人工，系统得有个体面的�
 
 工单兜底的多个触发源：
 
-![图片展示了工单兜底的触发源及流程。专业Agent、用户/租户、环境信息等触发源，经create_from_context打包上下文后，统一收口至create_ticket工具，写入MySQL Ticket表，生成工单记录。其中，专业Agent触发时，证据不足；用户触发时，人工/高风险；环境信息触发时，整图崩溃。此图与文档中工单兜底触发源的介绍相呼应，直观呈现了触发源与流程的关系。](https://cdn.example.com/blog/XS7JbhXxZok4zFxQiObcFrpunsg.png)
+![图片展示了工单兜底的触发源及流程。专业Agent、用户/租户、环境信息等触发源，经create_from_context打包上下文后，统一收口至create_ticket工具，写入MySQL Ticket表，生成工单记录。其中，专业Agent触发时，证据不足；用户触发时，人工/高风险；环境信息触发时，整图崩溃。此图与文档中工单兜底触发源的介绍相呼应，直观呈现了触发源与流程的关系。](/images/XS7JbhXxZok4zFxQiObcFrpunsg.webp)
 
 代码涉及三块：`ticket_tools.py` 是建单工具、`ticket.py` 是建单 Agent（打包上下文）、`fallback.py` 是多级兜底的规则话术。按"先写工具、再写建单、然后写兜底话术、最后看编排触发"的顺序，这一篇分四步：
 
@@ -116,7 +116,7 @@ async def create_from_context(*, query, intent, entities, ai_diagnosis, evidence
 
 这里的核心价值是：工单不是一句"用户报了个问题"，而是带着 AI 已经查到的结论和证据。人工打开工单时，能直接看到"AI 已经诊断到这一步、证据如下"，不用重读完整会话、不用再找用户要 request_id。
 
-![图片展示了“create_from_context打包上下文”流程。从意图（intent）经CATEGORY_MAP映射到类别和优先级，再到entities（request_id、endpoint/error_code）、AI诊断、证据等信息，通过“打包”操作，将这些信息组装成args。最终执行“create_ticket”操作，将工单卡片（Ticket）存入MySQL。该图与上下文紧密相关，直观呈现了建单函数据自动分类定级时，诊断结论、证据等信息打包成args并建单的整个流程。](https://cdn.example.com/blog/LXz1bx4OMo0oZmxODLecNOwJnnd.png)
+![图片展示了“create_from_context打包上下文”流程。从意图（intent）经CATEGORY_MAP映射到类别和优先级，再到entities（request_id、endpoint/error_code）、AI诊断、证据等信息，通过“打包”操作，将这些信息组装成args。最终执行“create_ticket”操作，将工单卡片（Ticket）存入MySQL。该图与上下文紧密相关，直观呈现了建单函数据自动分类定级时，诊断结论、证据等信息打包成args并建单的整个流程。](/images/LXz1bx4OMo0oZmxODLecNOwJnnd.webp)
 
 建单有了，下一步写整条链路崩溃时的兜底话术。
 
@@ -156,7 +156,7 @@ def rule_reply(intent: str | None) -> str:
 
 多级兜底分级如下图所示：
 
-![这张图展示了工单兜底的五级分级机制，是对文档中“第三步：多级兜底话术”模块的对应说明，从第1层到第5层，按严重程度由轻到重排序，各层级对应不同的异常场景与处理逻辑。第1层针对LLM瞬时失败，触发自动重试；第2层处理单Agent异常，仅隔离问题不影响整体；第3层针对RAG无命中或低置信度问题，需转人工处理；第4层聚焦工具超时、不可用等故障，做降级提示；第5层针对管线级异常，通过规则话术自动建单与提报。整个机制通过多级兜底确保绝对不会出现“不白屏”的最终保障，不同层级对应不同的故障场景，且均采用对应可靠的处理方式，避免二次失败。](https://cdn.example.com/blog/GFWEbovXEolKKqxtEOEcAmoknBb.png)
+![这张图展示了工单兜底的五级分级机制，是对文档中“第三步：多级兜底话术”模块的对应说明，从第1层到第5层，按严重程度由轻到重排序，各层级对应不同的异常场景与处理逻辑。第1层针对LLM瞬时失败，触发自动重试；第2层处理单Agent异常，仅隔离问题不影响整体；第3层针对RAG无命中或低置信度问题，需转人工处理；第4层聚焦工具超时、不可用等故障，做降级提示；第5层针对管线级异常，通过规则话术自动建单与提报。整个机制通过多级兜底确保绝对不会出现“不白屏”的最终保障，不同层级对应不同的故障场景，且均采用对应可靠的处理方式，避免二次失败。](/images/GFWEbovXEolKKqxtEOEcAmoknBb.webp)
 
 话术有了，下一步看这些兜底在编排里怎么被触发。
 

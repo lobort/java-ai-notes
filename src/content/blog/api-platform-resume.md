@@ -107,24 +107,24 @@ GitHub：xxx（建议把项目放到代码仓库中，并且在主页文档里�
 
 **案例一：**
 
-![图片展示了项目经历中“项目一”的具体内容。项目时间为2023.03 - 2023.08，项目名称为API开发平台，介绍其基于Spring Boot + Dubbo + Nacos + Spring Cloud Gateway的API接口开放调用平台，管理员可发布接口、开通接口调用权限等。还列出了Git仓库地址、访问地址、个人职责、项目亮点等信息，如使用了AOP动态代理实现权限校验、使用Swagger + Knife4i自动生成OpenAPI规范的文档等。](images/A7u3bMAfgowLFLxUs31ce7N5nnb.png
+![图片展示了项目经历中“项目一”的具体内容。项目时间为2023.03 - 2023.08，项目名称为API开发平台，介绍其基于Spring Boot + Dubbo + Nacos + Spring Cloud Gateway的API接口开放调用平台，管理员可发布接口、开通接口调用权限等。还列出了Git仓库地址、访问地址、个人职责、项目亮点等信息，如使用了AOP动态代理实现权限校验、使用Swagger + Knife4i自动生成OpenAPI规范的文档等。](/images/A7u3bMAfgowLFLxUs31ce7N5nnb.webp)
 
 **案例二：**
 
-![图片展示了Ling API开放平台的项目介绍。平台是一个支持Java开发的API接口调用平台，具备可视化接口调用情况、管理接口和在线调试等功能。个人职责包括设计API网关、进行模块设计、负责开发客户端SDK、设计认证逻辑等。技术难点涵盖设计并实现高安全性的API网关、设计并实现安全的API认证机制等。该图片与文档中对Ling API开放平台的介绍紧密相关，是对平台功能、职责及技术难点的详细说明。](images/P5CZbTIWnohitqxErjDccM2Un5f.png
+![图片展示了Ling API开放平台的项目介绍。平台是一个支持Java开发的API接口调用平台，具备可视化接口调用情况、管理接口和在线调试等功能。个人职责包括设计API网关、进行模块设计、负责开发客户端SDK、设计认证逻辑等。技术难点涵盖设计并实现高安全性的API网关、设计并实现安全的API认证机制等。该图片与文档中对Ling API开放平台的介绍紧密相关，是对平台功能、职责及技术难点的详细说明。](/images/P5CZbTIWnohitqxErjDccM2Un5f.webp)
 
 **案例三：**
 
-![图片展示了璐璐API开放平台的相关信息（2023.03 - 2023.05），建议PC端在线访问，管理员用户名/密码为admin/admin。项目基于Spring Boot等搭建API接口开放平台，有发布接口等功能。个人职责包括划分子项目、防止接口恶意调用等。还阐述了解决开发者调用成本高的措施，选用Spring Cloud Gateway作API网关等技术亮点，以及网关统一鉴权、防止重放攻击、开发SDK等项目亮点。此图片作为API开放平台简历写法的优秀案例三内容展示。](images/NMNrbvLkgo4XMNxDB9LcOhS8nKe.png
+![图片展示了璐璐API开放平台的相关信息（2023.03 - 2023.05），建议PC端在线访问，管理员用户名/密码为admin/admin。项目基于Spring Boot等搭建API接口开放平台，有发布接口等功能。个人职责包括划分子项目、防止接口恶意调用等。还阐述了解决开发者调用成本高的措施，选用Spring Cloud Gateway作API网关等技术亮点，以及网关统一鉴权、防止重放攻击、开发SDK等项目亮点。此图片作为API开放平台简历写法的优秀案例三内容展示。](/images/NMNrbvLkgo4XMNxDB9LcOhS8nKe.webp)
 
 **案例四：**
 
-![图片展示了接口开放调用平台的设计方面内容。选用Spring Cloud Gateway作为API网关，实现路由转发、访问控制等；基于Spring Boot Starter开发客户端SDK，提升开发体验；设计API签名认证算法，保证调用安全性；抽象模型层和业务层代码为公共模块，使用Nacos作为注册中心，实测单机QPS达3200/s。此外，还提到增加校验、网关优化等内容，以提升系统稳定性。该图片与文档中介绍接口开放调用平台设计方面的上下文紧密相关。](images/SeyQbWcHioUWFZxH4n3cTAQbn8a.png
+![图片展示了接口开放调用平台的设计方面内容。选用Spring Cloud Gateway作为API网关，实现路由转发、访问控制等；基于Spring Boot Starter开发客户端SDK，提升开发体验；设计API签名认证算法，保证调用安全性；抽象模型层和业务层代码为公共模块，使用Nacos作为注册中心，实测单机QPS达3200/s。此外，还提到增加校验、网关优化等内容，以提升系统稳定性。该图片与文档中介绍接口开放调用平台设计方面的上下文紧密相关。](/images/SeyQbWcHioUWFZxH4n3cTAQbn8a.webp)
 
 **案例五：**
 
-![图片展示了API接口平台的项目介绍。项目基于React、Spring Boot、Dubbo Gateway等技术，管理员可发布和下线接口，用户可在线调试等。个人职责包括设计API网关、认证规则及开发客户端SDK等。亮点工作方面，将后端项目划分为多个子项目，使用Maven进行多模块依赖管理，为解决代码重复问题，将代码作为公共模块，使用Dubbo RPC框架实现接口调用，大幅提升开发效率。](images/IY4XbyYlToJ5foxkhGqcmZkXnmw.png
+![图片展示了API接口平台的项目介绍。项目基于React、Spring Boot、Dubbo Gateway等技术，管理员可发布和下线接口，用户可在线调试等。个人职责包括设计API网关、认证规则及开发客户端SDK等。亮点工作方面，将后端项目划分为多个子项目，使用Maven进行多模块依赖管理，为解决代码重复问题，将代码作为公共模块，使用Dubbo RPC框架实现接口调用，大幅提升开发效率。](/images/IY4XbyYlToJ5foxkhGqcmZkXnmw.webp)
 
 **案例六：**
 
-![图片展示了API开放平台项目经历中“项目一：API开放平台（后台）”的详细内容。项目时间为2024 - 07 - 2024 - 08，项目介绍为一个可让用户查看并可通过SDK轻松调用公开的API接口、同时在网关层对用户调用接口进行单日的限流监控的系统。关键点包括应用技术、个人职责、技术难点等，如应用技术有SpringBoot、MySQL等，个人职责涵盖架构设计、后端整体业务开发等，技术难点涉及设计API签名算法、自定义client等。](images/HP6UbRcyJonlHhxk83Tcwp2ZnqF.png
+![图片展示了API开放平台项目经历中“项目一：API开放平台（后台）”的详细内容。项目时间为2024 - 07 - 2024 - 08，项目介绍为一个可让用户查看并可通过SDK轻松调用公开的API接口、同时在网关层对用户调用接口进行单日的限流监控的系统。关键点包括应用技术、个人职责、技术难点等，如应用技术有SpringBoot、MySQL等，个人职责涵盖架构设计、后端整体业务开发等，技术难点涉及设计API签名算法、自定义client等。](/images/HP6UbRcyJonlHhxk83Tcwp2ZnqF.webp)

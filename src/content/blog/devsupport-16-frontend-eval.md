@@ -16,7 +16,7 @@ draft: true
 
 这一篇分两条线。前端线：对话页要消费后端的 SSE 流式响应（meta/token/done 三类事件）做打字机效果，工作台要用 React Flow 把 agent_trace 数据画成链路图。验证线：评估集 `run_eval` 真实跑链路算意图准确率、引用率、脱敏准确率等指标并归因 Badcase；压测 `loadtest` 测 P50/P95/吞吐并做阶段耗时分解。
 
-![这张图展示了前端消费SSE字节流的具体实现逻辑，核心围绕“手动解析三类事件驱动UI实时更新”展开。图中清晰标注了SSE字节流（EventStream）的原始数据流，包含event、data、keep-alive等字段；前端通过read函数循环读取chatStream，将Unit8Array解码为文本chunk，通过处理换行拆分完整事件。过程中区分了三类不同事件：event: meta对应状态更新，event: token对应打字机式的增量文本，event: done对应会话完成。图中还标注了不同颜色的区分规则，蓝色为SSE原始流，绿色为token流式事件，紫色为done结构化事件，最终驱动右侧对应界面UI的实时更新。](https://cdn.example.com/blog/RJCjbF0e5oZaeyxw1MBcmELunbe.png)
+![这张图展示了前端消费SSE字节流的具体实现逻辑，核心围绕“手动解析三类事件驱动UI实时更新”展开。图中清晰标注了SSE字节流（EventStream）的原始数据流，包含event、data、keep-alive等字段；前端通过read函数循环读取chatStream，将Unit8Array解码为文本chunk，通过处理换行拆分完整事件。过程中区分了三类不同事件：event: meta对应状态更新，event: token对应打字机式的增量文本，event: done对应会话完成。图中还标注了不同颜色的区分规则，蓝色为SSE原始流，绿色为token流式事件，紫色为done结构化事件，最终驱动右侧对应界面UI的实时更新。](/images/RJCjbF0e5oZaeyxw1MBcmELunbe.webp)
 
 代码涉及前端 `api.ts`/`TraceFlow.tsx` 和后端 `eval/run_eval.py`/`benchmark/loadtest.py`。按"先前端消费、再链路可视化、然后评估、最后压测"的顺序，这一篇分四步：
 
@@ -73,7 +73,7 @@ export async function chatStream(
 
 对话页（`Chat.tsx`）调 `chatStream` 时，onMeta 里建会话上下文、onToken 里把文字追加进当前气泡（逐段浮现就是打字机）、onDone 里拿完整结构化数据渲染诊断卡片。真实效果是这样——智能追问、流式回答、结构化诊断卡片（结论/证据/修复步骤/引用），密钥脱敏成 `****8a2f`：
 
-![这张图片展示的是DevSupport AI的智能助手对话界面，是前端实现消费SSE的实际效果示例。对话中出现了调用实名认证接口返回401的报错请求，返回的诊断卡片明确显示问题原因：API密钥`ak_live_****8a2f`已于2026-06-10过期，对应错误码为`AUTH_KEY_EXPIRED`，附带的日志信息也佐证了相关报错情况。同时给出了三条修复建议，包括登录控制台使用过期密钥、生成新API密钥以及将新密钥配置到调用服务器并验证接口，用户还可选择将问题标记为已解决、未解决或需要人工介入。](https://cdn.example.com/blog/EPj1bsi2eopbnjxKpIicBrTwnBf.png)
+![这张图片展示的是DevSupport AI的智能助手对话界面，是前端实现消费SSE的实际效果示例。对话中出现了调用实名认证接口返回401的报错请求，返回的诊断卡片明确显示问题原因：API密钥`ak_live_****8a2f`已于2026-06-10过期，对应错误码为`AUTH_KEY_EXPIRED`，附带的日志信息也佐证了相关报错情况。同时给出了三条修复建议，包括登录控制台使用过期密钥、生成新API密钥以及将新密钥配置到调用服务器并验证接口，用户还可选择将问题标记为已解决、未解决或需要人工介入。](/images/EPj1bsi2eopbnjxKpIicBrTwnBf.webp)
 
 前端能流式收答案了，下一步把链路画成图。
 
@@ -111,7 +111,7 @@ export default function TraceFlow({ steps }: { steps: any[] }) {
 
 这张图挂在工作台 Workbench 里。点开一张工单就能看到这条请求的链路图，每个节点的耗时、token、命中文档都标在上面，最慢的节点一眼就找得到：
 
-![图片展示的是Agent链路的可视化界面。链路包含intent_router、ticket、api_diagnostic、security等节点，各节点耗时、token、命中情况等信息标注清晰。其中，api_diagnostic耗时8187ms，token 1526tok，命中19次。最慢节点为api_diagnostic。界面右下角有结论、证据及建议步骤等内容，结论指出服务未挂机，但QPS超限，非服务故障，当前月度调用量仍在配额内，建议登录控制台查看QPS/日调用量配额及实时使用量。](https://cdn.example.com/blog/NFPzb4hn8oBMT2x8CGQcgzKqnTd.png)
+![图片展示的是Agent链路的可视化界面。链路包含intent_router、ticket、api_diagnostic、security等节点，各节点耗时、token、命中情况等信息标注清晰。其中，api_diagnostic耗时8187ms，token 1526tok，命中19次。最慢节点为api_diagnostic。界面右下角有结论、证据及建议步骤等内容，结论指出服务未挂机，但QPS超限，非服务故障，当前月度调用量仍在配额内，建议登录控制台查看QPS/日调用量配额及实时使用量。](/images/NFPzb4hn8oBMT2x8CGQcgzKqnTd.webp)
 
 前端两块核心都齐了，下一步写评估验证质量。
 

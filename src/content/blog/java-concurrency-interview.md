@@ -8,9 +8,8 @@ draft: true
 ---
 # Java并发面试题
 
-<readonly-block type="isv"></readonly-block>
 
-<callout emoji="📌"><p>Java并发学习指引：<cite doc-id="JxJnwoORPiLmw1kIU8AcutLJnHh" file-type="wiki" title="Java并发编程学习指引" type="doc"></cite></p></callout>
+<callout emoji="📌"><p>Java并发学习指引：Java并发编程学习指引</p></callout>
 
 ## 并发基础（重要）
 
@@ -62,7 +61,7 @@ draft: true
 </callout>
 
 推荐学习：  
-<cite doc-id="BydHwUqTCiWYsjks6vlc8w5JnPy" file-type="wiki" title="Java并发理论基础" type="doc"></cite>
+Java并发理论基础
 
 [ java 程序中怎么保证多线程的运行安全？](https://blog.csdn.net/meism5/article/details/90266334)
 
@@ -157,7 +156,13 @@ Linux 相比与其他操作系统（包括其他类 Unix 系统）有很多的�
 
 
 
-![关系图/图谱 @@@@ 图片展示了线程一和线程二与锁A、锁B之间的关系。线程一拥有锁A并试图获取锁B，线程二拥有锁B并试图获取锁A。此图可能用于解释多线程编程中死锁产生的原因，即两个或多个线程相互等待对方释放锁。](https://cdn.example.com/blog/1635594)
+![关系图/图谱 @@@@ 图片展示了线程一和线程二与锁A、锁B之间的关系。线程一拥有锁A并试图获取锁B，线程二拥有锁B并试图获取锁A。此图可能用于解释多线程编程中死锁产生的原因，即两个或多个线程相互等待对方释放锁。](/images/LD8rbehbyoOaNWxhXq4cVPacn7b.webp)
+
+
+
+**推荐学习：**
+
+[什么是线程死锁？形成条件是什么？如何避免？](https://cloud.tencent.com/developer/article/1635594)
 
 
 
@@ -167,7 +172,14 @@ Linux 相比与其他操作系统（包括其他类 Unix 系统）有很多的�
 
 Java 线程枚举状态以官方为主
 
-![图片展示了Java线程的6种状态，分别是NEW（未启动）、RUNNABLE（运行态）、BLOCKED（阻塞态）、WAITING（等待态）、TIMED_WAITING（超时等待态）和TERMINATED（终止态）。每个状态前有对应英文标识。文档分析了Java线程状态，图片是对状态定义的直观呈现，与上下文紧密相关，为理解Java线程状态提供了清晰的参考。](https://cdn.example.com/blog/callout>
+![图片展示了Java线程的6种状态，分别是NEW（未启动）、RUNNABLE（运行态）、BLOCKED（阻塞态）、WAITING（等待态）、TIMED_WAITING（超时等待态）和TERMINATED（终止态）。每个状态前有对应英文标识。文档分析了Java线程状态，图片是对状态定义的直观呈现，与上下文紧密相关，为理解Java线程状态提供了清晰的参考。](/images/LHHobMUvmo3REBxj8jYccsj8nnf.webp)
+
+**回答**
+
+<callout emoji="📌">
+在 java thread state 枚举类中定义了 6 种线程状态，他们分别是，新建状态 New，运行态 Runnable，阻塞态 Blocked，等待态 Waiting，延迟等待态 Timed Walting 和终止状态 Terminated
+> Java 中没有把 Runnable 拆成 Runnable 和 Ready 两种状态
+</callout>
 
 **推荐阅读**
 
@@ -179,7 +191,20 @@ Java 线程枚举状态以官方为主
 
 **分析**
 
-![图片展示了Java线程状态变迁图。初始状态为New，通过Thread.start()进入Runnable状态。Runnable状态可因系统调度进入Running状态，也可因等待锁进入Blocked状态，还可因等待其他线程通知进入Waiting状态，或因超时等待进入Timed Waiting状态。Running状态可因系统调度回到Runnable状态，也可因执行完成进入Terminated状态。Blocked状态可因获取到锁回到Runnable状态，也可因等待进入synchronized方法或块进入Terminated状态。Waiting状态可因收到通知回到Runnable状态，也可因超时回到Runnable状态。](https://cdn.example.com/blog/7077389851376484388)
+![图片展示了Java线程状态变迁图。初始状态为New，通过Thread.start()进入Runnable状态。Runnable状态可因系统调度进入Running状态，也可因等待锁进入Blocked状态，还可因等待其他线程通知进入Waiting状态，或因超时等待进入Timed Waiting状态。Running状态可因系统调度回到Runnable状态，也可因执行完成进入Terminated状态。Blocked状态可因获取到锁回到Runnable状态，也可因等待进入synchronized方法或块进入Terminated状态。Waiting状态可因收到通知回到Runnable状态，也可因超时回到Runnable状态。](/images/KWlQbztCtonCwixomrwcv5Dnnae.webp)
+
+**回答**
+
+<callout emoji="📌">
+新建状态（New）通过 start 方法到达运行状态（Runnable）
+运行状态（Runnable）等待锁进入阻塞状态（Blocked）获得锁回到运行状态（Runnable）
+运行状态（Runnable）等待其他线程通知进入等待状态（Waiting）收到通知回到运行状态（Runnable）超时等待（Time Waiting）同理
+结束进入终止状态（Terminated）
+</callout>
+
+**推荐阅读**
+
+[说说线程的状态流转 - 掘金](https://juejin.cn/post/7077389851376484388)
 
 
 
@@ -536,7 +561,24 @@ ThreadLocalMap可理解成给ThreadLocal定制化的HashMap
 这样就可以实现不同线程访问同一个ThreadLocal（TL1）能拿到各自向其中存放的值
 </callout>
 
-![图片展示了ThreadLocal在多线程环境下的数据存储结构。每个线程（Thread1、Thread2等）都有一个ThreadLocalMap，其中包含多个ThreadLocal及其对应的value。图中以绿色突出显示了ThreadLocal1和ThreadLocal2，它们分别对应value1和value2。ThreadLocal1和ThreadLocal2在不同线程中存储不同的值，体现了ThreadLocal在不同线程间数据隔离的特点，与文档中介绍ThreadLocal实现不同线程访问同一ThreadLocal能拿到各自存放值的内容相呼应。](https://cdn.example.com/blog/callout>
+![图片展示了ThreadLocal在多线程环境下的数据存储结构。每个线程（Thread1、Thread2等）都有一个ThreadLocalMap，其中包含多个ThreadLocal及其对应的value。图中以绿色突出显示了ThreadLocal1和ThreadLocal2，它们分别对应value1和value2。ThreadLocal1和ThreadLocal2在不同线程中存储不同的值，体现了ThreadLocal在不同线程间数据隔离的特点，与文档中介绍ThreadLocal实现不同线程访问同一ThreadLocal能拿到各自存放值的内容相呼应。](/images/Hls8b3sdCoSFAYxwzDEcKeP2nBb.webp)
+
+
+
+
+
+### ThreadLocal 内存泄露问题了解吗
+
+**分析**
+
+ThreadLocal 内存泄露也是个老生常谈的问题了，网上部分资料，包括好多面试官都把这个问题出现的主要原因归结为 ThreadLocalMaps 里 Entry Key（ThreadLocal 对象本身）使用了弱引用导致的，但是我们仔细看看引用结构，脑补一下内存泄露的场景就不难发现，真正导致内存泄露的主要原因，其实是 Thread 强引用 ThreadLocalMaps，如果 Thread 一直存在，ThreadLocalMaps Entry 中的 value 这个强引用一直存在，不被回收才是导致发生内存泄露的真正原因
+
+**回答**
+
+<callout emoji="📌">
+因为 ThreadLocal 本身不存储对象，是调用 Thread 中的 ThreadLocalMaps 来保存，而 Thread 强引用 ThreadLocalMaps 对象，如果 Thread 对象生命周期过长，不能及时被回收，就会导致 ThreadLocalMaps 对象里 Entry 的 value 存在内存泄露的可能
+当然 ThreadLocalMaps 在设计的时候也考虑过这个问题，所以 ThreadLocalMaps Key 采用了弱引用的方式，并且在 set、remove、rehash 的时候会主动清理 ThreadLocalMaps 中 Key 为 Null 的 value，但是如果已经不在 Thread 中使用 ThreadLocal 了 set、remove、rehash 方法也不会被调用，与此同时，如果这个线程又一直存活、不终止的话，那么一ThreadLocalMaps 中的 Value 强引用就会一直存在，也就避免不了 Value 的内存泄漏
+</callout>
 
 **推荐阅读**
 
@@ -579,7 +621,19 @@ ThreadLocalMap可理解成给ThreadLocal定制化的HashMap
 >   1. 首先，线程A把本地内存A中更新过的共享变量刷新到主内存中去。
 >   2. 然后，线程B到主内存中去读取线程A之前已更新过的共享变量。
 > 
-> ![流程图 @@@@ 图片展示了多线程环境下共享变量的存储模型。线程A和线程B分别有本地内存A和B，其中存有共享变量的副本，它们与主内存通过JMM控制进行数据交互，主内存中存有共享变量。](https://cdn.example.com/blog/105566207)  
+> ![流程图 @@@@ 图片展示了多线程环境下共享变量的存储模型。线程A和线程B分别有本地内存A和B，其中存有共享变量的副本，它们与主内存通过JMM控制进行数据交互，主内存中存有共享变量。](/images/AqHlbrZIVodD4hxIuuScwrEsncb.webp)
+> 
+>  
+> 
+> **下面通过示意图来说明线程之间的通信**
+> 
+> ![流程图 @@@@ 图片展示了线程A和线程B之间的通信流程。线程A和线程B分别有本地内存，其中x初始值都为1。线程A向线程B发送消息，二者通过主内存进行交互，图中标注了步骤1和步骤2表示数据流向主内存的过程。](/images/OwCxberz3oMAGExTfVectkm7nLb.webp)
+
+> 总结：什么是Java内存模型：java内存模型简称jmm，定义了一个线程对另一个线程可见。共享变量存放在主内存中，每个线程都有自己的本地内存，当多个线程同时访问一个数据的时候，可能本地内存没有及时刷新到主内存，所以就会发生线程安全问题。
+
+**推荐学习：**
+
+[Java内存模型图](https://blog.csdn.net/Your_heart_private/article/details/105566207)  
 [JVM 基础 - Java 内存模型](https://pdai.tech/md/java/jvm/java-jvm-x-introduce.html)
 
 [Java内存模型（JMM）总结](https://zhuanlan.zhihu.com/p/29881777)
@@ -632,7 +686,7 @@ happens-before（HB） 是在 JMM 中的一个很重要的规则，即一个操�
 > 
 > AQS全称是AbstractQueuedSynchronizer，它是Java中用来构建锁和同步器的基础框架，可以用于实现诸如ReentrantLock、Semaphore、CountDownLatch等多种同步工具。
 > 
-> ![图片展示了A addCriterion图片展示了AQS（AbstractQueuedSynchronizer）中CLH队列（VOL addCriterion图片展示了AQS（AbstractQueuedSynchronizer）中CLH队列（FIFO）的结构。图中有一个资源（V addCriterion图片展示了AQS（AbstractQueuedSynchronizer）中CLH队列（FIFO）的结构。图中有一个资源（state），其上方有两条虚线分别指向head和tail。head指向占用线程1，tail指向等待线程2，等待线程2再指向等待线程3，依此类推，直到等待线程n。该图与上下文介绍的AQS主要依赖双向链表和volatile](https://cdn.example.com/blog/Tuanb4aoaofZu8xYwQTcz6oenFb.png
+> ![图片展示了A addCriterion图片展示了AQS（AbstractQueuedSynchronizer）中CLH队列（VOL addCriterion图片展示了AQS（AbstractQueuedSynchronizer）中CLH队列（FIFO）的结构。图中有一个资源（V addCriterion图片展示了AQS（AbstractQueuedSynchronizer）中CLH队列（FIFO）的结构。图中有一个资源（state），其上方有两条虚线分别指向head和tail。head指向占用线程1，tail指向等待线程2，等待线程2再指向等待线程3，依此类推，直到等待线程n。该图与上下文介绍的AQS主要依赖双向链表和volatile](/images/Tuanb4aoaofZu8xYwQTcz6oenFb.webp)
 > 
 > AQS主要依赖于一个双向链表和一个volatile类型的整数state来实现同步控制。该整数state用来表示同步状态，一般情况下，state=0表示没有线程占用同步资源，state>0表示有线程占用同步资源，比如ReentrantLock可以允许一个线程多次获得锁，每次state值加一。
 > 
@@ -1027,7 +1081,47 @@ Java 中导致饥饿的原因：
 
 **分析：**
 
-![图片展示了ThreadPoolExecutor构造函数的代码。该函数接收7个参数，分别是核心线程数、线程池最大线程数、空闲线程存活时间、时间单位、阻塞队列、线程工厂和拒绝策略。核心线程数和最大线程数用于控制线程池的规模，空闲线程存活时间用于管理空闲线程，阻塞队列用于保存任务，线程工厂用于创建线程，拒绝策略用于处理超出最大线程数的任务。此构造函数是创建线程池的基础，与上文介绍的线程池构造函数参数内容相呼应。](https://cdn.example.com/blog/7401959.html)
+![图片展示了ThreadPoolExecutor构造函数的代码。该函数接收7个参数，分别是核心线程数、线程池最大线程数、空闲线程存活时间、时间单位、阻塞队列、线程工厂和拒绝策略。核心线程数和最大线程数用于控制线程池的规模，空闲线程存活时间用于管理空闲线程，阻塞队列用于保存任务，线程工厂用于创建线程，拒绝策略用于处理超出最大线程数的任务。此构造函数是创建线程池的基础，与上文介绍的线程池构造函数参数内容相呼应。](/images/OAFYbpYqao7RUjxyfp8cikx7nOf.webp)
+
+**参考回答：**
+
+<callout emoji="📌">
+线程池的构造函数有7个参数：
+- corePoolSize：核心线程数
+- maximumPoolSize：线程池能创建线程的最大个数
+- keepAliveTime：空闲线程存活时间
+- unit：时间单位，为keepAliveTime指定时间单位
+- workQueue：阻塞队列，用于保存任务的阻塞队列
+- threadFactory：创建线程的工程类
+- handler：饱和策略（拒绝策略）
+</callout>
+
+
+
+### 线程池的种类，区别和使用场景
+
+**分析**
+
+**参考回答：**
+
+<callout emoji="📌">
+1. newCachedThreadPool
+newCachedThreadPool创建一个可缓存线程池，如果当前线程池的长度超过了处理的需要时，它可以灵活的回收空闲的线程，当需要增加时， 它可以灵活的添加新的线程，而不会对池的长度作任何限制。
+使用场景：执行很多短期异步的小程序。
+1. newFixedThreadPool
+创建一个定长线程池，可控制线程最大并发数，超出的线程会在队列中等待。定长线程池的大小最好根据系统资源进行设置。
+使用场景：执行长期的任务，性能好很多。
+1. newScheduledThreadPool
+创建一个固定长度的线程池，而且支持定时的以及周期性的任务执行。
+使用场景：周期性执行任务的场景。
+1. newSingleThreadExecutor
+创建一个单线程化的线程池，它只会用唯一的工作线程来执行任务，如果这个唯一的线程因为异常结束，那么会有一个新的线程来替代它，他必须保证前一项任务执行完毕后才能执行后一项。保证所有任务按照指定顺序执行。
+使用场景：适合多个任务顺序执行的场景，不需要考虑并发问题。
+</callout>
+
+**推荐学习**
+
+[线程池的种类，区别和使用场景](https://www.cnblogs.com/sachen/p/7401959.html)
 
 
 
@@ -1066,7 +1160,7 @@ ExecutorService 接口继承了 Executor 接口并进行了扩展，提供了更
 
 **分析：**
 
-![图片展示了Java线程池状态转换图。从RUNNING状态出发，可通过shutDown()或shutDownNow()转换为SHUTDOWN或STOP状态；SHUTDOWN状态下，当阻塞队列为空且工作线程数为0时，可转换为TIDYING状态；TIDYING状态执行terminated()方法后，最终转换为TERMINATED状态。此图与文档中线程池状态分析内容相关，直观呈现了各状态间的转换关系。](https://cdn.example.com/blog/BIxibM37RoeHXlxBdjScqnbYn3e.png
+![图片展示了Java线程池状态转换图。从RUNNING状态出发，可通过shutDown()或shutDownNow()转换为SHUTDOWN或STOP状态；SHUTDOWN状态下，当阻塞队列为空且工作线程数为0时，可转换为TIDYING状态；TIDYING状态执行terminated()方法后，最终转换为TERMINATED状态。此图与文档中线程池状态分析内容相关，直观呈现了各状态间的转换关系。](/images/BIxibM37RoeHXlxBdjScqnbYn3e.webp)
 
 **参考回答：**
 
@@ -1183,13 +1277,13 @@ ExecutorService 接口继承了 Executor 接口并进行了扩展，提供了更
 
 **推荐阅读**
 
-![图片展示了线程池中线程的运行状态。左侧列出多个TCP连接等线程，右侧突出显示“pool-1-thread-1”线程，其状态为“java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@5ce487df上的WAITING”。该图片与上文面试题相关，用于辅助说明线程池中处于空闲状态的核心线程可能处于等待状态，直观呈现了线程的运行状态，帮助理解面试题中线程复用逻辑及状态机理解。](https://cdn.example.com/blog/LwqvbPpuHoPjkOxAyC1cIgmHnve.jpg
+![图片展示了线程池中线程的运行状态。左侧列出多个TCP连接等线程，右侧突出显示“pool-1-thread-1”线程，其状态为“java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@5ce487df上的WAITING”。该图片与上文面试题相关，用于辅助说明线程池中处于空闲状态的核心线程可能处于等待状态，直观呈现了线程的运行状态，帮助理解面试题中线程复用逻辑及状态机理解。](/images/LwqvbPpuHoPjkOxAyC1cIgmHnve.webp)
 
-![图片展示的是Java线程池中getTask方法的部分代码。代码中，getTask方法首先判断上次poll()是否超时。接着循环检查线程状态，若处于SHUTDOWN、STOP状态或工作队列为空，则减少核心线程数并返回null。再判断是否允许核心线程超时，若最大线程数大于等于核心线程数且核心线程数大于1且工作队列为空，则减少核心线程数。最后，通过workQueue.poll()或workQueue.take()获取Runnable任务，若获取到的任务为null则循环继续。该代码与上文线程池核心线程状态分析相关，体现了线程复用逻辑。](images/V5YKbIAoeo7Gkfxiw8ncyDxWn1d.jpg
+![图片展示的是Java线程池中getTask方法的部分代码。代码中，getTask方法首先判断上次poll()是否超时。接着循环检查线程状态，若处于SHUTDOWN、STOP状态或工作队列为空，则减少核心线程数并返回null。再判断是否允许核心线程超时，若最大线程数大于等于核心线程数且核心线程数大于1且工作队列为空，则减少核心线程数。最后，通过workQueue.poll()或workQueue.take()获取Runnable任务，若获取到的任务为null则循环继续。该代码与上文线程池核心线程状态分析相关，体现了线程复用逻辑。](/images/V5YKbIAoeo7Gkfxiw8ncyDxWn1d.webp)
 
-![图片展示的是Java线程池相关代码片段，其中关键部分是`private final Condition notEmpty = takeLock.newCondition();`。`notEmpty`是一个Condition对象，由`takeLock`对象调用`newCondition()`方法创建。`takeLock`可能是一个ReentrantLock对象，用于线程同步。该代码片段与上下文讨论的线程池问题相关，可能涉及线程池中线程状态的控制，如线程等待执行任务等场景。](https://cdn.example.com/blog/RErZbSHzWoIrQwxWTb7cyx8Rnqc.jpg
+![图片展示的是Java线程池相关代码片段，其中关键部分是`private final Condition notEmpty = takeLock.newCondition();`。`notEmpty`是一个Condition对象，由`takeLock`对象调用`newCondition()`方法创建。`takeLock`可能是一个ReentrantLock对象，用于线程同步。该代码片段与上下文讨论的线程池问题相关，可能涉及线程池中线程状态的控制，如线程等待执行任务等场景。](/images/RErZbSHzWoIrQwxWTb7cyx8Rnqc.webp)
 
-![图片展示的是Java线程池中一个代码片段，其中“notEmpty.await();”部分被绿色箭头突出显示。该代码位于“while (count.get() == 0) {”循环内部，当线程池中任务数量为0时，线程会调用notEmpty对象的await()方法，进入阻塞状态。此代码与上文面试题中线程池处于空闲状态时核心线程状态分析相关，体现了线程处于等待执行任务状态的逻辑。](images/CMnYbkSuNoMMjfxLfX2c1FkunDb.jpg
+![图片展示的是Java线程池中一个代码片段，其中“notEmpty.await();”部分被绿色箭头突出显示。该代码位于“while (count.get() == 0) {”循环内部，当线程池中任务数量为0时，线程会调用notEmpty对象的await()方法，进入阻塞状态。此代码与上文面试题中线程池处于空闲状态时核心线程状态分析相关，体现了线程处于等待执行任务状态的逻辑。](/images/CMnYbkSuNoMMjfxLfX2c1FkunDb.webp)
 
 
 

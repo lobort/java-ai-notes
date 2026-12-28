@@ -16,7 +16,7 @@ draft: true
 
 会话记忆拆成两层，各用不同的 Redis 结构。短期对话历史保留最近若干轮原始问答，给意图识别提供语境，用 List 存（天然适合按时间追加、按窗口裁剪）。实体记忆把抽取到的 request_id、错误码等关键信息累积起来，用 String 存一个 JSON。两层都设过期时间，靠 TTL 自动回收。
 
-![这张图展示的是两层记忆与编排读写闭环架构，以Redis作为数据存储载体，分为对话历史和实体状态两层存储。对话历史以有序List类型存储，键为hist:{conv}，保留用户问题、助手回答等内容，TTL为6小时；实体状态以String类型存储，键为ent:{conv}，格式为JSON，记录请求、模型、上下文等信息，TTL同样为6小时。该架构的读写流程分为三步，第一步load_context从Redis读取历史与实体内容；第二步编排管线完成意图识别、并行检索、生成结果等操作，同时通过update_entities更新实体记忆；第三步append_message将对话内容写回Redis，同步更新实体状态。](https://cdn.example.com/blog/Lejvb7z5Yomij8xMzNlcgI7enrf.png)
+![这张图展示的是两层记忆与编排读写闭环架构，以Redis作为数据存储载体，分为对话历史和实体状态两层存储。对话历史以有序List类型存储，键为hist:{conv}，保留用户问题、助手回答等内容，TTL为6小时；实体状态以String类型存储，键为ent:{conv}，格式为JSON，记录请求、模型、上下文等信息，TTL同样为6小时。该架构的读写流程分为三步，第一步load_context从Redis读取历史与实体内容；第二步编排管线完成意图识别、并行检索、生成结果等操作，同时通过update_entities更新实体记忆；第三步append_message将对话内容写回Redis，同步更新实体状态。](/images/Lejvb7z5Yomij8xMzNlcgI7enrf.webp)
 
 代码主要在 `session.py`，底层连接在 `redis_client.py`，编排接入在 `supervisor.py`。按"先建连接、再写历史、然后写实体、最后接入编排"的顺序，这一篇分四步：
 
@@ -86,7 +86,7 @@ async def get_history(conv_id: str) -> list[dict]:
 
 一个实现细节：写历史发生在编排的最后（一次请求处理完才把这轮问答写进去），不是开头——这样保证写进历史的回答是最终答案，而不是中间态。
 
-![图片展示了append_message滑动窗口（Redis List）的实现。窗口每次活跃续期expire 6h，保留最右20条消息，越靠左越旧（更早的历史），越靠右越新（最近的对话）。新消息从尾部追加，旧消息通过ltrim(-20,-1)裁掉，只保留最右20条，裁掉旧消息。窗口内容从旧到新返回（1 → 2 → 20），并有颜色标识保留、裁掉、对话消息。该图与上下文介绍的会话记忆实现中短期历史滑动窗口相关，直观呈现了窗口操作过程。](https://cdn.example.com/blog/QCesbMCYLo2ybHxINsgcBWC1nQb.png)
+![图片展示了append_message滑动窗口（Redis List）的实现。窗口每次活跃续期expire 6h，保留最右20条消息，越靠左越旧（更早的历史），越靠右越新（最近的对话）。新消息从尾部追加，旧消息通过ltrim(-20,-1)裁掉，只保留最右20条，裁掉旧消息。窗口内容从旧到新返回（1 → 2 → 20），并有颜色标识保留、裁掉、对话消息。该图与上下文介绍的会话记忆实现中短期历史滑动窗口相关，直观呈现了窗口操作过程。](/images/QCesbMCYLo2ybHxINsgcBWC1nQb.webp)
 
 历史有了，下一步写实体记忆。
 
@@ -117,7 +117,7 @@ async def update_entities(conv_id: str, new_entities: dict) -> dict:
 
 为什么实体用 String、历史用 List？因为访问模式不同：历史是"按时间追加、按窗口裁剪、顺序读"，List 正好对上；实体是"整体读、合并、整体写回"，没有按元素增删的需求，String 存 JSON 最简单。
 
-![图片展示了update_entities函数中空值过滤与覆盖的流程。左侧为本轮新抽取实体，有request_id、error_code、endpoint三个字段。中间是判断v是否非空，非空则覆盖写入，空值跳过保留。右侧是记忆中已有实体，同样有request_id、error_code、endpoint字段。最终合并后写回记忆，request_id、endpoint保持不变，error_code被覆盖为AUTH_KEY_EXPIRED。该图与上下文介绍的实体记忆累积设计相关，直观呈现了实体读写逻辑。](https://cdn.example.com/blog/I4o8bwueAo4TLCxkJgPcOZtsnBd.png)
+![图片展示了update_entities函数中空值过滤与覆盖的流程。左侧为本轮新抽取实体，有request_id、error_code、endpoint三个字段。中间是判断v是否非空，非空则覆盖写入，空值跳过保留。右侧是记忆中已有实体，同样有request_id、error_code、endpoint字段。最终合并后写回记忆，request_id、endpoint保持不变，error_code被覆盖为AUTH_KEY_EXPIRED。该图与上下文介绍的实体记忆累积设计相关，直观呈现了实体读写逻辑。](/images/I4o8bwueAo4TLCxkJgPcOZtsnBd.webp)
 
 读写函数齐了，下一步把它接进编排。
 

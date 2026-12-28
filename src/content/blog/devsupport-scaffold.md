@@ -16,7 +16,7 @@ draft: true
 
 先把要做的事理清楚。一个请求从前端进来，要经过 FastAPI 入口的鉴权和路由，进到业务逻辑里查 MySQL（业务数据）、读 Redis（会话/缓存）、查 Milvus（知识向量）。所以骨架要立起来，得先有这三个存储、有连接它们的配置和代码、有对外的 HTTP 入口，最后还得让库里有表、有数据。
 
-![图片展示了项目脚手架六步与文件流程。步骤1为起MySQL/Redis/Milvus，使用docker compose；步骤2是配置，包含config.py和.env文件；步骤3为数据库连接，异步+同步双引擎，对应db.py；步骤4是FastAPI入口，有main.py、CORS/健康检查/路由；步骤5是建表，有init_db.py、MySQL表+Milvus collection；步骤6是种子数据，包括账号/日志/账单，对应seed_data.py。底部还列出执行顺序：docker compose up → 配置 → 数据库连接 → FastAPI入口 → 建表 → 种子数据 → uvicorn。](https://cdn.example.com/blog/HFfIb5vEoobV4ZxfzOhcZQu8nnd.png)
+![图片展示了项目脚手架六步与文件流程。步骤1为起MySQL/Redis/Milvus，使用docker compose；步骤2是配置，包含config.py和.env文件；步骤3为数据库连接，异步+同步双引擎，对应db.py；步骤4是FastAPI入口，有main.py、CORS/健康检查/路由；步骤5是建表，有init_db.py、MySQL表+Milvus collection；步骤6是种子数据，包括账号/日志/账单，对应seed_data.py。底部还列出执行顺序：docker compose up → 配置 → 数据库连接 → FastAPI入口 → 建表 → 种子数据 → uvicorn。](/images/HFfIb5vEoobV4ZxfzOhcZQu8nnd.webp)
 
 这一篇有个特点：很多"地基"工作不用你写——FastAPI、SQLAlchemy 这些框架把异步引擎、依赖注入、路由注册都包了。我们聚焦的是必须自己动手串起来的几件事：**起基础设施、配连接、接数据库、搭入口、建表灌数据**，最后再写一个 Makefile 把这些操作收成几条顺手的命令。按"先有中间件、再配连接、然后接入口、最后建表灌数据"的顺序，这一篇分七步：
 
@@ -92,7 +92,7 @@ Milvus 是重头，它不能单独跑，得带上 etcd（存元数据）和 mini
 docker compose up -d
 ```
 
-![图片展示了Milvus等五容器的Docker Compose一键起的拓扑结构。上方是Docker Compose，下方有mysql:8.0、redis:7.2、milvus:v2.4.13、etcd、minio等容器，其中mysql、redis、milvus有绿色心形标识，etcd、minio有绿色问号标识。mysql、redis、milvus分别有业务数据、缓存/会话、向量等说明。etcd、minio分别标注元数据、对象存储9002/9003。箭头显示依赖关系，如milvus依赖etcd、minio。底部说明Milvus依赖etcd与minio才能完整启动。](https://cdn.example.com/blog/Jfeebe28KosznaxFJkFcpKkknxc.png)
+![图片展示了Milvus等五容器的Docker Compose一键起的拓扑结构。上方是Docker Compose，下方有mysql:8.0、redis:7.2、milvus:v2.4.13、etcd、minio等容器，其中mysql、redis、milvus有绿色心形标识，etcd、minio有绿色问号标识。mysql、redis、milvus分别有业务数据、缓存/会话、向量等说明。etcd、minio分别标注元数据、对象存储9002/9003。箭头显示依赖关系，如milvus依赖etcd、minio。底部说明Milvus依赖etcd与minio才能完整启动。](/images/Jfeebe28KosznaxFJkFcpKkknxc.webp)
 
 基础设施有了，但应用还不知道怎么连它们。下一步把连接信息配起来。
 

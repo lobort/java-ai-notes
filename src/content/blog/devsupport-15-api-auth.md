@@ -18,7 +18,7 @@ draft: true
 
 登录到鉴权全链路示意图：
 
-![这张图片是登录到鉴权全链路示意图，清晰展示了对外API认证与权限校验的完整流程，依次分为三个核心环节。第一个环节为登录（获取JWT），用户提交用户名和密码后，经auth.login校验密码，通过create_access_token生成JWT Payload（内附用户id、角色、租户信息等），最终返回token给前端。第二个环节是后续请求（携带JWT），前端请求需携带token，经decode校验并获取用户信息后，调用get_current_user接口，关联用户表与角色表数据，构造成包含用户ID、角色等信息的CurrentUser。第三个环节是权限校验（基于CurrentUser），通过require_internal和assert_tenant_access两个校验逻辑，前者控制内部角色权限，后者校验租户数据归属，校验通过或失败将对应不同的请求处理结果。](https://cdn.example.com/blog/OPAsbWy2BodiYlx69GLcjEPwnce.png)
+![这张图片是登录到鉴权全链路示意图，清晰展示了对外API认证与权限校验的完整流程，依次分为三个核心环节。第一个环节为登录（获取JWT），用户提交用户名和密码后，经auth.login校验密码，通过create_access_token生成JWT Payload（内附用户id、角色、租户信息等），最终返回token给前端。第二个环节是后续请求（携带JWT），前端请求需携带token，经decode校验并获取用户信息后，调用get_current_user接口，关联用户表与角色表数据，构造成包含用户ID、角色等信息的CurrentUser。第三个环节是权限校验（基于CurrentUser），通过require_internal和assert_tenant_access两个校验逻辑，前者控制内部角色权限，后者校验租户数据归属，校验通过或失败将对应不同的请求处理结果。](/images/OPAsbWy2BodiYlx69GLcjEPwnce.webp)
 
 代码涉及几块：`security.py`（JWT/密码哈希）、`deps.py`（依赖注入）、`api/auth.py`（登录接口）、`api/chat.py`（SSE 对话）。其余接口（会话、工单、工作台、链路、评估）都是类似的 CRUD，挂在各自路由前缀下，本篇以认证和对话为主。按"先写安全工具、再写依赖注入、然后登录、最后对话"的顺序，这一篇分四步：
 
@@ -135,7 +135,7 @@ def assert_tenant_access(user: CurrentUser, target_tenant_id: str) -> None:
 
 依赖注入的三档权限示意图：
 
-![这张图展示了依赖注入的三档由宽到严的权限示意图，分别对应L1、L2、L三级权限。其中L1为最宽松的权限，通过get_current_user依赖实现，是基础鉴权；L2为更严格的权限，对应require_internal依赖，仅内部角色可访问，非内部角色访问会返回403错误；L3为最严格的权限，对应assert_tenant_access依赖，用于租户访问控制，租户外用户访问会返回403错误。图中还配套了对应接口使用示例，说明了不同权限所需依赖及访问结果，清晰呈现了三档权限的差异与应用场景。](https://cdn.example.com/blog/KeiFb7B5Fohagbx0bPhcy58znN6.png)
+![这张图展示了依赖注入的三档由宽到严的权限示意图，分别对应L1、L2、L三级权限。其中L1为最宽松的权限，通过get_current_user依赖实现，是基础鉴权；L2为更严格的权限，对应require_internal依赖，仅内部角色可访问，非内部角色访问会返回403错误；L3为最严格的权限，对应assert_tenant_access依赖，用于租户访问控制，租户外用户访问会返回403错误。图中还配套了对应接口使用示例，说明了不同权限所需依赖及访问结果，清晰呈现了三档权限的差异与应用场景。](/images/KeiFb7B5Fohagbx0bPhcy58znN6.webp)
 
 依赖有了，下一步写登录接口。
 

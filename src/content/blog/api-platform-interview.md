@@ -8,9 +8,8 @@ draft: true
 ---
 # API 开放平台面试题
 
-<readonly-block type="isv"></readonly-block>
 
-<callout emoji="🌰"><p>API开放平台真实面经：</p><ul><li><cite doc-id="OQMRwg9JyiJW6HkirAAcKmvKnPf" file-type="wiki" title="得物-校招-Java一面" type="doc"></cite></li><li><cite doc-id="AuyTwJdJSiVGLPklsqEcl5x6nZf" file-type="wiki" title="美团-美团平台-校招-java一面" type="doc"></cite></li><li><cite doc-id="AOdOwZ6RUiE0EMkegbdcwFeMnFK" file-type="wiki" title="阿里-钉钉-实习-Java一面" type="doc"></cite></li><li><cite doc-id="KYUbwAyg6izAV1keP8mcfQYZnIf" file-type="wiki" title="得物-校招-java一面" type="doc"></cite></li></ul></callout>
+<callout emoji="🌰"><p>API开放平台真实面经：</p><ul><li>得物-校招-Java一面</li><li>美团-美团平台-校招-java一面</li><li>阿里-钉钉-实习-Java一面</li><li>得物-校招-java一面</li></ul></callout>
 
 ## **后端**
 
@@ -315,7 +314,43 @@ umi-request 是一个基于 fetch 进行封装的请求库，专为 umi 框架�
 
 官方文档给出的对比表格：
 
-![图片展示了于在介绍umi-request与fetch](https://cdn.example.com/blog/deployment) 
+![图片展示了于在介绍umi-request与fetch](/images/PsrxbQm31oRNb3x92QFcZli4nKg.webp)
+
+
+
+#### **你提到对 umi-request 请求库进行改造和封装，能否详细说明你添加的全局请求拦截和全局异常处理逻辑是如何实现的？**
+
+主观回答
+
+通过定义 requestInterceptors 实现全局请求拦截器，在其中可以设置全局的请求头，并且通过 console.log 打印请求信息。
+
+通过定义 errorHandler 实现全局异常处理，在其中通过 console.error 打印错误信息，然后可以通过组件库的 Message 组件给用户错误提示，或者将错误抛出给外层代码处理。
+
+#### **你在项目中使用了 ECharts 可视化库来实现接口调用的分析图表，请解释一下 ECharts 的主要功能，以及你是如何在项目中使用 ECharts 的？**
+
+主观回答
+
+ECharts 是一个开源的数据可视化库，开发者只需要传入图表配置和数据，就能得到精美的交互式数据可视化图表。
+
+选用 ECharts 主要是因为它的生态广、兼容性强、图表丰富，并且官网还提供了 Playground 页面来调试图表的样式。
+
+在项目中，我使用 ECharts 的饼图来展示各接口的总调用次数占比。
+
+#### **你是如何实现前端多环境的？如何区分本地和生产环境的请求域名？**
+
+主观回答
+
+项目使用了 umi 框架，本地开发调试时执行 start 命令，会自动传入 NODE_ENV 参数为 development；生产环境 build 时 NODE_ENV 参数则为 production。
+
+可以在前端的请求配置文件中，通过判断 process.env.NODE_ENV 是否为 production 来指定不同的请求域名。
+
+此外，不同的项目（框架）都有不同的配置文件，umi 的配置文件是 config.ts，可以在配置文件后添加对应的环境名称后缀来区分开发环境和生产环境，比如：
+
+- 开发环境：config.dev.ts
+- 生产环境：config.prod.ts
+- 公共配置：config.ts 不带后缀
+
+参考文档：[https://umijs.org/zh-CN/docs/deployment](https://umijs.org/zh-CN/docs/deployment) 
 
 
 

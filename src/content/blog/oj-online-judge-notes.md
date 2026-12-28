@@ -6,9 +6,7 @@ category: "Java 后端"
 tags: [并发]
 draft: true
 ---
-<title>OJ 在线判题系统直播笔记</title>
-
-<callout emoji="🚅"><p>视频学习：<cite doc-id="EtuuwhyY8iA0eVkcijIcZFKNnCI" file-type="wiki" title="鱼皮OJ-在线判题系统" type="doc"></cite></p></callout>
+<callout emoji="🚅"><p>视频学习：鱼皮OJ-在线判题系统</p></callout>
 
 ## 往期项目
 
@@ -38,7 +36,99 @@ ACM（程序设计竞赛），也是需要依赖判题系统来检测参赛者�
 
 
 
-![图片展示的是北京大学ACM/ICPC在线判题系统界面。上方有北京大学标志及“JUDGE ONLINE FOR ACM/ICPC”字样。左侧有“Online Judge”等导航栏，右侧有“Register”“Update your info”等选项。下方是“Problem Status List”列表，显示了用户ID、用户名、问题编号、结果、内存使用、运行时间、语言、代码长度等信息，如“0520”用户提交的“1617”问题，结果为“Wrong Answer”，内存使用9016K，运行时间1672MS等。该图片直观呈现了系统中问题状态列表的样式和内容。](https://cdn.example.com/blog/HOJ)（适合学习）
+![图片展示的是北京大学ACM/ICPC在线判题系统界面。上方有北京大学标志及“JUDGE ONLINE FOR ACM/ICPC”字样。左侧有“Online Judge”等导航栏，右侧有“Register”“Update your info”等选项。下方是“Problem Status List”列表，显示了用户ID、用户名、问题编号、结果、内存使用、运行时间、语言、代码长度等信息，如“0520”用户提交的“1617”问题，结果为“Wrong Answer”，内存使用9016K，运行时间1672MS等。该图片直观呈现了系统中问题状态列表的样式和内容。](/images/LLphbQrfxoQusuxkkCacWGQ0nwd.webp)
+
+
+
+OJ 系统最大的难点在于 **判题系统**
+
+
+
+用于在线评测编程题目代码的系统，能够根据用户提交的代码、出题人预先设置的题目输入和输出用例，进行编译代码、运行代码、判断代码运行结果是否正确。
+
+判题系统作为一个开放 API 提供给大家，便于开发者开发自己的 OJ 系统。
+
+
+
+## OJ 系统的常用概念
+
+ac 表示你的题目通过，结果正确
+
+题目限制：时间限制、内存限制
+
+题目介绍
+
+题目输入
+
+题目输出
+
+题目输入用例
+
+题目输出用例
+
+
+
+普通测评：管理员设置题目的输入和输出用例，比如我输入 1，你要输出 2 才是正确的；交给判题机去执行用户的代码，给用户的代码喂输入用例，比如 1，看用户程序的执行结果是否和标准答案的输出一致。
+
+（比对用例文件）
+
+
+
+特殊测评（SPJ）：管理员设置题目的输入和输出，比如我输入 1，用户的答案只要是 > 0 或 < 2 都是正确的；特判程序，不是通过对比用例文件是否一致这种死板的程序来检验，而是要专门根据这道题目写一个特殊的判断程序，程序接收题目的输入（1）、标准输出用例（2）、用户的结果（1.5） ，特判程序根据这些值来比较是否正确。
+
+
+
+交互测评：让用户输入一个例子，就给一个输出结果，交互比较灵活，没办法通过简单的、死板的输入输出文件来搞定
+
+
+
+---
+
+
+
+
+
+不能让用户随便引入包、随便遍历、暴力破解，需要使用正确的算法。 => 安全性
+
+判题过程是异步的 => 异步化
+
+提交之后，会生成一个提交记录，有运行的结果以及运行信息（时间限制、内存限制）
+
+
+
+## 为什么带大家做这个项目？
+
+1. 这个项目网上教程很少，基本上找不到教程
+2. 比较新颖，写在简历上会有区分度、有亮点（人家写外卖，你写 OJ）
+3. 能学到东西，相比于传统的 CRUD 来讲，这个项目的 CRUD 成分很少，更多的在于一些编程思想、计算机基础、架构设计方面的知识
+4. 复杂度 “高”，很多同学觉得 OJ 很难做，一起来攻克它
+5. 可扩展性非常强
+
+
+
+## 复习做项目的流程
+
+1. 项目介绍、项目调研、需求分析
+2. 核心业务流程
+3. 项目要做的功能（功能模块）
+4. 技术选型（技术预研）
+5. 项目初始化
+6. 项目开发
+7. 测试
+8. 优化
+9. 代码提交、代码审核
+10. 产品验收
+11. 上线
+
+
+
+写文档、持续调研、持续记录总结
+
+
+
+## 现有系统调研
+
+[https://github.com/HimitZH/HOJ](https://github.com/HimitZH/HOJ)（适合学习）
 
 [https://github.com/QingdaoU/OnlineJudge](https://github.com/QingdaoU/OnlineJudge)（python，不好学，很成熟）
 
@@ -86,7 +176,115 @@ ACM（程序设计竞赛），也是需要依赖判题系统来检测参赛者�
 
 ## 核心业务流程
 
-![图片展示了OJ在线判题系统核心业务流程。用户提交题目代码后，业务后端判断用户是否已登录、题目是否存在，获取题目信息（含输入输出用例）；接着编译代码、执行代码并检测结果；判题模块返回结果给业务后端，业务后端再将结果返回给用户。流程中还涉及数据库MySQL，用于存储题目信息等。该图直观呈现了用户提交代码至获取结果的业务流程，与上下文介绍的系统功能相契合。](https://cdn.example.com/blog/judge0)
+![图片展示了OJ在线判题系统核心业务流程。用户提交题目代码后，业务后端判断用户是否已登录、题目是否存在，获取题目信息（含输入输出用例）；接着编译代码、执行代码并检测结果；判题模块返回结果给业务后端，业务后端再将结果返回给用户。流程中还涉及数据库MySQL，用于存储题目信息等。该图直观呈现了用户提交代码至获取结果的业务流程，与上下文介绍的系统功能相契合。](/images/AIhdb0LPBotmmcxnnjgcm0fdnjf.webp)
+
+
+
+为啥要编译？
+
+因为有些语言不编译不能运行
+
+
+
+![图片展示了OJ在线判题系统核心业务流程。用户登录后，前端页面提交题目代码，后端主业务获取题目信息及预计输入输出结果，返回给主业务后端判断答案是否正确。代码沙箱负责运行代码，给出结果。若用户删除页面、页面自动轮询或消息推送，系统会更新数据库判题记录，若数据库记录中题目提交记录为“已出错或单选”，则返回给用户结果。此图直观呈现了系统各环节及流程。](/images/WnysbmturoRA3VxtbOzcUrYSnbf.webp)
+
+
+
+判题服务：获取题目信息、预计的输入输出结果，返回给主业务后端：用户的答案是否正确
+
+代码沙箱：只负责运行代码，给出结果，不管什么结果是正确的。
+
+
+
+**实现了解耦**
+
+
+
+## 功能
+
+1. 题目模块
+
+   1. 创建题目（管理员）
+   2. 删除题目（管理员）
+   3. 修改题目（管理员）
+   4. 搜索题目（用户）
+   5. 在线做题
+   6. 提交题目代码
+2. 用户模块
+
+   1. 注册
+   2. 登录
+3. 判题模块
+
+   1. 提交判题（结果是否正确与错误）
+   2. 错误处理（内存溢出、安全性、超时）
+   3. **自主实现** 代码沙箱（安全沙箱）
+   4. 开放接口（提供一个独立的新服务）
+
+
+
+
+
+## 项目扩展思路
+
+1. 支持多种语言
+2. Remote Judge
+3. 完善的评测功能：普通测评、特殊测评、交互测评、在线自测、子任务分组评测、文件IO
+4. 统计分析用户判题记录
+5. 权限校验
+
+
+
+## 技术选型
+
+前后端全栈，所有都有，每行代码都是直播
+
+
+
+前端：Vue3、Arco Design 组件库、手撸项目模板、在线代码编辑器、在线文档浏览
+
+Java 进程控制、Java 安全管理器、部分 JVM 知识点
+
+虚拟机（云服务器）、Docker（代码沙箱实现）
+
+Spring Cloud 微服务 、消息队列
+
+
+
+## 架构设计
+
+![图片展示了OJ在线判题系统的分层架构。最上层是给用户用的界面，包括APP、PC端网站和移动端网站。中间层接受转发请求，有接入层、API网关、负载均衡项目等。处理业务逻辑层有业务层、题目模块、判题模块、用户模块等。公共服务层有服务层、判题服务（代码沙箱）、用户鉴权服务、通知服务等。存数据层有存储层、MySQL、RabbitMQ、Redis等。底层是资源层、Linux服务器、Docker虚拟机、K8S等。该架构图与文档中架构设计部分内容对应，直观呈现了系统各部分的层级关系。](/images/I3WKbQ61ioMr8axSpplcUlnindc.webp)
+
+
+
+## 直播计划
+
+1. 介绍 OJ 系统概念、介绍 OJ 原理、介绍做项目流程、介绍需求分析、技术选型、架构设计、主流实现方案、前后端项目初始化、前端通用项目模板的搭建
+2. 主业务流程的前后端开发（争取把代码沙箱之外的全部搞定）
+3. 专攻代码沙箱（自主实现，不止一种实现方案，层层递进，通过实战用例来进行安全优化）
+4. 系统优化（微服务改造、系统扩展思路）
+
+
+
+**9 月前一定搞定！**
+
+
+
+## 主流的 OJ 系统实现方案
+
+开发原则：能用别人现成的，就不要自己写
+
+
+
+### 1、用现成的 OJ 系统
+
+网上有很多开源的 OJ 项目，比如青岛 OJ、HustOJ 等，可以直接下载开源代码自己部署。
+
+比较推荐的是 judge0，这是一个非常成熟的商业 OJ 项目，支持 60 多种编程语言！
+
+
+
+代码：[https://github.com/judge0/judge0](https://github.com/judge0/judge0)
 
 
 
@@ -104,7 +302,15 @@ ACM（程序设计竞赛），也是需要依赖判题系统来检测参赛者�
 
 
 
-![图片展示了使用curl命令向Judge0 API发送打印“hello world”程序的代码及返回结果。左侧命令行输入了curl命令，包含POST请求、Content-Type设置、JSON格式数据（source_code、language_id等）及API地址。右侧显示了返回结果，包含stdout、time、memory等信息，其中stdout显示“hello, world”，time为0.005s，status为Accepted，表明程序执行成功。该图片与文档中介绍主流OJ系统实现方案中Judge0 API相关内容对应，直观呈现了API使用示例。](https://cdn.example.com/blog/judge0-ce)
+![图片展示了使用curl命令向Judge0 API发送打印“hello world”程序的代码及返回结果。左侧命令行输入了curl命令，包含POST请求、Content-Type设置、JSON格式数据（source_code、language_id等）及API地址。右侧显示了返回结果，包含stdout、time、memory等信息，其中stdout显示“hello, world”，time为0.005s，status为Accepted，表明程序执行成功。该图片与文档中介绍主流OJ系统实现方案中Judge0 API相关内容对应，直观呈现了API使用示例。](/images/Z0HMbu9Vyo2hgGxeJYZcvgvFnrf.webp)
+
+
+
+API 的作用：接受代码、返回执行结果
+
+
+
+Judge0 API 地址：[https://rapidapi.com/judge0-official/api/judge0-ce](https://rapidapi.com/judge0-official/api/judge0-ce)
 
 官方文档：[https://ce.judge0.com/#submissions-submission-post](https://ce.judge0.com/#submissions-submission-post)
 
@@ -196,7 +402,9 @@ ACM（程序设计竞赛），也是需要依赖判题系统来检测参赛者�
 
 如下图：
 
-![图片展示了一段与AI的对话。上方提问者提供了一段C语言代码，并询问输入1能否返回1。下方AI回复，提供的是简单C程序，输入1会存储在name变量中，程序打印"hello, 1"，返回值是0，代表正常运行结束，若希望返回1，需将代码中的return 0;修改为return 1; 。此图与上下文“把AI来当做代码沙箱”相关，体现了AI在代码分析方面的应用。](https://cdn.example.com/blog/pzxfdckt24af79gs) ，就是把 AI 当做了智能数据分析师，来生成图表和分析结论。
+![图片展示了一段与AI的对话。上方提问者提供了一段C语言代码，并询问输入1能否返回1。下方AI回复，提供的是简单C程序，输入1会存储在name变量中，程序打印"hello, 1"，返回值是0，代表正常运行结束，若希望返回1，需将代码中的return 0;修改为return 1; 。此图与上下文“把AI来当做代码沙箱”相关，体现了AI在代码分析方面的应用。](/images/Sm0cb8OoMoX6KQxU7YqcQUWCnte.webp)
+
+之前带大家做的 [智能 BI 项目](https://bcdh.yuque.com/staff-wpxfif/resource/pzxfdckt24af79gs) ，就是把 AI 当做了智能数据分析师，来生成图表和分析结论。
 
 只要你脑洞够大，AI + 编程 = 无限的可能\~
 
@@ -294,7 +502,19 @@ vue create yuoj-frontend
 
 但是需要在 webstorm 里开启代码美化插件：
 
-![图片展示了WebStorm中Prettier的设置界面。左侧导航栏选中“Languages & Frameworks”下的“JavaScript”和“Prettier”。右侧显示Prettier相关设置，包括Prettier包路径、运行文件的正则表达式、是否开启“Reformat Code”动作（快捷键Ctrl+Alt+L）以及是否在保存时执行所有动作。该图片与文档中“前端工程化配置”部分内容相关，用于说明在WebStorm里开启代码美化插件的操作，是配置工程化成功后在WebStorm中进行相关设置的示例。](https://cdn.example.com/blog/getting-started)
+![图片展示了WebStorm中Prettier的设置界面。左侧导航栏选中“Languages & Frameworks”下的“JavaScript”和“Prettier”。右侧显示Prettier相关设置，包括Prettier包路径、运行文件的正则表达式、是否开启“Reformat Code”动作（快捷键Ctrl+Alt+L）以及是否在保存时执行所有动作。该图片与文档中“前端工程化配置”部分内容相关，用于说明在WebStorm里开启代码美化插件的操作，是配置工程化成功后在WebStorm中进行相关设置的示例。](/images/Isrrb14wRoqNvkxG3gMcWKPOn9e.webp)
+
+
+
+在 vue 文件中执行格式化快捷键，不报错，表示配置工程化成功
+
+脚手架自动整合了 vue-router
+
+
+
+#### 自己整合
+
+代码规范：[https://eslint.org/docs/latest/use/getting-started](https://eslint.org/docs/latest/use/getting-started)
 
 代码美化：[https://prettier.io/docs/en/install.html](https://prettier.io/docs/en/install.html)
 
@@ -357,7 +577,13 @@ app.vue 代码如下：
 
 先把上中下布局编排好，然后再填充内容：
 
-![图片展示了arco design的layout组件基本用法示例，为典型的页面布局。上方蓝色区域标注“Header”，中间蓝色区域标注“Content”，下方蓝色区域标注“Footer”。该图片与上文提到的在app.vue中引入arco design的layout组件，以及先编排上中下布局再填充内容的内容相关，直观呈现了布局结构，帮助理解如何使用该组件实现项目通用布局。](https://cdn.example.com/blog/menu)
+![图片展示了arco design的layout组件基本用法示例，为典型的页面布局。上方蓝色区域标注“Header”，中间蓝色区域标注“Content”，下方蓝色区域标注“Footer”。该图片与上文提到的在app.vue中引入arco design的layout组件，以及先编排上中下布局再填充内容的内容相关，直观呈现了布局结构，帮助理解如何使用该组件实现项目通用布局。](/images/IihLb7nLCoL8hUxtaFHcWgshnAg.webp)
+
+
+
+#### 实现通用路由菜单
+
+菜单组件：[https://arco.design/vue/component/menu](https://arco.design/vue/component/menu)
 
 目标：根据路由配置信息，自动生成菜单内容。实现更通用、更自动的菜单配置。
 
@@ -409,7 +635,11 @@ vuex：[https://vuex.vuejs.org/zh/guide/](https://vuex.vuejs.org/zh/guide/)（vu
 
 Vuex 的本质：给你提供了一套增删改查全局变量的 API，只不过可能多了一些功能（比如时间旅行）
 
-![图片展示了VueX全局状态管理架构图。图中包含Backend API、Devtools、Vue Components、Actions、Mutations、State等元素。Backend API与Actions双向箭头连接，Devtools与Mutations双向箭头连接，Vue Components与State双向箭头连接，State与Mutations双向箭头连接，Mutations与Actions双向箭头连接。该图与文档中介绍VueX本质的内容相关，直观呈现了其增删改查全局变量的API功能。](https://cdn.example.com/blog/shopping-cart)
+![图片展示了VueX全局状态管理架构图。图中包含Backend API、Devtools、Vue Components、Actions、Mutations、State等元素。Backend API与Actions双向箭头连接，Devtools与Mutations双向箭头连接，Vue Components与State双向箭头连接，State与Mutations双向箭头连接，Mutations与Actions双向箭头连接。该图与文档中介绍VueX本质的内容相关，直观呈现了其增删改查全局变量的API功能。](/images/SxXEbt8V9oQKDPx0peKcZznlnce.webp)
+
+
+
+可以直接参考购物车示例：[https://github.com/vuejs/vuex/tree/main/examples/classic/shopping-cart](https://github.com/vuejs/vuex/tree/main/examples/classic/shopping-cart)
 
 
 
@@ -1028,7 +1258,76 @@ export const routes: Array<RouteRecordRaw> = [
 
 如下图：
 
-![图片展示的是下拉菜单的基本用法示例。上方标题为“基本用法”，下方说明下拉菜单开启后会为触发元素添加“arco-dropdown-open”类名。下方有三个灰色按钮，分别为“Click Me”“Click Me”“No Max Height”，点击“No Max Height”按钮后，其右侧弹出下拉菜单，显示“Option 1”“Option 2”“Option 3”“Option 4”四个选项。该图片与文档中“登陆页面开发”部分相关，用于说明登陆页面表单组件的使用示例。](https://cdn.example.com/blog/129673984)
+![图片展示的是下拉菜单的基本用法示例。上方标题为“基本用法”，下方说明下拉菜单开启后会为触发元素添加“arco-dropdown-open”类名。下方有三个灰色按钮，分别为“Click Me”“Click Me”“No Max Height”，点击“No Max Height”按钮后，其右侧弹出下拉菜单，显示“Option 1”“Option 2”“Option 3”“Option 4”四个选项。该图片与文档中“登陆页面开发”部分相关，用于说明登陆页面表单组件的使用示例。](/images/Yxndb2ZmNogl3Gx304zcqiqtnJh.webp)
+
+
+
+### 登陆页面开发
+
+登陆页面的核心是表单，只需要从组件库中找到表单组件，修改表单字段名称和后端完全匹配就足够了。
+
+界面示例代码：
+
+```HTML
+<a-form
+  style="max-width: 480px; margin: 0 auto"
+  label-align="left"
+  auto-label-width
+  :model="form"
+  @submit="handleSubmit"
+>
+  <a-form-item field="userAccount" label="账号">
+    <a-input v-model="form.userAccount" placeholder="请输入账号" />
+  </a-form-item>
+  <a-form-item field="userPassword" tooltip="密码不少于 8 位" label="密码">
+    <a-input-password
+      v-model="form.userPassword"
+      placeholder="请输入密码"
+    />
+  </a-form-item>
+  <a-form-item>
+    <a-button type="primary" html-type="submit" style="width: 120px"
+      >登录</a-button
+    >
+  </a-form-item>
+</a-form>
+```
+
+
+
+## 本期成果
+
+前端通用页面布局：
+
+![图片展示的是一个使用Vue.js + TypeScript编写的前端项目页面。页面顶部有“鱼 OJ”图标及“浏览题目”“无权限”“关于我的”选项，右上角有“老鱼”字样。中间部分以大号字体显示“Welcome to Your Vue.js + TypeScript App”，并提供配置/自定义项目的指南链接。下方列出安装的CLI插件，如babel、router等，还列出了核心文档、社区聊天、Twitter等链接，以及生态系统中的相关工具。该图片与文档中“前端通用页面布局”内容相关，展示了前端项目初始化模板的界面。](/images/H5tAbypjZoHjiRxmesHciez7nId.webp)
+
+登陆页面：
+
+![图片展示的是OJ在线判题系统登陆页面。页面上方有“鱼OJ”标识及一个鸡蛋图案。中间大标题为“用户登录”，下方有“账号”输入框，已输入“yupi”，“密码”输入框显示为“* * * * * * * *”，右下角有眼睛图标。底部有“登录”蓝色按钮。页面底部还有“编程导航知识星球 by 程序员鱼皮”的文字。该图片与文档中介绍登陆页面的内容对应，直观呈现了登陆页面的样式及输入框状态。](/images/E20Zbg0hxoHEcyxuqhLc5pkTnPd.webp)
+
+后端接口文档：
+
+![图片展示的是OJ在线判题系统开发中后端接口文档的界面。左侧为系统导航栏，有主页、Swagger Models等选项。右侧是接口文档页面，显示了“userLogin”接口的POST请求信息，包括请求头、请求参数等，其中请求参数部分以JSON格式呈现，有“userAccount”和“userPassword”两个参数，且“userPassword”参数值为“12345678”。该图片与文档中“后端接口文档”内容相关，直观呈现了接口文档的具体样式和内容。](/images/O5nIbnRoioak4axcSnTcvhbun4d.webp)
+
+
+
+## 本期作业
+
+1. 理解 OJ 系统的概念以及核心流程
+2. 开发完成前端初始化项目模板
+3. 完成后端项目初始化
+4. 实现用户登录功能
+5. 自行实现用户注册页面
+
+
+
+
+
+# 第 2 期（纯后端）
+
+## 友情提示
+
+如果 windows 系统拉取前端代码后报错，请按照此文修改：[https://blog.csdn.net/CSDN_YYD_997/article/details/129673984](https://blog.csdn.net/CSDN_YYD_997/article/details/129673984)
 
 
 
@@ -1318,7 +1617,89 @@ create table if not exists question_submit
 
 2）根据项目去调整生成配置，建议生成代码到独立的包，不要影响老的项目
 
-![图片展示的是MyBatisX插件的代码生成配置界面。在“annotation”部分，选中了“Mybatis-Plus 3”。在“options”部分，勾选了“Comment”“Actual Column”“Model”。在“template”部分，选中了“mybatis-plus3”。下方有“config name”“module path”“base path”“package name”等配置项，如“mapperInterface”对应的“module path”为“C:/code/yuoj-backend”，“base path”为“src/main/java”，“package name”为“generator.mapper”。该界面与文档中代码生成方法的配置步骤相关，用于调整生成代码的配置。](https://cdn.example.com/blog/
+![图片展示的是MyBatisX插件的代码生成配置界面。在“annotation”部分，选中了“Mybatis-Plus 3”。在“options”部分，勾选了“Comment”“Actual Column”“Model”。在“template”部分，选中了“mybatis-plus3”。下方有“config name”“module path”“base path”“package name”等配置项，如“mapperInterface”对应的“module path”为“C:/code/yuoj-backend”，“base path”为“src/main/java”，“package name”为“generator.mapper”。该界面与文档中代码生成方法的配置步骤相关，用于调整生成代码的配置。](/images/Q0Wubx8XHoI1GkxN0FOcPtKdnjh.webp)
+
+3）把代码从生成包中移到实际项目对应目录中
+
+4）找相似的代码去复制 Controller
+
+- 单表去复制单表 Controller（比如 question => post）
+- 关联表去复制关联表（比如 question_submit => post_thumb ）
+
+5）复制实体类相关的 DTO、VO、枚举值字段（用于接受前端请求、或者业务间传递信息）
+
+复制之后，调整需要的字段
+
+
+
+updateRequest 和 editRequest 的区别：前者是给管理员更新用的，可以指定更多字段；后者是给普通用户试用的，只能指定部分字段。
+
+
+
+6）为了更方便地处理 json 字段中的某个字段，需要给对应的 json 字段编写独立的类，比如 judgeConfig、judgeInfo、judgeCase。
+
+示例代码：
+
+```Java
+/**
+ * 题目用例
+ */
+@Data
+public class JudgeCase {
+
+    /**
+     * 输入用例
+     */
+    private String input;
+
+    /**
+     * 输出用例
+     */
+    private String output;
+}
+```
+
+
+
+小知识：什么情况下要加业务前缀？什么情况下不加？
+
+加业务前缀的好处，防止多个表都有类似的类，产生冲突；不加的前提，因为可能这个类是多个业务之间共享的，能够复用的。
+
+
+
+定义 VO 类：作用是专门给前端返回对象，可以节约网络传输大小、或者过滤字段（脱敏）、保证安全性。
+
+比如 judgeCase、answer 字段，一定要删，不能直接给用户答案。
+
+
+
+7）校验 Controller 层的代码，看看除了要调用的方法缺失外，还有无报错
+
+8）实现 Service 层的代码，从对应的已经编写好的实现类复制粘贴，全局替换（比如 question => post）
+
+9）编写 QuestionVO 的 json / 对象转换工具类
+
+10）用同样的方法，编写 questionSubmit 提交类，这次参考 postThumb 相关文件
+
+10）编写枚举类
+
+参考代码：
+
+```Java
+package com.yupi.yuoj.model.enums;
+
+import org.apache.commons.lang3.ObjectUtils;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * 题目提交编程语言枚举
+ *
+ * @author <a href="https://github.com/liyupi">程序员鱼皮</a>
+ * @from <a href="https://yupi.icu">编程导航知识星球</a>
+ */
 public enum QuestionSubmitLanguageEnum {
 
     JAVA("java", "java"),
@@ -1425,7 +1806,7 @@ public QuestionSubmitVO getQuestionSubmitVO(QuestionSubmit questionSubmit, User 
 
 后端题目、题目提交相关接口
 
-![图片展示的是OJ在线判题系统中接口文档页面。左侧为系统导航栏，有主页、Swagger Models、文档管理等选项，当前选中“post-controller”下的“question-submit-controller”。右侧是接口文档部分，显示了“listQuestionSubmitByPage”接口信息，为POST类型，请求数据类型为application/json，响应数据类型为“\[\]” 。下方有请求示例和请求参数说明，其中“questionSubmitQueryRequest”为必填参数，数据类型为QuestionSubmitQueryRequest。该图片与文档中介绍后端题目、题目提交相关接口的内容相关，直观呈现了接口的具体信息。](images/U9hibOc0XojD0jxJLs2cKYSNnIe.png
+![图片展示的是OJ在线判题系统中接口文档页面。左侧为系统导航栏，有主页、Swagger Models、文档管理等选项，当前选中“post-controller”下的“question-submit-controller”。右侧是接口文档部分，显示了“listQuestionSubmitByPage”接口信息，为POST类型，请求数据类型为application/json，响应数据类型为“\[\]” 。下方有请求示例和请求参数说明，其中“questionSubmitQueryRequest”为必填参数，数据类型为QuestionSubmitQueryRequest。该图片与文档中介绍后端题目、题目提交相关接口的内容相关，直观呈现了接口的具体信息。](/images/U9hibOc0XojD0jxJLs2cKYSNnIe.webp)
 
 
 
@@ -1818,7 +2199,11 @@ $END$
 
 注意，其中的 ID 是根据表达式自动生成的：camelCase(fileNameWithoutExtension())
 
-![图片展示了IntelliJ IDEA中设置Live Templates的界面。左侧为Settings菜单，选中“Live Templates”。右侧是设置内容，左侧列表中“custom”下有“myvuepage”选项，右侧“Edit Template Variables”区域有ID、Expression、Default value等设置项，下方“Template text”区域显示代码模板内容，底部有“Edit Variables...”按钮。该图片与文档中创建题目页面时使用表单组件、嵌套表单等内容相关，展示了设置模板变量的操作界面。](https://cdn.example.com/blog/form)
+![图片展示了IntelliJ IDEA中设置Live Templates的界面。左侧为Settings菜单，选中“Live Templates”。右侧是设置内容，左侧列表中“custom”下有“myvuepage”选项，右侧“Edit Template Variables”区域有ID、Expression、Default value等设置项，下方“Template text”区域显示代码模板内容，底部有“Edit Variables...”按钮。该图片与文档中创建题目页面时使用表单组件、嵌套表单等内容相关，展示了设置模板变量的操作界面。](/images/QkVEbjmwgoCsNnx7djpcKza9nkf.webp)
+
+
+
+使用表单组件，先复制示例代码，再修改：[https://arco.design/vue/component/form](https://arco.design/vue/component/form)
 
 此处我们用到了
 
@@ -1881,7 +2266,9 @@ $END$
 
 引入了文本编辑器、代码编辑器，完成题目创建页面、题目更新页面、题目管理页面。
 
-![图片展示了OJ在线判题系统的创建题目页面。页面左上角有“鱼 OJ”标识，上方有创建题目、更新题目等功能选项。创建题目区域包括标题输入框，显示“A + B”；标签栏有“栈”“简单”“二叉树”等标签；题目内容编辑区有文本编辑工具，下方显示字数“Words: 4”和行数“Lines: 1”，还有“Scroll sync”和“Scroll to top”选项。此图与上文提到的完成题目创建页面成果相呼应，直观呈现了创建题目页面的布局与功能。](https://cdn.example.com/blog/AuX6bV4F3o60qzxsPdXcLyion1d.png
+![图片展示了OJ在线判题系统的创建题目页面。页面左上角有“鱼 OJ”标识，上方有创建题目、更新题目等功能选项。创建题目区域包括标题输入框，显示“A + B”；标签栏有“栈”“简单”“二叉树”等标签；题目内容编辑区有文本编辑工具，下方显示字数“Words: 4”和行数“Lines: 1”，还有“Scroll sync”和“Scroll to top”选项。此图与上文提到的完成题目创建页面成果相呼应，直观呈现了创建题目页面的布局与功能。](/images/Wzy1bxD01oCZpLx9DyIcEmjnnFc.webp)
+
+![图片展示的是OJ在线判题系统的题目管理页面。页面顶部有“创建题目”“更新题目”“管理题目”等多个功能选项卡，当前处于“管理题目”选项。下方表格中列出了题目相关信息，包括id、标题、内容、标签、答案、提交数、通过数等，每一行对应一道题目，并有“修改”和“删除”的操作按钮。该图片与上文提到的“完成题目管理页面”成果相呼应，直观呈现了题目管理页面的内容和布局。](/images/AuX6bV4F3o60qzxsPdXcLyion1d.webp)
 
 
 
@@ -1938,7 +2325,21 @@ if (!loginUser || !loginUser.userRole) {
 
 
 
-![图片展示的是题目列表搜索页表格组件界面。上方有“Search”输入框及“IN”“Title”“GO”下拉选项，右侧显示“Find problems that your team haven't solved”提示。表格包含ID、Title、Ratio(AC/submit)、Date等列，如ID为1000的“A+B Problem”题，Ratio为56%，Date为2023 - 8 - 13等。表格底部有“acm”“acm”“acm”“acm”“acm”标识。该图片与文档中题目列表搜索页核心实现的表格组件内容相关，直观呈现了表格样式及数据展示情况。](https://cdn.example.com/blog/format)）
+![图片展示的是题目列表搜索页表格组件界面。上方有“Search”输入框及“IN”“Title”“GO”下拉选项，右侧显示“Find problems that your team haven't solved”提示。表格包含ID、Title、Ratio(AC/submit)、Date等列，如ID为1000的“A+B Problem”题，Ratio为56%，Date为2023 - 8 - 13等。表格底部有“acm”“acm”“acm”“acm”“acm”标识。该图片与文档中题目列表搜索页核心实现的表格组件内容相关，直观呈现了表格样式及数据展示情况。](/images/UgLYbyhxuoN490xEmmzcuteNnBP.webp)
+
+
+
+1）复制管理题目页的表格
+
+2）只保留需要的 columns 字段
+
+3）自定义表格列的渲染
+
+标签：使用 tag 组件
+
+通过率：自行计算
+
+创建时间：使用 moment 库进行格式化（[https://momentjs.com/docs/#/displaying/format/](https://momentjs.com/docs/#/displaying/format/)）
 
 操作按钮：补充跳转到做题页的按钮
 
@@ -2167,7 +2568,13 @@ private String type;
 
 原本：需要用户自己去调用多次
 
-![图片展示了代码沙箱使用代理模式前的架构图。左侧为调用者，中间上方是原本代码沙箱类，下方是日志记录。调用者分别向原本代码沙箱类和日志记录发送请求。该图与上下文紧密相关，用于说明原本代码沙箱实现类在使用代理模式前的调用关系，即调用者需直接调用原本代码沙箱类，且需在每个调用沙箱的地方写统计代码，与上下文提到的原本调用方式相呼应。](https://cdn.example.com/blog/OuaPbMwSioqRJoxAZK3cvV5En7b.jpg
+![图片展示了代码沙箱使用代理模式前的架构图。左侧为调用者，中间上方是原本代码沙箱类，下方是日志记录。调用者分别向原本代码沙箱类和日志记录发送请求。该图与上下文紧密相关，用于说明原本代码沙箱实现类在使用代理模式前的调用关系，即调用者需直接调用原本代码沙箱类，且需在每个调用沙箱的地方写统计代码，与上下文提到的原本调用方式相呼应。](/images/WXMXbpCZ6oWZ2SxoUiqcPeNcnnb.webp)
+
+
+
+使用代理后：不仅不用改变原本的代码沙箱实现类，而且对调用者来说，调用方式几乎没有改变，也不需要在每个调用沙箱的地方去写统计代码。
+
+![图片展示了代码沙箱代理模式的架构图。左侧为调用者，中间是代理类，其下方标注“做一些额外的功能”，右侧是原本代码沙箱类。箭头从调用者指向代理类，再从代理类指向原本代码沙箱类。该图与上下文介绍的代理模式实现原理相呼应，直观呈现了调用者通过代理类访问原本代码沙箱类的流程，辅助理解代码沙箱代理模式的工作机制。](/images/OuaPbMwSioqRJoxAZK3cvV5En7b.webp)
 
 
 
@@ -2411,7 +2818,9 @@ public class JudgeManager {
 
 完成前端题目列表页、在线做题页面开发：
 
-![图片展示的是鱼OJ在线判题系统中浏览题目页面。页面上方有“鱼OJ”标志及“浏览题目”“创建题目”“管理题目”“主页”选项。下方有“名称”“标签”输入框及“提交”按钮。表格中列出题号、题目名称、标签、通过率、创建时间等信息，如题号4对应的题目名称为“A + B”，标签为“栈”“简单”“二叉树”，创建时间为2023 - 08 - 07，通过率为0%，有“做题”按钮。该图与文档中完成前端题目列表页开发的内容相关。](https://cdn.example.com/blog/XDG5bTjOMoZH8BxDwtLcjpzhn6d.png
+![图片展示的是鱼OJ在线判题系统中浏览题目页面。页面上方有“鱼OJ”标志及“浏览题目”“创建题目”“管理题目”“主页”选项。下方有“名称”“标签”输入框及“提交”按钮。表格中列出题号、题目名称、标签、通过率、创建时间等信息，如题号4对应的题目名称为“A + B”，标签为“栈”“简单”“二叉树”，创建时间为2023 - 08 - 07，通过率为0%，有“做题”按钮。该图与文档中完成前端题目列表页开发的内容相关。](/images/EXjybb6BoovU6Vx1iJ2c45oTneh.webp)
+
+![图片展示的是OJ在线判题系统中“A + B”题目页面。页面左侧显示题目标题、判题条件及描述等信息，如时间限制1000ms、内存限制1000MB等。右侧是代码编辑区域，当前选中Java语言，代码中定义了JudgeStrategy对象，根据语言类型创建不同策略对象，最后调用doJudge方法。底部有“提交代码”按钮。该图片与文档中介绍完成前端题目列表页、在线做题页面开发的内容相关，直观呈现了在线做题页面的界面及代码编写情况。](/images/XDG5bTjOMoZH8BxDwtLcjpzhn6d.webp)
 
 
 
@@ -2467,7 +2876,28 @@ watch(
 
 使用 IDEA 的 Spring Boot 项目初始化工具，一定要选择 Java 8、Spring Boot 2.7 版本！！！
 
-![图片展示了在IntelliJ IDEA中使用Spring Initializr创建新项目的界面。左侧列表中选中“Spring Initializr”，右侧设置中Server URL为“start.spring.io”，Name为“yuoj-code-sandbox”，Location为“C:\\code”，Language为Java，Type为Maven，Group、Artifact、Package name等字段已填写，JDK为“corretto-1.8 Amazon Corretto version 1.8”，Java为8，Packaging为Jar，下方有Next和Cancel按钮。该图片与文档中新建Spring Boot Web项目的内容相关，是新建项目时的配置界面展示。](https://cdn.example.com/blog/")
+![图片展示了在IntelliJ IDEA中使用Spring Initializr创建新项目的界面。左侧列表中选中“Spring Initializr”，右侧设置中Server URL为“start.spring.io”，Name为“yuoj-code-sandbox”，Location为“C:\\code”，Language为Java，Type为Maven，Group、Artifact、Package name等字段已填写，JDK为“corretto-1.8 Amazon Corretto version 1.8”，Java为8，Packaging为Jar，下方有Next和Cancel按钮。该图片与文档中新建Spring Boot Web项目的内容相关，是新建项目时的配置界面展示。](/images/UA8ubVOlSoVOfjx3du7cLR4ynpe.webp)
+
+
+
+编写启动配置：
+
+```YAML
+server:
+  port: 8090
+```
+
+
+
+编写测试接口，验证能否访问：
+
+```Java
+package com.yupi.yuojcodesandbox.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController("/")
 public class MainController {
 
     @GetMapping("/health")
@@ -2993,7 +3423,24 @@ public class Main {
 
 如图：
 
-![图片展示了JVisualVM工具中对JVM虚拟机的运行状态可视化查看结果。画面分为四个图表，分别呈现堆内存使用量、时间线程数、用户CPU占用率和系统CPU占用率。其中，堆内存使用量图表显示从12:28到12:24期间，堆内存使用量从约100MB降至约20MB；时间线程数图表显示线程数在12:28时为36，之后保持在36；用户CPU占用率和系统CPU占用率图表显示CPU占用率在12:28时分别为0.0%和0.0%，之后保持不变。该图与上文提到的使用JVisualVM或JConsole工具可视化查看运行状态相呼应。](https://cdn.example.com/blog/
+![图片展示了JVisualVM工具中对JVM虚拟机的运行状态可视化查看结果。画面分为四个图表，分别呈现堆内存使用量、时间线程数、用户CPU占用率和系统CPU占用率。其中，堆内存使用量图表显示从12:28到12:24期间，堆内存使用量从约100MB降至约20MB；时间线程数图表显示线程数在12:28时为36，之后保持在36；用户CPU占用率和系统CPU占用率图表显示CPU占用率在12:28时分别为0.0%和0.0%，之后保持不变。该图与上文提到的使用JVisualVM或JConsole工具可视化查看运行状态相呼应。](/images/Eahgbg0PCoTxCpxbXMtcwuALnve.webp)
+
+
+
+### 3、读文件，信息泄露
+
+比如直接通过相对路径获取项目配置文件，获取到密码：
+
+```Java
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+
+/**
+ * 读取服务器文件（文件信息泄露）
+ */
 public class Main {
 
     public static void main(String[] args) throws InterruptedException, IOException {
@@ -3136,7 +3583,19 @@ java -Xmx256m
 
 注意！-Xmx 参数、JVM 的堆内存限制，不等同于系统实际占用的最大资源，可能会超出。
 
-![图片展示了系统资源占用情况。其中IntelliJ IDEA（22）进程占用29.6%的CPU，7478.9MB内存，磁盘和网络传输速度均为0MB/秒和0Mbps；OpenJDK Platform binary进程同样占用29.6%的CPU，4251.2MB内存，磁盘和网络传输速度也均为0。另一IntelliJ IDEA进程CPU占用为0%，内存占用2670.1MB。该图片与上文提到的Java程序运行中资源占用情况相关，可直观呈现Java相关进程的资源使用数据。](https://cdn.example.com/blog/O 等。通过将 Java 进程放置在特定的 `cgroup` 中，你可以实现限制其使用的内存和 CPU 数。
+![图片展示了系统资源占用情况。其中IntelliJ IDEA（22）进程占用29.6%的CPU，7478.9MB内存，磁盘和网络传输速度均为0MB/秒和0Mbps；OpenJDK Platform binary进程同样占用29.6%的CPU，4251.2MB内存，磁盘和网络传输速度也均为0。另一IntelliJ IDEA进程CPU占用为0%，内存占用2670.1MB。该图片与上文提到的Java程序运行中资源占用情况相关，可直观呈现Java相关进程的资源使用数据。](/images/F5cqbLN84oM1qFxwaeEcNl37nhg.webp)
+
+
+
+如果需要更严格的内存限制，要在系统层面去限制，而不是 JVM 层面的限制。
+
+如果是 Linux 系统，可以使用 cgroup 来实现对某个进程的 CPU、内存等资源的分配。
+
+
+
+#### 小知识 - 什么是 cgroup？
+
+`cgroup` 是 Linux 内核提供的一种机制，可以用来限制进程组（包括子进程）的资源使用，例如内存、CPU、磁盘 I/O 等。通过将 Java 进程放置在特定的 `cgroup` 中，你可以实现限制其使用的内存和 CPU 数。
 
 
 
@@ -3182,7 +3641,23 @@ private static final List<String> blackList = Arrays.asList("Files", "exec");
 
 字典树的原理：
 
-![图片展示了字典树的原理。上方有三个矩形框，分别标注“apple”“app”“api”，说明使用列表要占用11个字符。下方是字典树结构，以“a”开头，分支出“p”“i”，“p”再分支出“p”“l”，“l”分支出“e”，每个分支处标注“word”。该图与上下文紧密相关，直观呈现了字典树相较于列表能节约空间的特点，为后续使用HuTool工具库的WordTree工具类实现限制代码黑白名单方案做铺垫。](https://cdn.example.com/blog/ 初始化字典树
+![图片展示了字典树的原理。上方有三个矩形框，分别标注“apple”“app”“api”，说明使用列表要占用11个字符。下方是字典树结构，以“a”开头，分支出“p”“i”，“p”再分支出“p”“l”，“l”分支出“e”，每个分支处标注“word”。该图与上下文紧密相关，直观呈现了字典树相较于列表能节约空间的特点，为后续使用HuTool工具库的WordTree工具类实现限制代码黑白名单方案做铺垫。](/images/SW1obA2ZEoMw4DxAKVqcjAsJnLb.webp)
+
+
+
+字典树相关的应用可以写在简历上
+
+
+
+此处使用 HuTool 工具库的字典树工具类：WordTree，不用自己写字典树！
+
+1）先初始化字典树，插入禁用词：
+
+```Java
+private static final WordTree WORD_TREE;
+
+static {
+    // 初始化字典树
     WORD_TREE = new WordTree();
     WORD_TREE.addWords(blackList);
 }
@@ -3413,7 +3888,23 @@ Docker 技术可以实现程序和宿主机的隔离。
 
 
 
-![图片展示了一只蓝色的鲸鱼，鲸鱼背上堆满了蓝色的集装箱，鲸鱼右侧有“docker”字样。这幅图与文档中介绍Docker基本概念的内容相关，直观地呈现了Docker的象征形象，即“Docker”标志性的鲸鱼，鲸鱼背上堆满集装箱象征着通过Docker可以轻松创建和管理容器，体现了Docker作为容器技术的代表品牌这一概念。](https://cdn.example.com/blog/search?q=nginx)
+![图片展示了一只蓝色的鲸鱼，鲸鱼背上堆满了蓝色的集装箱，鲸鱼右侧有“docker”字样。这幅图与文档中介绍Docker基本概念的内容相关，直观地呈现了Docker的象征形象，即“Docker”标志性的鲸鱼，鲸鱼背上堆满集装箱象征着通过Docker可以轻松创建和管理容器，体现了Docker作为容器技术的代表品牌这一概念。](/images/E9YEb7NZio2e46xPIL1cqsJlnag.webp)
+
+
+
+### Docker 基本概念
+
+镜像：用来创建容器的安装包，可以理解为给电脑安装操作系统的系统镜像
+
+容器：通过镜像来创建的一套运行环境，一个容器里可以运行多个程序，可以理解为一个电脑实例
+
+Dockerfile：制作镜像的文件，可以理解为制作镜像的一个清单
+
+![图片展示了Docker的基本概念流程。左侧是Dockerfile，中间是通过build操作生成的Docker Image，右侧是运行Docker Image得到的Docker Container。Docker Image是镜像，由Dockerfile制作；Docker Container是容器，由Docker Image运行。该图与文档中介绍Docker基本概念的内容相关，直观呈现了镜像与容器的创建与运行关系。](/images/Of7abNuT8oTPXixiEWEcgakDnwb.webp)
+
+镜像仓库：存放镜像的仓库，用户可以从仓库下载现成的镜像，也可以把做好的镜像放到仓库里
+
+推荐使用 docker 官方的镜像仓库：[https://hub.docker.com/search?q=nginx](https://hub.docker.com/search?q=nginx)
 
 
 
@@ -3437,7 +3928,21 @@ Docker 技术可以实现程序和宿主机的隔离。
 
 
 
-![图片展示了Docker容器技术的四大核心功能模块及其相关组件。左侧为CGroups，包含cpu、cpuset、memory、device等组件；Namespaces有PID、MNT、IPC、UTS、NET等组件。右侧是Networking，有veth、bridge、iptables等组件；Storage模块包括Device Mapper、Btrfs、Aufs等。这些模块均运行在Linux Kernel上，共同实现容器的资源隔离、网络隔离、命名空间隔离及存储空间隔离等功能。](https://cdn.example.com/blog/workstation-player.html)
+![图片展示了Docker容器技术的四大核心功能模块及其相关组件。左侧为CGroups，包含cpu、cpuset、memory、device等组件；Namespaces有PID、MNT、IPC、UTS、NET等组件。右侧是Networking，有veth、bridge、iptables等组件；Storage模块包括Device Mapper、Btrfs、Aufs等。这些模块均运行在Linux Kernel上，共同实现容器的资源隔离、网络隔离、命名空间隔离及存储空间隔离等功能。](/images/SYv7bvK82o5QFIxSUdOcC2z1n5d.webp)
+
+
+
+docker compose：是一种同时启动多个容器的集群操作工具（容器管理工具），一般情况下，开发者仅做了解即可，实际使用 docker compose 时去百度配置文件
+
+
+
+## 安装 Docker
+
+一般情况下，不建议在 Windows 系统上安装。
+
+Windows 本身就自带了一个虚拟机叫 WSL，但是我不推荐，肯定不如一个专业的、隔离的虚拟机软件要方便。
+
+此处使用免费的 VMWare Workstation Player 软件：[https://www.vmware.com/cn/products/workstation-player.html](https://www.vmware.com/cn/products/workstation-player.html)
 
 
 
@@ -3614,7 +4119,7 @@ DockerClient（推荐）：才是真正和 Docker 守护进程交互的、最方
 
 如果无法启动程序，修改 settings 的compiler 配置：`-Djdk.lang.Process.launchMechanism=vfork`
 
-![图片展示的是IntelliJ IDEA中Compiler设置界面。界面左侧为设置导航栏，选中Compiler。右侧是Compiler相关设置，包括清除输出目录、自动显示编译错误、自动编译等选项。其中“-Djdk.lang.Process.launchMechanism=vfork”这一选项被红色框突出显示，该选项位于“User-local build process VM options”区域，用于修改JDK进程启动机制，可解决启动失败问题。此图与文档中关于IDEA远程开发时修改settings的compiler配置内容相关，直观呈现了配置项。](https://cdn.example.com/blog/QybTbYSWVoc5e9xKY9gcvGhnn8e.png
+![图片展示的是IntelliJ IDEA中Compiler设置界面。界面左侧为设置导航栏，选中Compiler。右侧是Compiler相关设置，包括清除输出目录、自动显示编译错误、自动编译等选项。其中“-Djdk.lang.Process.launchMechanism=vfork”这一选项被红色框突出显示，该选项位于“User-local build process VM options”区域，用于修改JDK进程启动机制，可解决启动失败问题。此图与文档中关于IDEA远程开发时修改settings的compiler配置内容相关，直观呈现了配置项。](/images/QybTbYSWVoc5e9xKY9gcvGhnn8e.webp)
 
 
 
@@ -4482,11 +4987,29 @@ RPC（GRPC、TRPC）
 
 
 
-![图片展示了Spring Cloud Alibaba的架构图，以Spring Cloud为核心，围绕其构建。图中以橙色圆环呈现，包含分布式配置、负载均衡、路由、RPC调用、服务注册&发现、分布式消息、分布式事务、函数、网关、安全等组件。其中，Nacos、Sentinel、Seata、RocketMQ、Docker、Kubernetes等组件被标注。该图与文档中介绍Spring Cloud Alibaba是基于Spring Cloud增强补充能力的内容相呼应，直观呈现其架构及组件。](https://cdn.example.com/blog/version-explain)
+![图片展示了Spring Cloud Alibaba的架构图，以Spring Cloud为核心，围绕其构建。图中以橙色圆环呈现，包含分布式配置、负载均衡、路由、RPC调用、服务注册&发现、分布式消息、分布式事务、函数、网关、安全等组件。其中，Nacos、Sentinel、Seata、RocketMQ、Docker、Kubernetes等组件被标注。该图与文档中介绍Spring Cloud Alibaba是基于Spring Cloud增强补充能力的内容相呼应，直观呈现其架构及组件。](/images/RkRqb9NZkoaFtUxl6t5cAVcKnOb.webp)
+
+
+
+注意，一定要选择对应的版本：[https://sca.aliyun.com/zh-cn/docs/2021.0.5.0/overview/version-explain](https://sca.aliyun.com/zh-cn/docs/2021.0.5.0/overview/version-explain)
 
 此处选择 2021.0.5.0：
 
-![图片展示了不同版本的Spring Cloud Alibaba及其相关组件版本。其中，2021.0.5.0版本的Sentinel、Nacos、RocketMQ版本分别为1.8.6、2.2.0、4.9.4，Seata版本为1.6.1。该图片与文档中介绍Spring Cloud Alibaba版本选择的内容相关，通过对比不同版本的组件版本，帮助读者了解在选择对应版本时，各组件的具体版本情况，以便进行相关开发和配置。](https://cdn.example.com/blog/Discovery)
+![图片展示了不同版本的Spring Cloud Alibaba及其相关组件版本。其中，2021.0.5.0版本的Sentinel、Nacos、RocketMQ版本分别为1.8.6、2.2.0、4.9.4，Seata版本为1.6.1。该图片与文档中介绍Spring Cloud Alibaba版本选择的内容相关，通过对比不同版本的组件版本，帮助读者了解在选择对应版本时，各组件的具体版本情况，以便进行相关开发和配置。](/images/KJ1QbiVc8o4IgkxuB15c7Uz1nKd.webp)
+
+
+
+
+
+Nacos：集中存管项目中所有服务的信息，便于服务之间找到彼此；同时，还支持集中存储整个项目中的配置。
+
+整个微服务请求流程：
+
+![图片展示了微服务请求流程。用户请求通过请求网关SCG，下单后经订单服务，分别调用库存服务和账户服务扣减库存和余额。订单服务还向点餐服务（生产者）发送投递消息，经RocketMQ后被点餐服务（消费者）拉取消息，进行流量削峰。流程中涉及Nacos、Seata、Sentinel等组件，体现了微服务架构下各服务间的调用关系及消息传递机制。](/images/PvotbttVgouIZLxjvbzcglkInbh.webp)
+
+
+
+扩展：感兴趣可以了解另一个分布式微服务框架 [https://github.com/Nepxion/Discovery](https://github.com/Nepxion/Discovery)
 
 
 
@@ -4648,7 +5171,131 @@ Spring Cloud 有相当多的依赖，参差不齐，不建议大家随意找一�
 
 依次使用 new modules 和 spring boot Initializr 创建各模块：
 
-![图片展示了在IntelliJ IDEA中创建的单体项目“yuoj-backend-microservice”的目录结构。目录下有.idea、src等文件夹，其中src文件夹内包含yuoj-backend-common、yuoj-backend-gateway等多个模块，如yuoj-backend-judge-service、yuoj-backend-model等。该图片与文档中“依次使用new modules和spring boot Initializr创建各模块”的内容相关，直观呈现了创建后的项目模块分布情况，帮助理解各模块在项目中的位置及层级关系。](https://cdn.example.com/blog/ZN35bGzAWo6TQbxpEKOctzPlnae.png
+![图片展示了在IntelliJ IDEA中创建的单体项目“yuoj-backend-microservice”的目录结构。目录下有.idea、src等文件夹，其中src文件夹内包含yuoj-backend-common、yuoj-backend-gateway等多个模块，如yuoj-backend-judge-service、yuoj-backend-model等。该图片与文档中“依次使用new modules和spring boot Initializr创建各模块”的内容相关，直观呈现了创建后的项目模块分布情况，帮助理解各模块在项目中的位置及层级关系。](/images/ZinJbrKdjoDlN5xtlWfchCnznlf.webp)
+
+
+
+需要给各模块之间绑定子父依赖关系，效果如下：
+
+![图片展示了在IntelliJ IDEA中Maven项目的结构。左侧是项目树，显示了父模块“yuoj-backend-microservice”及其子模块，包括“yuoj-backend-common”“yuoj-backend-gateway”“yuoj-backend-judge-service”等。右侧是“Lifecycle”选项卡，可进行项目生命周期相关操作。该图与文档中“需要给各模块之间绑定子父依赖关系，效果如下”的内容对应，直观呈现了各模块的层级关系，帮助理解项目结构。](/images/Yn9xbMzpToJl69xWRFKcXnLYnCc.webp)
+
+
+
+父模块定义 modules，子模块引入 parent 语法，可以通过继承父模块配置，统一项目的定义和版本号。
+
+
+
+### 同步代码和依赖
+
+1）common 公共模块（yuoj-backend-common）：全局异常处理器、请求响应封装类、公用的工具类等
+
+![图片展示了OJ在线判题系统中common公共模块的目录结构。在yuoj-backend-common项目下，src文件夹内有main文件夹，其下包含java文件夹，其中存放了com.yupi.yuojbackendcommon下的annotation、common、constant、exception、utils等子文件夹，以及resources和test文件夹。该图片与文档中同步代码和依赖部分的common公共模块内容相关，直观呈现了该模块的代码组织情况。](/images/RArcbvEB8o07CYxgUL3c8Uz6n2g.webp)
+
+在外层的 pom.xml 中引入公共类：
+
+```XML
+        <!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.9.1</version>
+        </dependency>
+        <!-- https://github.com/alibaba/easyexcel -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>easyexcel</artifactId>
+            <version>3.1.1</version>
+        </dependency>
+        <!-- https://hutool.cn/docs/index.html#/-->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>5.8.8</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-collections4</artifactId>
+            <version>4.4</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/com.baomidou/mybatis-plus-boot-starter -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <version>3.5.2</version>
+        </dependency>
+```
+
+
+
+2）model 模型模块（yuoj-backend-model）：很多服务公用的实体类
+
+直接复制 model 包，注意代码沙箱 model 的引入
+
+![图片展示了OJ在线判题系统中model模型模块的目录结构。在yuoj-backend-model文件夹下，src文件夹内有main文件夹，其下java文件夹包含com.yupi.yuojbackendmodel.model目录，该目录下有codesandbox、dto、entity、enums、vo等子目录。此图对应文档中同步代码和依赖部分，直观呈现了model模型模块中实体类存放的目录情况，与在外层pom.xml中引入公共类、直接复制model包等操作相关，辅助理解代码沙箱model的引入。](/images/XVvpbiBxjooRqqx2pDTc4UL3nOd.webp)
+
+
+
+3）公用接口模块（yuoj-backend-service-client）：只存放接口，不存放实现（多个服务之间要共享）
+
+先无脑搬运所有的 service，judgeService 也需要搬运
+
+
+
+![图片展示了OJ在线判题系统中“yuoj-backend-service-client”模块下的目录结构。在“src/main/java”目录下，有“com.yupi.yuojbackendserviceclient.service”包，其中包含“JudgeService”“QuestionService”“QuestionSubmitService”“UserService”四个接口类。该图片与文档中“公用接口模块（yuoj-backend-service-client）只存放接口，不存放实现（多个服务之间要共享）”的内容相关，直观呈现了接口类的存放位置。](/images/Nrvcbc0OToS2hCxt36AcQ8cVnIc.webp)
+
+
+
+需要指定 openfeign（客户端调用工具）的版本：
+
+```XML
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+            <version>3.1.5</version>
+        </dependency>
+```
+
+
+
+4）具体业务服务实现
+
+给所有业务服务引入公共依赖：
+
+```XML
+        <dependency>
+            <groupId>com.yupi</groupId>
+            <artifactId>yuoj-backend-common</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>com.yupi</groupId>
+            <artifactId>yuoj-backend-model</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>com.yupi</groupId>
+            <artifactId>yuoj-backend-service-client</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+```
+
+
+
+主类引入注解
+
+引入 application.yml 配置
+
+![图片展示了OJ在线判题系统中单体项目改造为微服务时，具体业务服务实现中一个业务服务的目录结构。目录名为“yuoj-backend-user-service”，包含.mvn、src等文件夹，src下有main文件夹，其中java文件夹内有controller、mapper、service子文件夹，还显示了主类“YuojBackendUserServiceApplication”和配置文件“application.yml”。该图片与文档中同步代码和依赖部分的内容相关，直观呈现了业务服务实现的代码组织情况。](/images/O6pSb6KxIo91Gex7lsRccusunGd.webp)
+
+![图片展示了yuoj-backend-question-service项目的目录结构。在src目录下，有main文件夹，其中包含java文件夹，内有controller、mapper、service子文件夹；resources文件夹下有application.yml文件。该图片与文档中“具体业务服务实现”部分相关，直观呈现了业务服务实现时代码文件的存放位置，辅助理解业务服务引入公共依赖、主类引入注解等操作。](/images/BL34bXSKDocZXFxsRohcjMDKn3b.webp)
+
+![图片展示了OJ在线判题系统中yuoj-backend-judge-service项目的文件结构。在src/main/java目录下，有com.yupi.yuojbackendjudgeservice.judge包，其中包含codesandbox和strategy子包，strategy包下有JudgeManager、JudgeService、JudgeServiceImpl等类，以及YuojBackendJudgeServiceApplication主类。该图片与文档中同步代码和依赖部分上下文对应，直观呈现了具体业务服务实现中引入公共依赖后的项目结构情况。](/images/ZN35bGzAWo6TQbxpEKOctzPlnae.webp)
 
 
 
@@ -5352,5 +5999,11 @@ public class MyMessageConsumer {
 
 
 
-![图片展示的是OJ在线判题系统中“浏览题目提交”页面。页面上方有“题目提交”“创建题目”“管理题目”“主页”导航栏。下方表格中列出了提交记录，包括提交id、编程语言、判断信息、判题状态、题目id、提交者id、创建时间等信息，如16965396986727844353提交的java代码，提交者id为1688493559606411266，创建时间为2023 - 08 - 29。该图片与文档中“浏览题目提交列表页面”内容对应，直观呈现了页面样式及数据展示情况。](https://cdn.example.com/blog/yuoj-backend-microservice)
+![图片展示的是OJ在线判题系统中“浏览题目提交”页面。页面上方有“题目提交”“创建题目”“管理题目”“主页”导航栏。下方表格中列出了提交记录，包括提交id、编程语言、判断信息、判题状态、题目id、提交者id、创建时间等信息，如16965396986727844353提交的java代码，提交者id为1688493559606411266，创建时间为2023 - 08 - 29。该图片与文档中“浏览题目提交列表页面”内容对应，直观呈现了页面样式及数据展示情况。](/images/EM0SbtdTQoFEVIxINPhcZaAenJg.webp)
+
+
+
+## 本期作业
+
+1. 完成单体项目的微服务改造：[http://gitlab.code-nav.cn/root/yuoj-backend-microservice](http://gitlab.code-nav.cn/root/yuoj-backend-microservice)
 2. 整理属于自己的微服务模板配置

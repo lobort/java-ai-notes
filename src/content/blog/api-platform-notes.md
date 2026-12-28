@@ -6,10 +6,6 @@ category: "Java 后端"
 tags: [Spring, 网络]
 draft: true
 ---
-<title>API 开放平台项目笔记</title>
-
-
-
 # 项目介绍
 
 一个提供 API 接口供开发者调用的平台。  
@@ -57,7 +53,7 @@ draft: true
 
 ## 业务流程
 
-![图片展示了API开放平台的业务流程。管理员通过后台管理系统发布、下线接口，设置接口，管理接口，并进行统计分析。用户前台可浏览接口、开通接口、调用接口。客户端调用SDK（工具类、机器人使用方便使用接口的脚本包）。API网关对接口进行统计次数、计费、接口保护、鉴权认证、路由、日志、跨域、缓存、流量控制等操作。模拟接口提供随机头像等服务。该图直观呈现了平台各部分功能及相互关系。](https://cdn.example.com/blog/ThoabwrbVo0VfnxtiWhcgzXQnnb.jpg
+![图片展示了API开放平台的业务流程。管理员通过后台管理系统发布、下线接口，设置接口，管理接口，并进行统计分析。用户前台可浏览接口、开通接口、调用接口。客户端调用SDK（工具类、机器人使用方便使用接口的脚本包）。API网关对接口进行统计次数、计费、接口保护、鉴权认证、路由、日志、跨域、缓存、流量控制等操作。模拟接口提供随机头像等服务。该图直观呈现了平台各部分功能及相互关系。](/images/ThoabwrbVo0VfnxtiWhcgzXQnnb.webp)
 
 
 
@@ -360,7 +356,7 @@ mvn install 打包代码为本地依赖包
 
 使用上述流程：
 
-![流程图 @@@@ 图片展示了两种调用模拟接口的流程。一是前端通过接口平台后端（地址为bbb.com/api ）走后端调用（更规范、更安全）来访问隐藏地址为aaa.com/api 的模拟接口；二是前端直接请求模拟接口，接口平台后端处于未参与状态。](https://cdn.example.com/blog/YHD2blUsqobK5Cx8L28cFAzmnee.jpg
+![流程图 @@@@ 图片展示了两种调用模拟接口的流程。一是前端通过接口平台后端（地址为bbb.com/api ）走后端调用（更规范、更安全）来访问隐藏地址为aaa.com/api 的模拟接口；二是前端直接请求模拟接口，接口平台后端处于未参与状态。](/images/YHD2blUsqobK5Cx8L28cFAzmnee.webp)
 
 流程：
 
@@ -439,7 +435,50 @@ create table if not exists yuapi.`user_interface_info`
 如果每个接口的方法都写调用次数 + 1，是不是比较麻烦？  
 致命问题：接口开发者需要自己去添加统计代码
 
-![图片展示了用户调用接口关系及AOP切面统计次数的流程。左侧显示用户P调用接口A、B、C，每个接口有统计次数；中间是AOP切面，包含通用方法，可统计接口调用次数；右侧是用户请求通过网关，网关统计次数，再调用项目A、B的接口，每个接口也有统计次数。该图与文档中介绍用户调用接口关系及开发步骤的内容相关，直观呈现了统计接口调用次数的流程。](https://cdn.example.com/blog/#gateway-request-predicates-factories)
+![图片展示了用户调用接口关系及AOP切面统计次数的流程。左侧显示用户P调用接口A、B、C，每个接口有统计次数；中间是AOP切面，包含通用方法，可统计接口调用次数；右侧是用户请求通过网关，网关统计次数，再调用项目A、B的接口，每个接口也有统计次数。该图与文档中介绍用户调用接口关系及开发步骤的内容相关，直观呈现了统计接口调用次数的流程。](/images/U8gZbzTwgoCwrsxluPcc9MvEnmb.webp)
+
+使用 AOP 切面的优点：独立于接口，在每个接口调用后统计次数 + 1  
+AOP 切面的缺点：只存在于单个项目中，如果每个团队都要开发自己的模拟接口，那么都要写一个切面
+
+
+
+## 网关
+
+什么是网关？理解成火车站的检票口，**统一** 去检票。
+
+
+
+### 作用
+
+统一去进行一些操作、处理一些问题。  
+比如：
+
+1. 路由
+2. 负载均衡
+3. 统一鉴权
+4. 跨域
+5. 统一业务处理（缓存）
+6. 访问控制
+7. 发布控制
+8. 流量染色
+9. 接口保护
+
+   1. 限制请求
+   2. 信息脱敏
+   3. 降级（熔断）
+   4. 限流：学习令牌桶算法、学习漏桶算法，学习一下 RedisLimitHandler
+   5. 超时时间
+10. 统一日志
+11. 统一文档
+
+
+
+#### 路由
+
+起到转发的作用，比如有接口 A 和接口 B，网关会记录这些信息，根据用户访问的地址和参数，转发请求到对应的接口（服务器 / 集群）  
+/a => 接口A  
+/b => 接口B  
+[https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/#gateway-request-predicates-factories](https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/#gateway-request-predicates-factories)
 
 
 
@@ -553,7 +592,68 @@ uri 从固定地址改成 lb:xxxx
 3. Web Handler：处理请求（一层层经过过滤器）
 4. 实际调用服务
 
-![图片展示了Spring Cloud Gateway中Filter和Proxy Filter的层次关系。图中从上至下依次为Filter、Filter、Filter、Proxy Filter。其中，Filter代表过滤器，Proxy Filter代表代理过滤器。图中还有一条虚线箭头，从Proxy Filter指向Filter，表明Proxy Filter在Filter之上。该图与文档中介绍Spring Cloud Gateway过滤器相关内容对应，直观呈现了过滤器的层次结构。](https://cdn.example.com/blog/#samples) 来了解 gateway 编程式开发
+![图片展示了Spring Cloud Gateway中Filter和Proxy Filter的层次关系。图中从上至下依次为Filter、Filter、Filter、Proxy Filter。其中，Filter代表过滤器，Proxy Filter代表代理过滤器。图中还有一条虚线箭头，从Proxy Filter指向Filter，表明Proxy Filter在Filter之上。该图与文档中介绍Spring Cloud Gateway过滤器相关内容对应，直观呈现了过滤器的层次结构。](/images/NiRhbZp6jo7oXDxu5m8c7ck9naf.webp)
+
+
+
+### 两种配置方式
+
+1. 配置式（方便、规范）
+
+   1. 简化版
+   2. 全称版
+2. 编程式（灵活、相对麻烦）
+
+
+
+### 建议开启日志
+
+```Plaintext
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          gateway: trace
+```
+
+
+
+### 断言
+
+1. After 在 xx 时间之后
+2. Before 在 xx 时间之前
+3. Between 在 xx 时间之间
+4. 请求类别
+5. 请求头（包含 Cookie）
+6. 查询参数
+7. 客户端地址
+8. **权重**
+
+
+
+### 过滤器
+
+基本功能：对请求头、请求参数、响应头的增删改查
+
+1. 添加请求头
+2. 添加请求参数
+3. 添加响应头
+4. 降级
+5. 限流
+6. 重试
+
+引入：
+
+```Plaintext
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-circuitbreaker-reactor-resilience4j</artifactId>
+</dependency>
+```
+
+小作业：  
+通过阅读源码：[https://spring.io/projects/spring-cloud-gateway/#samples](https://spring.io/projects/spring-cloud-gateway/#samples) 来了解 gateway 编程式开发
 
 
 
@@ -699,7 +799,15 @@ spring:
 
 RPC 调用模型：
 
-![流程图 @@@@ 图片展示了一个服务调用的流程。提供者（Provider）将已提供的方法及自身地址信息如invokeCount方法和123.123.123.1存储到注册中心（存储），调用方（Consumer）从注册中心获取信息，并调用提供者的相关方法。](https://cdn.example.com/blog/spring-boot)
+![流程图 @@@@ 图片展示了一个服务调用的流程。提供者（Provider）将已提供的方法及自身地址信息如invokeCount方法和123.123.123.1存储到注册中心（存储），调用方（Consumer）从注册中心获取信息，并调用提供者的相关方法。](/images/KT3ibwfA8oib7Axqwi4cXyUdnuc.webp)
+
+
+
+## Dubbo 框架（RPC 实现）
+
+其他 RPC 框架：GRPC、TRPC  
+最好的学习方式：阅读官方文档  
+[https://dubbo.incubator.apache.org/zh/docs3-v2/java-sdk/quick-start/spring-boot/](https://dubbo.incubator.apache.org/zh/docs3-v2/java-sdk/quick-start/spring-boot/)
 
 两种使用方式：
 
