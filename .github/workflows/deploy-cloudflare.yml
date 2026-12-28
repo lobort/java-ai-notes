@@ -1,5 +1,14 @@
 name: 发布到 Cloudflare Pages
 
+# 私有仓库的部署通道：Cloudflare Pages 支持读取私有 GitHub 仓库，
+# 而 GitHub Pages 免费版仅支持公开仓库，因此主部署走这里。
+#
+# 首次配置需要三个仓库级 Secret 与一个 Variable：
+#   Secret  CLOUDFLARE_API_TOKEN      Cloudflare 的 API 令牌（Pages 编辑权限）
+#   Secret  CLOUDFLARE_ACCOUNT_ID     Cloudflare 账户 ID
+#   Secret  CLOUDFLARE_PROJECT_NAME   Pages 项目名
+#   Variable SITE_URL                 站点正式域名，用于 canonical 与 sitemap
+
 on:
   push:
     branches: [main]
@@ -12,10 +21,10 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - uses: actions/setup-node@v4
         with:
@@ -35,4 +44,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }}
+          command: pages deploy dist --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }} --branch=main

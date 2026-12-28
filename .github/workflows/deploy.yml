@@ -1,4 +1,4 @@
-name: 构建并部署
+name: 构建与校验
 
 on:
   push:
@@ -36,7 +36,15 @@ jobs:
           test -f dist/rss.xml
           test -f dist/sitemap-index.xml
           test -f dist/404.html
+          test -f dist/archive/index.html
+          test -f dist/tags/index.html
           echo "必备输出校验通过"
+
+      - name: 统计构建规模
+        run: |
+          echo "产物大小: $(du -sh dist | cut -f1)"
+          echo "文件数: $(find dist -type f | wc -l | tr -d ' ')"
+          echo "文章数: $(find src/content/blog -name '*.md' | wc -l | tr -d ' ')"
 
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
@@ -44,21 +52,3 @@ jobs:
           name: dist
           path: dist/
           retention-days: 30
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: 部署到 GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: dist
