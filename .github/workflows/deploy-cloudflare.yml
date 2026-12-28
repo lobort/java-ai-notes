@@ -1,7 +1,7 @@
 name: 发布到 Cloudflare Pages
 
-# 私有仓库的部署通道：Cloudflare Pages 支持读取私有 GitHub 仓库，
-# 而 GitHub Pages 免费版仅支持公开仓库，因此主部署走这里。
+# 部署通道：Cloudflare Pages（公开与私有仓库均支持，免费额度不变）。
+# 若不使用 Cloudflare，公开仓库也可改走 GitHub Pages，但需为站点增加 base 适配。
 #
 # 首次配置需要三个仓库级 Secret 与一个 Variable：
 #   Secret  CLOUDFLARE_API_TOKEN      Cloudflare 的 API 令牌（Pages 编辑权限）
