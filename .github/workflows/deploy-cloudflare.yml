@@ -8,6 +8,8 @@ name: 发布到 Cloudflare Pages
 #   Secret  CLOUDFLARE_ACCOUNT_ID     Cloudflare 账户 ID
 #   Secret  CLOUDFLARE_PROJECT_NAME   Pages 项目名
 #   Variable SITE_URL                 站点正式域名，用于 canonical 与 sitemap
+#
+# 未配置凭据时，部署步骤自动跳过，不会让工作流报红。
 
 on:
   push:
@@ -24,22 +26,41 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: 检查 Cloudflare 凭据
+        id: guard
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: ${{ secrets.CLOUDFLARE_PROJECT_NAME }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ] || [ -z "$CF_PROJECT" ]; then
+            echo "::notice::未配置 Cloudflare 凭据，跳过部署。配置后此处自动生效。"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.enabled == 'true'
 
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.enabled == 'true'
         with:
           node-version: 22
           cache: npm
 
       - name: 安装依赖
+        if: steps.guard.outputs.enabled == 'true'
         run: npm ci
 
       - name: 构建
+        if: steps.guard.outputs.enabled == 'true'
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: npm run build
 
       - name: 发布
+        if: steps.guard.outputs.enabled == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
