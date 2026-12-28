@@ -48,6 +48,7 @@ npm run preview    # 预览构建结果
 
 - 构建命令：`npm run build`
 - 输出目录：`dist`
+- 线上地址：`https://java-ai-notes.2102210041.workers.dev`（Cloudflare Workers 静态资源，`wrangler.jsonc` 声明 `assets.directory = ./dist`）
 - Node 版本：Astro 7 要求 Node ≥ 22.23.4，仓库根目录 `.nvmrc` 已固定
 - 部署：推送到 GitHub 后由 GitHub Actions 自动构建并发布到 Cloudflare Pages；详见 `.github/workflows/`
 
