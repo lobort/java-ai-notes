@@ -75,9 +75,10 @@ npm run preview    # 预览构建结果
 
 正文图片统一放在 `public/images/`，随站点一起由 Cloudflare Workers 以同域静态资源提供（相对路径 `/images/<名称>.webp`），相当于自带图床：不依赖第三方服务、无跨域问题。
 
-- 原始导出图片多为 1MB 以上的 PNG，已批量转为 WebP（质量 82），体积从约 95MB 降到 16MB
+- 原始导出图片多为 1MB 以上的 PNG，已批量转为 WebP（质量 82），体积从约 95MB 降到 16MB；当前共 263 张
 - 图片文件名沿用飞书导出时的哈希名，全局唯一，不按文章分目录
 - `scripts/source-map.json` 记录每篇博客对应的飞书导出源文件，`scripts/repair-bodies.mjs` 用于按修正后的规则重生成正文（含图片引用改写到 `/images/<名称>.webp`）
+- `scripts/fetch-missing-images.mjs` 扫描所有文章的图片引用，发现 `public/images/` 缺失时按同名从导出目录取原图，用 `cwebp -q 82` 补齐到 `/images/<名称>.webp`（`--dry-run` 只列不转）
 - 带「请勿外传」版权声明的 5 篇 C++ 文章保持原样，其图片未上传
 
 ## 备份策略
